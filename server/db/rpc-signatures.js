@@ -22,6 +22,7 @@ const jsonb = "jsonb";
 const int = "int";
 const uuid = "uuid";
 const date = "date";
+const timestamptz = "timestamp with time zone";
 const numeric = "numeric";
 const boolean = "boolean";
 const double = "double precision";
@@ -401,6 +402,19 @@ export const RPC_SIGNATURES = Object.freeze({
   ingest_bulk_upsert_values: {
     schema: "public",
     params: { p_values: jsonb },
+    returns: "value",
+  },
+  ingest_upsert_station_hourly: {
+    schema: "public",
+    params: {
+      p_source_id: text,
+      p_entity_id: text,
+      p_entity_type: text,
+      p_entity_name: text,
+      p_observed_at: timestamptz,
+      p_payload: jsonb,
+      p_metadata: jsonb,
+    },
     returns: "value",
   },
   refresh_variable_availability: {

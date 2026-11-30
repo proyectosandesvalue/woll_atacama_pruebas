@@ -33,6 +33,7 @@
 | Auditoría administrativa | `admin.audit_log` | 730 días desde `at` | `admin_purge_retention()` |
 | Logs de API, Nginx y workers | Contenedores Docker | Rotación por tamaño: 10 MB × 5 archivos | `logging` de `docker-compose.yml` |
 | Copias de seguridad | Disco del VPS + copia externa | 14 días | `scripts/backup-postgres.sh` (26-G) |
+| Detalle horario de estaciones | `ingest.station_hourly` | Sin plazo automático (decisión 2026-11-30) | Se conserva; retención opcional por partición mensual |
 | Preferencia de tema | `localStorage` del navegador | Hasta borrar datos del sitio | Navegador; no se envía al servidor |
 
 ### 2.1. Preguntas sin respuesta
@@ -61,6 +62,14 @@ Los backups se cifran, se verifican con checksum y se conservan 14 días por
 defecto (`BACKUP_RETENTION_DAYS`). La copia externa usa el mismo plazo. El
 procedimiento y el simulacro de restauración están en
 `docs/specs/26-plataforma/26-G-backups.md`.
+
+### 2.5. Detalle horario de estaciones
+
+`ingest.station_hourly` guarda una fila por fuente, estación y hora. Es el
+detalle que complementa el agregado diario de `ingest.indicator_values`; no lo
+reemplaza. Por decisión del 2026-11-30 **no se purga automáticamente**. Si más
+adelante se define una retención, se aplica por partición mensual
+(`DROP TABLE`), sin afectar el agregado diario ni los backups.
 
 ## 3. Ejecución de la purga
 

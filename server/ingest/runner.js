@@ -112,7 +112,10 @@ export async function runEndpoint(endpointId) {
     p_records_skipped: result.skipped,
     p_error_message:
       result.errors.length > 0 ? result.errors.slice(0, 5).join("; ") : null,
-    p_metadata: { errors_count: result.errors.length },
+    p_metadata: {
+      errors_count: result.errors.length,
+      hourly_loaded: result.hourlyLoaded || 0,
+    },
   });
 
   return { ...result, runId };

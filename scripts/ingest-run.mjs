@@ -168,6 +168,10 @@ async function runAgromet() {
   }
 
   const summary = summarizeAgrometResults(results);
+  const hourlyLoaded = results.reduce(
+    (sum, item) => sum + (Number(item.hourlyLoaded) || 0),
+    0
+  );
   printSummary({
     source: "agromet",
     status: summary.status,
@@ -176,11 +180,12 @@ async function runAgromet() {
     stale: summary.stale,
     failed: summary.failed,
     loaded: summary.loaded,
+    hourly_loaded: hourlyLoaded,
     duration_s: Math.round((Date.now() - startedAt) / 1000),
   });
 
   console.log(
-    `\n${C.bold}=== Scraping finalizado: ${summary.status} · ${summary.loaded} valores · ${summary.ok} ok, ${summary.stale} desactualizadas, ${summary.failed} con error ===${C.reset}`
+    `\n${C.bold}=== Scraping finalizado: ${summary.status} · ${summary.loaded} valores · ${summary.ok} ok, ${summary.stale} desactualizadas, ${summary.failed} con error · ${hourlyLoaded} filas horarias ===${C.reset}`
   );
 
   if (runId) {
@@ -203,6 +208,7 @@ async function runAgromet() {
           ok: summary.ok,
           stale: summary.stale,
           failed: summary.failed,
+          hourly_loaded: hourlyLoaded,
           stale_stations: results
             .filter((item) => item.status === "stale")
             .map((item) => item.station.nombre),
@@ -318,6 +324,10 @@ async function runConfigured() {
       (sum, item) => sum + (item.errors?.length || 0),
       0
     );
+    const hourlyLoaded = results.reduce(
+      (sum, item) => sum + (Number(item.hourlyLoaded) || 0),
+      0
+    );
     const status = errors === 0 ? "success" : loaded > 0 ? "partial" : "failed";
 
     printSummary({
@@ -327,6 +337,7 @@ async function runConfigured() {
       loaded,
       skipped,
       errors,
+      hourly_loaded: hourlyLoaded,
       duration_s: Math.round((Date.now() - startedAt) / 1000),
     });
 

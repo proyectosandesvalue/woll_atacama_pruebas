@@ -179,9 +179,10 @@ function parseDate(value, format) {
  * @param {object} endpoint - Fila de ingest.endpoints.
  * @returns {Promise<{loaded: number, skipped: number, errors: string[]}>}
  */
-export async function runJsonEndpoint(db, source, endpoint) {
+export async function runJsonEndpoint(db, source, endpoint, deps = {}) {
   const url = buildUrl(source, endpoint);
   const headers = buildHeaders(endpoint);
+  const fetchImpl = deps.fetchImpl || fetch;
 
   // Pre-cargar el set de estaciones permitidas si el filtro está activo.
   let allowedEntities = null;
@@ -208,7 +209,7 @@ export async function runJsonEndpoint(db, source, endpoint) {
     "$1***"
   );
 
-  const res = await fetch(url, { method: endpoint.method, headers });
+  const res = await fetchImpl(url, { method: endpoint.method, headers });
   if (!res.ok) {
     throw new Error(`HTTP ${res.status}: ${await res.text().catch(() => "")}`);
   }
@@ -245,6 +246,7 @@ export async function runJsonEndpoint(db, source, endpoint) {
 
   let loaded = 0;
   let skipped = 0;
+  let hourlyLoaded = 0;
   const errors = [];
 
   for (const record of records) {
@@ -285,6 +287,7 @@ export async function runJsonEndpoint(db, source, endpoint) {
       }
 
       // Procesar cada valor mapeado
+      const hourlyPayload = {};
       for (const [key, mapping] of Object.entries(valueMapping)) {
         const rawValue = resolvePath(record, mapping.field);
         const numValue = parseNumeric(rawValue);
@@ -294,9 +297,13 @@ export async function runJsonEndpoint(db, source, endpoint) {
           continue;
         }
 
+        const factor = Number(mapping.factor);
+        const finalValue =
+          Number.isFinite(factor) && factor !== 0 ? numValue * factor : numValue;
         const indicatorId = mapping.indicator;
         const unit = mapping.unit || "";
         const scenario = mapping.scenario || null;
+        hourlyPayload[indicatorId] = finalValue;
 
         // Para períodos estáticos, usar los del mapping
         const ps = periodMapping.format === "static"
@@ -319,7 +326,7 @@ export async function runJsonEndpoint(db, source, endpoint) {
           p_entity_name: entityName,
           p_period_start: ps,
           p_period_end: pe,
-          p_value: numValue,
+          p_value: finalValue,
           p_unit: unit,
           p_scenario: scenario,
           p_metadata: null,
@@ -327,11 +334,33 @@ export async function runJsonEndpoint(db, source, endpoint) {
 
         loaded++;
       }
+
+      if (periodStart && Object.keys(hourlyPayload).length > 0) {
+        try {
+          await db.rpc("ingest_upsert_station_hourly", {
+            p_source_id: source.id,
+            p_entity_id: entityId,
+            p_entity_type: entityMapping.type || "otro",
+            p_entity_name: entityName,
+            p_observed_at: periodStart,
+            p_payload: hourlyPayload,
+            p_metadata: {
+              observed_at: periodStart,
+              endpoint_id: endpoint.id || null,
+            },
+          });
+          hourlyLoaded++;
+        } catch (err) {
+          errors.push(
+            `Detalle horario ${entityId} @ ${periodStart}: ${err.message}`
+          );
+        }
+      }
     } catch (err) {
       errors.push(`Registro: ${err.message}`);
       skipped++;
     }
   }
 
-  return { loaded, skipped, errors };
+  return { loaded, skipped, errors, hourlyLoaded };
 }

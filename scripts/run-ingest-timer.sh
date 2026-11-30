@@ -116,6 +116,7 @@ TOTAL_LOADED=0
 TOTAL_SKIPPED=0
 TOTAL_ERRORS=0
 TOTAL_ENDPOINTS=0
+TOTAL_HOURLY=0
 
 summary_field() {
   local line="$1"
@@ -135,6 +136,8 @@ while IFS= read -r line; do
   [[ "$value" =~ ^[0-9]+$ ]] && TOTAL_ERRORS=$((TOTAL_ERRORS + value))
   value="$(summary_field "$line" endpoints)"
   [[ "$value" =~ ^[0-9]+$ ]] && TOTAL_ENDPOINTS=$((TOTAL_ENDPOINTS + value))
+  value="$(summary_field "$line" hourly_loaded)"
+  [[ "$value" =~ ^[0-9]+$ ]] && TOTAL_HOURLY=$((TOTAL_HOURLY + value))
   if [[ -n "$(summary_field "$line" total)" ]]; then
     STATIONS_LINE="$line"
   fi
@@ -204,9 +207,9 @@ if [[ -n "$STATIONS_LINE" ]]; then
   s_ok="$(summary_field "$STATIONS_LINE" ok)"
   s_stale="$(summary_field "$STATIONS_LINE" stale)"
   s_failed="$(summary_field "$STATIONS_LINE" failed)"
-  SUMMARY_TEXT="Fuente ${SUMMARY_SOURCE}: estado ${STATUS}; ${s_total} estaciones (${s_ok} ok, ${s_stale} desactualizadas, ${s_failed} con error); ${TOTAL_LOADED} valores cargados; ${DURATION}s."
+  SUMMARY_TEXT="Fuente ${SUMMARY_SOURCE}: estado ${STATUS}; ${s_total} estaciones (${s_ok} ok, ${s_stale} desactualizadas, ${s_failed} con error); ${TOTAL_LOADED} valores cargados; ${TOTAL_HOURLY} filas horarias; ${DURATION}s."
 elif [[ -n "$SUMMARY_LINE" ]]; then
-  SUMMARY_TEXT="Fuente ${SUMMARY_SOURCE}: estado ${STATUS}; ${TOTAL_ENDPOINTS} endpoint(s); ${TOTAL_LOADED} valores cargados, ${TOTAL_SKIPPED} omitidos; ${TOTAL_ERRORS} error(es); ${DURATION}s."
+  SUMMARY_TEXT="Fuente ${SUMMARY_SOURCE}: estado ${STATUS}; ${TOTAL_ENDPOINTS} endpoint(s); ${TOTAL_LOADED} valores cargados, ${TOTAL_SKIPPED} omitidos, ${TOTAL_HOURLY} filas horarias; ${TOTAL_ERRORS} error(es); ${DURATION}s."
 else
   SUMMARY_TEXT="La ingesta terminó con código ${RC} sin un resumen estructurado. Duración: ${DURATION}s."
 fi

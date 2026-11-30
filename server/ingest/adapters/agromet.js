@@ -332,6 +332,18 @@ function parseNum(value) {
   return Number.isNaN(Number(num)) ? null : Number(num);
 }
 
+function normalizeIndicatorValue(indicatorId, value) {
+  if (indicatorId === "viento_vel") {
+    return { value: value * 1.94384, unit: "kt" };
+  }
+  if (indicatorId === "viento_dir") return { value, unit: "°" };
+  if (indicatorId === "precip") return { value, unit: "mm" };
+  if (indicatorId === "radiacion") return { value, unit: "W/m2" };
+  if (indicatorId === "humedad") return { value, unit: "%" };
+  if (indicatorId === "presion") return { value, unit: "hPa" };
+  return { value, unit: "°C" };
+}
+
 function formatChileDate(iso) {
   try {
     return new Intl.DateTimeFormat("es-CL", {
@@ -384,7 +396,8 @@ function formatChileLocalIso(iso) {
  * @returns {Promise<{
  *   loaded: number, skipped: number, errors: string[],
  *   warnings: string[], stationName: string|null, emaId: string|number,
- *   lastReadingAt: string, stale: boolean, ageHours: number
+ *   lastReadingAt: string, stale: boolean, ageHours: number,
+ *   hourlyLoaded: number
  * }>}
  */
 export async function runAgrometEndpoint(db, source, endpoint, deps = {}) {
@@ -466,31 +479,25 @@ export async function runAgrometEndpoint(db, source, endpoint, deps = {}) {
     presion: parseNum(getDato("Presión atmosférica")),
   };
 
-  let loaded = 0;
+  const entityId = `estacion:${codigoEntidad}`;
+  const normalized = {};
   for (const [indicatorId, value] of Object.entries(valores)) {
     if (value === null) continue;
+    normalized[indicatorId] = normalizeIndicatorValue(indicatorId, value);
+  }
 
-    let finalValue = value;
-    let unit = "°C";
-    if (indicatorId === "viento_vel") {
-      finalValue = value * 1.94384;
-      unit = "kt";
-    } else if (indicatorId === "viento_dir") unit = "°";
-    else if (indicatorId === "precip") unit = "mm";
-    else if (indicatorId === "radiacion") unit = "W/m2";
-    else if (indicatorId === "humedad") unit = "%";
-    else if (indicatorId === "presion") unit = "hPa";
-
+  let loaded = 0;
+  for (const [indicatorId, item] of Object.entries(normalized)) {
     await db.rpc("ingest_upsert_value", {
       p_indicator_id: indicatorId,
       p_source_id: source.id,
-      p_entity_id: `estacion:${codigoEntidad}`,
+      p_entity_id: entityId,
       p_entity_type: "estacion",
       p_entity_name: stationName,
       p_period_start: periodLocal,
       p_period_end: periodLocal,
-      p_value: finalValue,
-      p_unit: unit,
+      p_value: item.value,
+      p_unit: item.unit,
       p_scenario: null,
       p_metadata: {
         agromet_ema: String(emaId),
@@ -500,6 +507,32 @@ export async function runAgrometEndpoint(db, source, endpoint, deps = {}) {
       },
     });
     loaded++;
+  }
+
+  let hourlyLoaded = 0;
+  if (Object.keys(normalized).length > 0) {
+    const payload = Object.fromEntries(
+      Object.entries(normalized).map(([indicatorId, item]) => [
+        indicatorId,
+        item.value,
+      ])
+    );
+    await db.rpc("ingest_upsert_station_hourly", {
+      p_source_id: source.id,
+      p_entity_id: entityId,
+      p_entity_type: "estacion",
+      p_entity_name: stationName,
+      p_observed_at: lastReadingAt,
+      p_payload: payload,
+      p_metadata: {
+        last_reading_at: lastReadingAt,
+        stale,
+        age_hours: Number(ageHours.toFixed(1)),
+        station_name: stationName,
+        endpoint: "agromet:scrape",
+      },
+    });
+    hourlyLoaded = 1;
   }
 
   const warnings = [];
@@ -520,6 +553,7 @@ export async function runAgrometEndpoint(db, source, endpoint, deps = {}) {
     stale,
     ageHours,
     staleHint: fecha.staleHint,
+    hourlyLoaded,
   };
 }
 

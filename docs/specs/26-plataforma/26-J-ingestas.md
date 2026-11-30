@@ -83,6 +83,38 @@ inmediato sin esperar el cooldown. También se envía un aviso de recuperación
 cuando la fuente vuelve a `success`. El estado del cooldown vive en
 `/srv/woll/var/ingest/<fuente>.state` (ignorado por git).
 
+### 3.2 Detalle horario (`ingest.station_hourly`)
+
+Además del agregado diario, la migración `079_station_hourly.sql` crea el
+detalle por hora:
+
+| Campo | Contenido |
+|---|---|
+| `source_id`, `entity_id` | fuente y estación |
+| `observed_at` | hora truncada de la observación (UTC) |
+| `payload` | objeto JSONB con los indicadores del momento |
+| `metadata` | lectura exacta, `stale`, `age_hours`, endpoint |
+| `fetched_at` | última actualización de esa hora |
+
+- La tabla está particionada por mes (`observed_at`). La función
+  `ingest_ensure_hourly_partition()` crea la partición del mes antes de cada
+  upsert; no hay que mantenerlas a mano.
+- `ingest_upsert_station_hourly()` hace upsert por
+  `source_id + entity_id + observed_at`. Si la corrida vuelve a leer la misma
+  hora, actualiza el payload y no duplica.
+- Escriben en esta tabla el adaptador Agromet y los adapters JSON
+  (Meteochile y RedMeteo) cuando el registro trae una fecha/hora.
+- El agregado diario sigue en `ingest.indicator_values`; no se reemplaza ni se
+  borra. `ingest.runs.metadata.hourly_loaded` cuenta las filas horarias de la
+  corrida.
+- La migración copia al detalle las filas históricas de
+  `ingest.indicator_values` que tienen hora distinta de medianoche. Es un
+  backfill de solo lectura: no elimina nada del diario.
+- No hay purga automática. Si se define una retención, se aplica por partición
+  mensual (`DROP TABLE`), sin tocar el diario.
+- Volumen estimado: 30-40 estaciones-fuente × 24 h × 30 días ≈ 22.000-29.000
+  filas/mes, 15-35 MB/mes con índices.
+
 ## 4. Instalación
 
 Prerrequisitos en el VPS:
@@ -142,6 +174,8 @@ journalctl -u woll-ingest@daily.service --since today
 | CA-8 | una estación desactualizada en origen | corre la ingesta | `partial`, exit 2, aviso con advertencia | `ingest.runs` + correo |
 | CA-9 | la misma corrida parcial | corre de nuevo dentro del cooldown | no repite el correo | estado local |
 | CA-10 | la fuente se recupera | corre la ingesta | aviso de recuperación una vez | correo |
+| CA-11 | una corrida con hora | termina | una fila en `station_hourly` por estación/hora | SQL |
+| CA-12 | la misma estación/hora | corre de nuevo | actualiza `payload`, no duplica | SQL |
 
 ## 7. Seguridad
 

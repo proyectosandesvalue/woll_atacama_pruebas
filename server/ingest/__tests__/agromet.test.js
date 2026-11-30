@@ -70,15 +70,26 @@ test("guarda entity_name y valores de la estación", async () => {
   );
 
   assert.equal(result.loaded, 9);
+  assert.equal(result.hourlyLoaded, 1);
   assert.equal(result.stale, false);
   assert.equal(result.stationName, "La Copa");
   assert.equal(result.lastReadingAt, "2026-11-25T06:00:00.000Z");
-  assert.equal(calls.length, 9);
+  assert.equal(calls.length, 10);
   assert.equal(calls[0].name, "ingest_upsert_value");
   assert.equal(calls[0].params.p_entity_name, "La Copa");
   assert.equal(calls[0].params.p_entity_id, "estacion:AGROMET_582");
   assert.equal(calls[0].params.p_period_start, "2026-11-25T03:00:00-03:00");
   assert.equal(calls[0].params.p_period_end, "2026-11-25T03:00:00-03:00");
+
+  const hourly = calls.find(
+    (call) => call.name === "ingest_upsert_station_hourly"
+  );
+  assert.ok(hourly, "debe guardar el detalle horario");
+  assert.equal(hourly.params.p_observed_at, "2026-11-25T06:00:00.000Z");
+  assert.equal(hourly.params.p_payload.temp_avg, 16.6);
+  assert.equal(hourly.params.p_payload.temp_max, 16.9);
+  assert.equal(hourly.params.p_payload.presion, 989);
+  assert.equal(hourly.params.p_metadata.last_reading_at, "2026-11-25T06:00:00.000Z");
 });
 
 test("marca la estación como desactualizada sin lanzar error", async () => {
@@ -95,6 +106,7 @@ test("marca la estación como desactualizada sin lanzar error", async () => {
   );
 
   assert.equal(result.stale, true);
+  assert.equal(result.hourlyLoaded, 1);
   assert.equal(result.warnings.length, 1);
   assert.match(result.warnings[0], /Dato desactualizado/);
 });
@@ -124,6 +136,8 @@ test("usa la fecha local de Chile, no la fecha UTC, como período", async () => 
 
   // 26/11/2026 22:00 en Chile es 27/11/2026 01:00 UTC.
   assert.equal(calls[0].p_period_start, "2026-11-26T22:00:00-03:00");
+  const hourly = calls.find((call) => call.p_observed_at);
+  assert.equal(hourly.p_observed_at, "2026-11-27T01:00:00.000Z");
 });
 
 test("reintenta con backoff y luego falla con contexto", async () => {
