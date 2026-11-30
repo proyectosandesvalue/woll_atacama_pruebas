@@ -77,8 +77,8 @@ test("guarda entity_name y valores de la estación", async () => {
   assert.equal(calls[0].name, "ingest_upsert_value");
   assert.equal(calls[0].params.p_entity_name, "La Copa");
   assert.equal(calls[0].params.p_entity_id, "estacion:AGROMET_582");
-  assert.equal(calls[0].params.p_period_start, "2026-11-25");
-  assert.equal(calls[0].params.p_period_end, "2026-11-25");
+  assert.equal(calls[0].params.p_period_start, "2026-11-25T03:00:00-03:00");
+  assert.equal(calls[0].params.p_period_end, "2026-11-25T03:00:00-03:00");
 });
 
 test("marca la estación como desactualizada sin lanzar error", async () => {
@@ -123,7 +123,7 @@ test("usa la fecha local de Chile, no la fecha UTC, como período", async () => 
   );
 
   // 26/11/2026 22:00 en Chile es 27/11/2026 01:00 UTC.
-  assert.equal(calls[0].p_period_start, "2026-11-26");
+  assert.equal(calls[0].p_period_start, "2026-11-26T22:00:00-03:00");
 });
 
 test("reintenta con backoff y luego falla con contexto", async () => {

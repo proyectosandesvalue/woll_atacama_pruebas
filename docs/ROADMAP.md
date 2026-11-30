@@ -1317,6 +1317,10 @@ Bitácora cronológica descendente. Se actualiza al cierre de cada sesión.
   recuperación. Evidencia local: 735 tests pasan, 0 fallan (12 omitidos) y
   lint sin errores. Pendiente: desplegar al VPS y validar correo, exit 2 y
   `ingest.runs.status=partial`.
+  - **Deriva de esquema:** la tabla del VPS usa `timestamptz` y el RPC
+    `ingest_upsert_value` no actualizaba `entity_name`; la migración `077`
+    normaliza la firma al tipo real de `period_start` y los permisos. Aplicar
+    `077` y verificar que la ingesta Agromet guarde el nombre de estación.
 
 ### 2026-11-27
 - ✅ **Chat IA: precisión y análisis espacial (tools 14→24):** filtros

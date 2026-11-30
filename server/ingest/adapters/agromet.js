@@ -344,19 +344,28 @@ function formatChileDate(iso) {
   }
 }
 
-function formatChileDateOnly(iso) {
+function formatChileLocalIso(iso) {
   try {
+    const date = new Date(iso);
     const parts = new Intl.DateTimeFormat("en-CA", {
       timeZone: "America/Santiago",
       year: "numeric",
       month: "2-digit",
       day: "2-digit",
-    }).formatToParts(new Date(iso));
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hourCycle: "h23",
+    }).formatToParts(date);
     const value = (type) =>
       parts.find((part) => part.type === type)?.value || "";
-    return `${value("year")}-${value("month")}-${value("day")}`;
+    const offsetMs = santiagoOffsetMs(date.getTime());
+    const sign = offsetMs < 0 ? "-" : "+";
+    const absolute = Math.abs(offsetMs);
+    const offset = `${sign}${String(Math.floor(absolute / 3_600_000)).padStart(2, "0")}:${String(Math.floor((absolute % 3_600_000) / 60_000)).padStart(2, "0")}`;
+    return `${value("year")}-${value("month")}-${value("day")}T${value("hour")}:${value("minute")}:${value("second")}${offset}`;
   } catch {
-    return String(iso).slice(0, 10);
+    return iso;
   }
 }
 
@@ -426,7 +435,7 @@ export async function runAgrometEndpoint(db, source, endpoint, deps = {}) {
 
   const ageHours = (now - new Date(lastReadingAt).getTime()) / 3_600_000;
   const stale = ageHours > staleHours;
-  const periodDate = formatChileDateOnly(lastReadingAt);
+  const periodLocal = formatChileLocalIso(lastReadingAt);
 
   const tempActualMatch = html.match(
     /class=['"]ul_texto ul_temp_actual['"][^>]*>([^<]+)</
@@ -478,8 +487,8 @@ export async function runAgrometEndpoint(db, source, endpoint, deps = {}) {
       p_entity_id: `estacion:${codigoEntidad}`,
       p_entity_type: "estacion",
       p_entity_name: stationName,
-      p_period_start: periodDate,
-      p_period_end: periodDate,
+      p_period_start: periodLocal,
+      p_period_end: periodLocal,
       p_value: finalValue,
       p_unit: unit,
       p_scenario: null,
