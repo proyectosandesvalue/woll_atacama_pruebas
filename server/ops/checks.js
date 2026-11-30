@@ -10,7 +10,9 @@
 
 export const DEFAULT_THRESHOLDS = {
   maxDiskPct: 80,
-  maxBackupHours: 26,
+  // El backup es semanal (domingo 03:00 UTC): 8 días permiten un reintento
+  // sin alertar durante toda la semana. Ajustar si el timer pasa a diario.
+  maxBackupHours: 192,
   minCertDays: 14,
   maxHeartbeatMinutes: 10,
   maxBacklog: 25,

@@ -32,7 +32,7 @@ test("genera advertencias cerca de los umbrales sin marcar fallo", () => {
     ...healthy(),
     certDays: 20,
     diskUsedPct: 75,
-    backupAgeHours: 22,
+    backupAgeHours: 160,
     workers: { "rag-worker": 8, "layer-worker": 1 },
     backlog: { rag: 20, layer: 0 },
   });
@@ -49,7 +49,7 @@ test("detecta disco, backup, certificado, workers y backlog", () => {
     nginxOk: false,
     certDays: 5,
     diskUsedPct: 85,
-    backupAgeHours: 30,
+    backupAgeHours: 200,
     workers: { "rag-worker": 11, "layer-worker": null },
     backlog: { rag: 26, layer: 1 },
   });

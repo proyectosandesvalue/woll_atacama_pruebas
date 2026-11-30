@@ -1322,6 +1322,9 @@ Bitácora cronológica descendente. Se actualiza al cierre de cada sesión.
     y `078` normalizan la firma, los permisos y el tipo de columna en bases
     nuevas. Aplicar `077`/`078` y verificar que la ingesta Agromet guarde el
     nombre de estación y la hora de la observación.
+  - **Umbral de backup:** `OPS_MAX_BACKUP_HOURS` pasa de 26 a 192 h (8 días)
+    porque el timer es semanal; evita alertas de `ops-check` durante toda la
+    semana por un backup que aún no vence.
 
 ### 2026-11-27
 - ✅ **Chat IA: precisión y análisis espacial (tools 14→24):** filtros

@@ -68,7 +68,7 @@ socket de Docker y con `/var/backups/woll` montado en solo lectura:
 | Nginx | `http://nginx/nginx-health` | 200 `ok` |
 | Certificado | TLS a `nginx:443` | ≥ 14 días |
 | Disco | `statfs(/var/backups/woll)` | < 80 % |
-| Backup | archivo `*.dump.gpg` más nuevo | ≤ 26 h |
+| Backup | archivo `*.dump.gpg` más nuevo | ≤ 192 h (8 días; backup semanal) |
 | Workers | `admin.worker_heartbeats` | ≤ 10 min |
 | Backlog | jobs pendientes en `admin.rag_jobs` y `admin.layer_jobs` | ≤ 25 |
 
