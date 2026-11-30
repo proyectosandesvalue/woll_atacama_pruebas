@@ -1305,6 +1305,19 @@ preguntas pendientes para triage operativo.
 
 Bitácora cronológica descendente. Se actualiza al cierre de cada sesión.
 
+### 2026-11-30
+- ✅ **Ingesta Agromet y alertas operativas:** el parser acepta la fecha de
+  Agromet aunque venga precedida por un icono (EMA 582/608), con timeout de
+  20 s, 2 reintentos y backoff; guarda `entity_name` y distingue estación
+  desactualizada (advertencia) de error real. La corrida queda `partial`
+  (exit 2) si cargó algo con estaciones fallidas o antiguas, y `failed`
+  (exit 1) si no cargó nada; `ingest.runs` conserva el detalle. Los correos de
+  ingesta, `ops-check` y backup ahora traen resumen, errores, advertencias,
+  contexto y log; la ingesta aplica cooldown por fuente y avisa la
+  recuperación. Evidencia local: 735 tests pasan, 0 fallan (12 omitidos) y
+  lint sin errores. Pendiente: desplegar al VPS y validar correo, exit 2 y
+  `ingest.runs.status=partial`.
+
 ### 2026-11-27
 - ✅ **Chat IA: precisión y análisis espacial (tools 14→24):** filtros
   avanzados (`conditions` con `gt/gte/lt/lte/in/between`) y orden/top-N en

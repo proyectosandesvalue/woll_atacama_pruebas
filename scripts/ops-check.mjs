@@ -112,10 +112,31 @@ async function main() {
 
   const thresholds = thresholdsFromEnv(env);
   const result = evaluateChecks(metrics, thresholds);
+
+  const numberOr = (value, suffix, fallback = "sin dato") =>
+    Number.isFinite(value) ? `${value.toFixed(1)}${suffix}` : fallback;
+  const workerAge = (name) =>
+    Number.isFinite(metrics.workers?.[name])
+      ? `${metrics.workers[name].toFixed(1)} min`
+      : "sin heartbeat";
+
+  const context = [
+    `API: ${metrics.apiOk ? "ok" : "caída"}`,
+    `Nginx: ${metrics.nginxOk ? "ok" : "sin respuesta"}`,
+    `Certificado TLS: ${numberOr(metrics.certDays, " días")} (mínimo ${thresholds.minCertDays} días)`,
+    `Disco: ${numberOr(metrics.diskUsedPct, " %")} (máximo ${thresholds.maxDiskPct} %)`,
+    `Último backup: ${numberOr(metrics.backupAgeHours, " h")} (máximo ${thresholds.maxBackupHours} h)`,
+    `rag-worker: ${workerAge("rag-worker")} (máximo ${thresholds.maxHeartbeatMinutes} min)`,
+    `layer-worker: ${workerAge("layer-worker")} (máximo ${thresholds.maxHeartbeatMinutes} min)`,
+    `Cola RAG: ${metrics.backlog?.rag ?? 0} (máximo ${thresholds.maxBacklog})`,
+    `Cola de capas: ${metrics.backlog?.layer ?? 0} (máximo ${thresholds.maxBacklog})`,
+  ];
+
   const output = {
     ts: new Date().toISOString(),
     ok: result.ok,
     alerts: result.alerts,
+    warnings: result.warnings,
     checks: {
       api: metrics.apiOk,
       nginx: metrics.nginxOk,
@@ -134,12 +155,14 @@ async function main() {
     const notified = await notifyOpsAlerts({
       db,
       alerts: result.alerts,
+      warnings: result.warnings,
+      context,
       sendEmail,
       env,
     });
     if (!notified.skipped) {
       console.error(
-        `[ops-check] correo: ${notified.alerts} alerta(s), ${notified.recovered} recuperación(es)`
+        `[ops-check] correo: ${notified.alerts} alerta(s), ${result.warnings.length} advertencia(s), ${notified.recovered} recuperación(es)`
       );
     }
   } catch (err) {

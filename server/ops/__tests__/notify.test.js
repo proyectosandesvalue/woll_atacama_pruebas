@@ -73,6 +73,8 @@ test("envía una alerta, no la repite y avisa la recuperación", async () => {
   const first = await notifyOpsAlerts({
     db,
     alerts: [{ check: "disk", message: "disco al 90 %" }],
+    warnings: [{ check: "cert", message: "vence en 20 días" }],
+    context: ["API: ok", "Disco: 90.0 % (máximo 80 %)"],
     sendEmail,
     env,
     now,
@@ -80,6 +82,9 @@ test("envía una alerta, no la repite y avisa la recuperación", async () => {
   assert.equal(first.alerts, 1);
   assert.equal(sent.length, 1);
   assert.equal(sent[0].template, "alert");
+  assert.deepEqual(sent[0].data.errors, ["disk: disco al 90 %"]);
+  assert.deepEqual(sent[0].data.warnings, ["cert: vence en 20 días"]);
+  assert.ok(sent[0].data.context.includes("API: ok"));
   assert.equal(db.state.get("disk").state, "failing");
 
   const second = await notifyOpsAlerts({

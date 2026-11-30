@@ -61,6 +61,8 @@ async function saveState(db, key, state, now) {
  * @param {{
  *   db: {query: Function},
  *   alerts: Array<{check: string, message: string}>,
+ *   warnings?: Array<{check: string, message: string}>,
+ *   context?: string[],
  *   sendEmail: Function,
  *   env?: NodeJS.ProcessEnv,
  *   now?: number,
@@ -70,6 +72,8 @@ async function saveState(db, key, state, now) {
 export async function notifyOpsAlerts({
   db,
   alerts,
+  warnings = [],
+  context = [],
   sendEmail,
   env = process.env,
   now = Date.now(),
@@ -101,12 +105,20 @@ export async function notifyOpsAlerts({
       to: recipient,
       template: "alert",
       data: {
-        title: `ops-check: ${toNotify.length} alerta(s)`,
-        lines: toNotify.map((a) => `${a.check}: ${a.message}`),
+        title: `ops-check: ${alerts.length} alerta(s)`,
+        summary:
+          `Chequeo ${new Date(now).toISOString()}: ` +
+          `${alerts.length} alerta(s), ${warnings.length} advertencia(s).`,
+        errors: alerts.map((a) => `${a.check}: ${a.message}`),
+        warnings: warnings.map((w) => `${w.check}: ${w.message}`),
+        context,
       },
       env,
     });
-    for (const alert of toNotify) {
+    // El correo incluye todas las alertas activas, no solo las que vencieron
+    // el cooldown. Se refresca el estado de todas para no repetir el mismo
+    // contenido en el siguiente chequeo.
+    for (const alert of alerts) {
       await saveState(db, alert.check, "failing", now);
     }
   }

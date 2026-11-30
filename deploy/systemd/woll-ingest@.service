@@ -12,7 +12,10 @@ WorkingDirectory=/srv/woll
 Environment=WOLL_COMPOSE_DIR=/srv/woll
 Environment=WOLL_ENV_FILE=.env
 ExecStart=/srv/woll/scripts/run-ingest-timer.sh %i
-TimeoutStartSec=30min
+# 2 = corrida parcial (cargó datos, pero alguna estación falló o está
+# desactualizada). El correo y admin.ingest.runs conservan el detalle.
+SuccessExitStatus=2
+TimeoutStartSec=45min
 Nice=10
 IOSchedulingClass=best-effort
 IOSchedulingPriority=7

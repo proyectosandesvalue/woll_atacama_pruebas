@@ -36,6 +36,37 @@ test("la plantilla de alerta escapa sus líneas", () => {
   assert.match(msg.html, /&lt;script&gt;/);
 });
 
+test("la plantilla de alerta incluye resumen, errores, advertencias y contexto", () => {
+  const msg = alertTemplate({
+    title: "Ingesta <agromet>",
+    summary: "21 estaciones: 18 ok, 2 desactualizadas, 1 con error.",
+    errors: ["EMA 8: timeout de 20 s"],
+    warnings: ["EMA 582: dato <antiguo>"],
+    context: ["Servicio: woll-ingest@agromet.service"],
+    log: "linea 1\n<script>alert(1)</script>",
+  });
+
+  assert.match(msg.text, /Resumen/);
+  assert.match(msg.text, /Errores \(1\)/);
+  assert.match(msg.text, /Advertencias \(1\)/);
+  assert.match(msg.text, /Contexto/);
+  assert.match(msg.text, /Registro/);
+  assert.match(msg.text, /EMA 8: timeout/);
+  assert.ok(!msg.html.includes("<script>"));
+  assert.match(msg.html, /&lt;script&gt;/);
+  assert.match(msg.html, /EMA 582: dato &lt;antiguo&gt;/);
+});
+
+test("la plantilla de alerta recorta el log y quita colores ANSI", () => {
+  const lines = Array.from({ length: 200 }, (_, index) => `linea ${index}`);
+  lines[199] = "\x1b[31mlinea final\x1b[0m";
+  const msg = alertTemplate({ title: "x", log: lines.join("\n") });
+
+  assert.ok(!msg.text.includes("linea 0\n"));
+  assert.match(msg.text, /linea final/);
+  assert.ok(!msg.text.includes("\x1b["));
+});
+
 test("console no registra el código por defecto", async () => {
   const lines = [];
   const result = await sendEmail({

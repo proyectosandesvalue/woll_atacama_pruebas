@@ -30,6 +30,7 @@
 
 set -euo pipefail
 
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BACKUP_DIR="${BACKUP_DIR:-backups/postgres}"
 RETENTION_DAYS="${BACKUP_RETENTION_DAYS:-14}"
 MIN_KEEP="${BACKUP_MIN_KEEP:-2}"
@@ -40,24 +41,115 @@ BASE="woll-${STAMP}.dump"
 TMP="${BACKUP_DIR}/.${BASE}.tmp"
 LOCK_FILE="${BACKUP_LOCK_FILE:-/tmp/woll-backup.lock}"
 DUMP_ARGS=(--format=custom --compress=9 --no-owner --no-acl)
+NOTIFY_CMD="${BACKUP_NOTIFY_CMD:-${ROOT}/deploy/vps/notify-alert.sh}"
+STAGE="inicio"
+FREE_MB=""
+FILE=""
+BYTES=""
+DELETED=0
+COMPLETE=0
 
-notify() {
-  local message="$1"
-  echo "[backup] ${message}" >&2
-  if [[ -n "${BACKUP_ALERT_CMD:-}" ]]; then
-    BACKUP_MESSAGE="$message" bash -c "$BACKUP_ALERT_CMD" || true
+redact_command() {
+  sed -E \
+    -e 's#(postgres(ql)?://[^:[:space:]]+:)[^@[:space:]]+@#\1***@#g' \
+    -e 's/((PASSWORD|PASS|SECRET|TOKEN|KEY)[A-Z_]*=)[^[:space:]]+/\1***/g'
+}
+
+json_escape() {
+  printf '%s' "$1" \
+    | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' \
+    | awk 'BEGIN { ORS = "" } { print }' \
+    | sed -e ':a' -e 'N' -e '$!ba' -e 's/\n/\\n/g'
+}
+
+encryption_label() {
+  if [[ -n "${BACKUP_GPG_RECIPIENT:-}" ]]; then
+    echo "GPG asimétrico"
+  elif [[ -n "${BACKUP_GPG_PASSPHRASE_FILE:-}" ]]; then
+    echo "GPG simétrico (AES256)"
+  elif [[ "${BACKUP_ALLOW_PLAIN:-0}" == "1" ]]; then
+    echo "sin cifrar (desarrollo)"
+  else
+    echo "sin configurar"
   fi
+}
+
+send_alert() {
+  # Evita recursión si el propio envío falla.
+  trap - ERR
+  local title="$1"
+  local summary="$2"
+  shift 2
+  local -a details=("$@")
+  local -a notif_args=(--title "$title" --summary "$summary")
+  local item
+  local log_tail=""
+
+  for item in "${details[@]}"; do
+    notif_args+=(--error "$item")
+  done
+  notif_args+=(
+    --context "Host: $(hostname)"
+    --context "Fecha UTC: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+    --context "Directorio: ${BACKUP_DIR}"
+    --context "Espacio libre: ${FREE_MB:-sin dato} MB (mínimo ${MIN_FREE_MB} MB)"
+    --context "Retención: ${RETENTION_DAYS} días; mínimo ${MIN_KEEP}; keep_last ${KEEP_LAST}"
+    --context "Cifrado: $(encryption_label)"
+    --context "Log: journalctl -u woll-backup.service"
+  )
+  if [[ -n "$FILE" ]]; then
+    notif_args+=(--context "Archivo: ${FILE} (${BYTES:-?} bytes)")
+  fi
+
+  if command -v journalctl >/dev/null 2>&1; then
+    log_tail="$(journalctl -u woll-backup.service -n 60 --no-pager -o cat 2>/dev/null || true)"
+    if [[ -n "$log_tail" ]]; then
+      notif_args+=(--log "$log_tail")
+    fi
+  fi
+
+  # Compatibilidad: un comando externo (logger, webhook local) sigue
+  # recibiéndolo todo en BACKUP_MESSAGE. Si apunta al notificador de correo,
+  # se omite para no duplicar el aviso.
+  local legacy_message="${title}: ${summary} ${details[*]}"
+  if [[ -n "${BACKUP_ALERT_CMD:-}" && "$BACKUP_ALERT_CMD" != *notify-alert.sh* ]]; then
+    BACKUP_MESSAGE="$legacy_message" bash -c "$BACKUP_ALERT_CMD" || true
+  fi
+
   if [[ -n "${BACKUP_ALERT_WEBHOOK:-}" ]]; then
     curl -fsS -X POST -H "Content-Type: application/json" \
-      --data "{\"text\":\"${message//\"/\\\"}\"}" \
+      --data "{\"text\":\"$(json_escape "$legacy_message")\"}" \
       "$BACKUP_ALERT_WEBHOOK" >/dev/null || true
   fi
+
+  if [[ -x "$NOTIFY_CMD" && -f "${ROOT}/.env" ]]; then
+    "$NOTIFY_CMD" "${notif_args[@]}" \
+      || echo "[backup] no se pudo enviar el correo de alerta" >&2
+  elif [[ -x "$NOTIFY_CMD" ]]; then
+    echo "[backup] falta ${ROOT}/.env; no se envía correo" >&2
+  fi
+
+  return 0
 }
 
 on_error() {
   local code=$?
+  trap - ERR
+  local line="${BASH_LINENO[0]:-?}"
+  local cmd
+  cmd="$(printf '%s' "${BASH_COMMAND:-desconocido}" | redact_command)"
   rm -f "$TMP" 2>/dev/null || true
-  notify "Backup falló (código ${code}) en $(hostname)"
+  if [[ "$COMPLETE" != "1" && -n "$FILE" ]]; then
+    rm -f "$FILE" "${FILE}.sha256" 2>/dev/null || true
+    FILE=""
+  fi
+  echo "[backup] falló (código ${code}) en ${STAGE}: ${cmd}" >&2
+  send_alert \
+    "Backup falló" \
+    "El backup semanal no se completó (código ${code})." \
+    "Etapa: ${STAGE}" \
+    "Comando: ${cmd}" \
+    "Línea: ${line}"
   exit "$code"
 }
 
@@ -70,19 +162,28 @@ if ! flock -n 9; then
   exit 0
 fi
 
+STAGE="verificar espacio"
 FREE_MB="$(df -Pk "$BACKUP_DIR" | awk 'NR==2 {print $4}')"
 if [[ -n "$FREE_MB" ]] && (( FREE_MB < MIN_FREE_MB )); then
-  notify "Backup abortado: quedan ${FREE_MB} MB libres en ${BACKUP_DIR}"
+  send_alert \
+    "Backup abortado" \
+    "No hay espacio suficiente para el backup." \
+    "Quedan ${FREE_MB} MB libres en ${BACKUP_DIR}; el mínimo es ${MIN_FREE_MB} MB."
   exit 1
 fi
 
 # Comando de dump: host, contenedor o comando explícito.
+STAGE="seleccionar pg_dump"
 if [[ -n "${BACKUP_PG_CMD:-}" ]]; then
   # shellcheck disable=SC2206
   DUMP_CMD=(${BACKUP_PG_CMD} "${DUMP_ARGS[@]}")
 elif command -v pg_dump >/dev/null 2>&1; then
   if [[ -z "${DATABASE_ADMIN_URL:-}" ]]; then
     echo "[backup] falta DATABASE_ADMIN_URL para pg_dump del host." >&2
+    send_alert \
+      "Backup falló" \
+      "No se pudo iniciar el dump." \
+      "Falta DATABASE_ADMIN_URL para usar pg_dump del host."
     exit 1
   fi
   DUMP_CMD=(pg_dump "$DATABASE_ADMIN_URL" "${DUMP_ARGS[@]}")
@@ -94,19 +195,30 @@ elif command -v docker >/dev/null 2>&1 && [[ -n "${BACKUP_PG_CONTAINER:-}" ]]; t
     -U "${PGUSER:-postgres}" -d "${PGDATABASE:-woll}" "${DUMP_ARGS[@]}")
 else
   echo "[backup] no hay pg_dump ni contenedor configurado (BACKUP_PG_CONTAINER)." >&2
+  send_alert \
+    "Backup falló" \
+    "No se pudo iniciar el dump." \
+    "No hay pg_dump instalado ni BACKUP_PG_CONTAINER configurado."
   exit 1
 fi
 
+STAGE="generar dump"
 echo "[backup] generando dump ${BASE}..."
 "${DUMP_CMD[@]}" >"$TMP"
 
+STAGE="verificar tamaño"
 SIZE="$(wc -c <"$TMP" | tr -d ' ')"
 if [[ "$SIZE" -lt 1024 ]]; then
   echo "[backup] dump demasiado pequeño (${SIZE} bytes)." >&2
+  send_alert \
+    "Backup falló" \
+    "El dump generado es demasiado pequeño y no es confiable." \
+    "Tamaño del dump: ${SIZE} bytes (mínimo 1024)."
   exit 1
 fi
 
 # Verificación básica del formato custom.
+STAGE="verificar formato"
 if command -v pg_restore >/dev/null 2>&1; then
   pg_restore --list "$TMP" >/dev/null
 elif command -v podman >/dev/null 2>&1 && [[ -n "${BACKUP_PG_CONTAINER:-}" ]]; then
@@ -115,6 +227,7 @@ elif command -v docker >/dev/null 2>&1 && [[ -n "${BACKUP_PG_CONTAINER:-}" ]]; t
   docker exec -i "$BACKUP_PG_CONTAINER" pg_restore --list <"$TMP" >/dev/null
 fi
 
+STAGE="cifrar"
 FILE=""
 if [[ -n "${BACKUP_GPG_RECIPIENT:-}" ]]; then
   FILE="${BACKUP_DIR}/${BASE}.gpg"
@@ -130,13 +243,20 @@ elif [[ "${BACKUP_ALLOW_PLAIN:-0}" == "1" ]]; then
 else
   echo "[backup] define BACKUP_GPG_RECIPIENT o BACKUP_GPG_PASSPHRASE_FILE." >&2
   echo "[backup] (para desarrollo: BACKUP_ALLOW_PLAIN=1)" >&2
+  send_alert \
+    "Backup falló" \
+    "No se pudo cifrar el backup." \
+    "Define BACKUP_GPG_RECIPIENT o BACKUP_GPG_PASSPHRASE_FILE; para desarrollo usa BACKUP_ALLOW_PLAIN=1."
   exit 1
 fi
 rm -f "$TMP"
 
+STAGE="checksum"
 (cd "$(dirname "$FILE")" && sha256sum "$(basename "$FILE")" >"$(basename "$FILE").sha256")
 BYTES="$(wc -c <"$FILE" | tr -d ' ')"
+COMPLETE=1
 
+STAGE="copia externa"
 # Copia externa: directorio o comando (rclone/rsync).
 if [[ -n "${BACKUP_OFFSITE_DIR:-}" ]]; then
   mkdir -p "$BACKUP_OFFSITE_DIR"
@@ -149,6 +269,7 @@ elif [[ -n "${BACKUP_OFFSITE_CMD:-}" ]]; then
   echo "[backup] copia externa por comando"
 fi
 
+STAGE="retención"
 # Retención: conserva los MIN_KEEP más nuevos y borra los que superan los días.
 mapfile -t FILES < <(
   find "$BACKUP_DIR" -maxdepth 1 -type f -name 'woll-*.dump*' ! -name '*.sha256' \
@@ -170,6 +291,7 @@ elif (( ${#FILES[@]} > MIN_KEEP )); then
   done
 fi
 
+STAGE="finalizar"
 echo "[backup] ok file=${FILE} bytes=${BYTES} raw_bytes=${SIZE} retention_deleted=${DELETED}"
 
 # Mantener el lock hasta terminar (fd 9 se cierra al salir).

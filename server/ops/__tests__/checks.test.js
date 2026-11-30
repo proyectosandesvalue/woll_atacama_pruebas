@@ -23,7 +23,24 @@ test("todo sano no genera alertas", () => {
   const result = evaluateChecks(healthy());
   assert.equal(result.ok, true);
   assert.deepEqual(result.alerts, []);
+  assert.deepEqual(result.warnings, []);
   assert.equal(result.thresholds.maxDiskPct, DEFAULT_THRESHOLDS.maxDiskPct);
+});
+
+test("genera advertencias cerca de los umbrales sin marcar fallo", () => {
+  const result = evaluateChecks({
+    ...healthy(),
+    certDays: 20,
+    diskUsedPct: 75,
+    backupAgeHours: 22,
+    workers: { "rag-worker": 8, "layer-worker": 1 },
+    backlog: { rag: 20, layer: 0 },
+  });
+
+  assert.equal(result.ok, true);
+  assert.deepEqual(result.alerts, []);
+  const checks = result.warnings.map((warning) => warning.check).sort();
+  assert.deepEqual(checks, ["backlog:rag", "backup", "cert", "disk", "worker:rag-worker"]);
 });
 
 test("detecta disco, backup, certificado, workers y backlog", () => {

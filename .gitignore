@@ -65,6 +65,9 @@ tiles/
 # Tiles ráster pregenerados (Sprint 49; se generan con npm run raster:publish)
 raster/
 
+# Guardar estado local de alertas de ingesta (cooldown por fuente).
+var/
+
 # Configuración de backups (26-G)
 .env.backup
 

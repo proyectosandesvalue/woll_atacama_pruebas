@@ -29,7 +29,9 @@ export const DEFAULT_THRESHOLDS = {
 export function evaluateChecks(metrics, thresholds = {}) {
   const t = { ...DEFAULT_THRESHOLDS, ...thresholds };
   const alerts = [];
+  const warnings = [];
   const add = (check, message) => alerts.push({ check, message });
+  const warn = (check, message) => warnings.push({ check, message });
 
   if (!metrics.apiOk) add("api", "la API no responde /healthz o la BD está caída");
   if (!metrics.nginxOk) add("nginx", "Nginx no responde /nginx-health");
@@ -41,6 +43,11 @@ export function evaluateChecks(metrics, thresholds = {}) {
       "cert",
       `el certificado vence en ${metrics.certDays.toFixed(1)} días (mínimo ${t.minCertDays})`
     );
+  } else if (metrics.certDays < t.minCertDays * 2) {
+    warn(
+      "cert",
+      `el certificado vence en ${metrics.certDays.toFixed(1)} días; conviene renovarlo`
+    );
   }
 
   if (metrics.diskUsedPct === null || Number.isNaN(metrics.diskUsedPct)) {
@@ -50,6 +57,11 @@ export function evaluateChecks(metrics, thresholds = {}) {
       "disk",
       `disco al ${metrics.diskUsedPct.toFixed(1)} % (máximo ${t.maxDiskPct} %)`
     );
+  } else if (metrics.diskUsedPct >= t.maxDiskPct * 0.9) {
+    warn(
+      "disk",
+      `disco al ${metrics.diskUsedPct.toFixed(1)} %; se acerca al máximo ${t.maxDiskPct} %`
+    );
   }
 
   if (metrics.backupAgeHours === null) {
@@ -58,6 +70,11 @@ export function evaluateChecks(metrics, thresholds = {}) {
     add(
       "backup",
       `el último backup tiene ${metrics.backupAgeHours.toFixed(1)} h (máximo ${t.maxBackupHours} h)`
+    );
+  } else if (metrics.backupAgeHours > t.maxBackupHours * 0.8) {
+    warn(
+      "backup",
+      `el último backup tiene ${metrics.backupAgeHours.toFixed(1)} h; el máximo es ${t.maxBackupHours} h`
     );
   }
 
@@ -70,6 +87,11 @@ export function evaluateChecks(metrics, thresholds = {}) {
         `worker:${worker}`,
         `${worker} sin heartbeat hace ${age.toFixed(1)} min (máximo ${t.maxHeartbeatMinutes})`
       );
+    } else if (age > t.maxHeartbeatMinutes * 0.7) {
+      warn(
+        `worker:${worker}`,
+        `${worker} sin heartbeat hace ${age.toFixed(1)} min; el máximo es ${t.maxHeartbeatMinutes}`
+      );
     }
   }
 
@@ -77,12 +99,19 @@ export function evaluateChecks(metrics, thresholds = {}) {
   const layer = metrics.backlog?.layer ?? 0;
   if (rag > t.maxBacklog) {
     add("backlog:rag", `${rag} jobs RAG en cola (máximo ${t.maxBacklog})`);
+  } else if (rag > t.maxBacklog * 0.7) {
+    warn("backlog:rag", `${rag} jobs RAG en cola; el máximo es ${t.maxBacklog}`);
   }
   if (layer > t.maxBacklog) {
     add("backlog:layer", `${layer} jobs de capas en cola (máximo ${t.maxBacklog})`);
+  } else if (layer > t.maxBacklog * 0.7) {
+    warn(
+      "backlog:layer",
+      `${layer} jobs de capas en cola; el máximo es ${t.maxBacklog}`
+    );
   }
 
-  return { ok: alerts.length === 0, alerts, thresholds: t };
+  return { ok: alerts.length === 0, alerts, warnings, thresholds: t };
 }
 
 /**
