@@ -1315,13 +1315,15 @@ Bitácora cronológica descendente. Se actualiza al cierre de cada sesión.
   ingesta, `ops-check` y backup ahora traen resumen, errores, advertencias,
   contexto y log; la ingesta aplica cooldown por fuente y avisa la
   recuperación. Evidencia local: 735 tests pasan, 0 fallan (12 omitidos) y
-  lint sin errores. Pendiente: desplegar al VPS y validar correo, exit 2 y
-  `ingest.runs.status=partial`.
+  lint sin errores. En el VPS: Agromet quedó `partial` con 157 valores, exit
+  2, correo enviado y `ingest.runs.status=partial`; Meteochile y RedMeteo
+  siguen en `success`; `entity_name` quedó completo (0 filas sin nombre) tras
+  el backfill.
   - **Deriva de esquema:** la tabla del VPS usa `timestamptz` y el RPC
     `ingest_upsert_value` no actualizaba `entity_name`; las migraciones `077`
     y `078` normalizan la firma, los permisos y el tipo de columna en bases
-    nuevas. Aplicar `077`/`078` y verificar que la ingesta Agromet guarde el
-    nombre de estación y la hora de la observación.
+    nuevas. Aplicadas en el VPS; la ingesta Agromet ya guarda el nombre de
+    estación, la hora de la observación y 0 filas sin nombre.
   - **Umbral de backup:** `OPS_MAX_BACKUP_HOURS` pasa de 26 a 192 h (8 días)
     porque el timer es semanal; evita alertas de `ops-check` durante toda la
     semana por un backup que aún no vence.
