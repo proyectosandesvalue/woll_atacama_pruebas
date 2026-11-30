@@ -22,6 +22,7 @@ const jsonb = "jsonb";
 const int = "int";
 const uuid = "uuid";
 const date = "date";
+const timestamptz = "timestamp with time zone";
 const numeric = "numeric";
 const boolean = "boolean";
 const double = "double precision";
@@ -389,8 +390,8 @@ export const RPC_SIGNATURES = Object.freeze({
       p_entity_id: text,
       p_entity_type: text,
       p_entity_name: text,
-      p_period_start: date,
-      p_period_end: date,
+      p_period_start: timestamptz,
+      p_period_end: timestamptz,
       p_value: numeric,
       p_unit: text,
       p_scenario: text,

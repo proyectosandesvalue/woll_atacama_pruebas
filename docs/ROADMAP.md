@@ -1318,9 +1318,10 @@ Bitácora cronológica descendente. Se actualiza al cierre de cada sesión.
   lint sin errores. Pendiente: desplegar al VPS y validar correo, exit 2 y
   `ingest.runs.status=partial`.
   - **Deriva de esquema:** la tabla del VPS usa `timestamptz` y el RPC
-    `ingest_upsert_value` no actualizaba `entity_name`; la migración `077`
-    normaliza la firma al tipo real de `period_start` y los permisos. Aplicar
-    `077` y verificar que la ingesta Agromet guarde el nombre de estación.
+    `ingest_upsert_value` no actualizaba `entity_name`; las migraciones `077`
+    y `078` normalizan la firma, los permisos y el tipo de columna en bases
+    nuevas. Aplicar `077`/`078` y verificar que la ingesta Agromet guarde el
+    nombre de estación y la hora de la observación.
 
 ### 2026-11-27
 - ✅ **Chat IA: precisión y análisis espacial (tools 14→24):** filtros
