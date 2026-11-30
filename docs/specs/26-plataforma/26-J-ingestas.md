@@ -47,6 +47,40 @@ node scripts/ingest-run.mjs --endpoint meteochile:getEmaResumenDiario
 node scripts/ingest-run.mjs --endpoint meteochile:getDatosRecientesRedEma
 ```
 
+### 3.1 Estados, resumen y avisos
+
+`scripts/ingest-run.mjs` emite dos tipos de línea legibles por el wrapper:
+
+```text
+INGEST_SUMMARY source=agromet status=partial total=21 ok=18 stale=2 failed=1 loaded=157 duration_s=120
+INGEST_ISSUE level=error station="Freirina Vallenar" ema=8 code=timeout message="Timeout de 20 s..."
+INGEST_ISSUE level=warning station="La Copa" ema=582 code=stale message="Dato desactualizado..."
+```
+
+Códigos de salida:
+
+| Código | Estado | Significado |
+|---:|---|---|
+| 0 | `success` | Todo cargó, sin errores ni advertencias. |
+| 2 | `partial` | Cargó algo, pero hay estaciones con error o datos viejos. |
+| 1 | `failed` | No se cargó nada o falló el proceso. |
+
+`woll-ingest@.service` declara `SuccessExitStatus=2`: una corrida parcial no
+marca la unidad como fallida, pero el detalle queda en `ingest.runs` y en el
+correo. Los timers siguen ejecutándose.
+
+Agromet usa `AGROMET_TIMEOUT_MS` (default 20000), `AGROMET_RETRIES` (default 2),
+`AGROMET_RETRY_DELAY_MS` (default 1000) y `AGROMET_STALE_HOURS` (default 24).
+Una lectura más antigua que el umbral se informa como advertencia (`stale`),
+no como error: Agromet puede tener la estación caída en origen.
+
+Si la corrida queda `partial` o `failed`, el wrapper envía un correo a
+`OPS_ALERT_EMAIL` con resumen, errores, advertencias, contexto y las últimas
+100 líneas del log. El aviso parcial se repite como máximo cada
+`WOLL_INGEST_ALERT_COOLDOWN_HOURS` (default 12) y se envía un aviso de
+recuperación cuando la fuente vuelve a `success`. El estado del cooldown vive
+en `/srv/woll/var/ingest/<fuente>.state` (ignorado por git).
+
 ## 4. Instalación
 
 Prerrequisitos en el VPS:
@@ -103,6 +137,9 @@ journalctl -u woll-ingest@daily.service --since today
 | CA-5 | VPS reiniciado | arranca systemd | `Persistent` recupera la corrida perdida | `journalctl` |
 | CA-6 | fallo de red | corre la ingesta | exit != 0 y el timer reintenta en la próxima | `systemctl status` |
 | CA-7 | dry-run | se ejecuta | imprime el comando sin llamar a la API/BD | script |
+| CA-8 | una estación desactualizada en origen | corre la ingesta | `partial`, exit 2, aviso con advertencia | `ingest.runs` + correo |
+| CA-9 | la misma corrida parcial | corre de nuevo dentro del cooldown | no repite el correo | estado local |
+| CA-10 | la fuente se recupera | corre la ingesta | aviso de recuperación una vez | correo |
 
 ## 7. Seguridad
 
