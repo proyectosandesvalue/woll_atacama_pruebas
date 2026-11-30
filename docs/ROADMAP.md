@@ -1332,8 +1332,9 @@ Bitácora cronológica descendente. Se actualiza al cierre de cada sesión.
   - **Detalle horario:** nueva tabla `ingest.station_hourly` (migración `079`)
     con una fila por fuente/estación/hora, `payload JSONB` y partición mensual
     on-demand. Agromet y los adapters JSON escriben el detalle; el diario sigue
-    en `indicator_values`. Backfill de 52.380 filas históricas con hora, sin
-    purga automática.
+    en `indicator_values`. Backfill de 52.380 filas históricas con hora; la
+    migración `080` excluye 48.883 filas de DGA (diarias) y deja 3.497 reales.
+    Sin purga automática.
 
 ### 2026-11-27
 - ✅ **Chat IA: precisión y análisis espacial (tools 14→24):** filtros

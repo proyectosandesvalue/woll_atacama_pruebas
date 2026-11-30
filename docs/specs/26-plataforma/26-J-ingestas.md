@@ -108,8 +108,9 @@ detalle por hora:
   borra. `ingest.runs.metadata.hourly_loaded` cuenta las filas horarias de la
   corrida.
 - La migración copia al detalle las filas históricas de
-  `ingest.indicator_values` que tienen hora distinta de medianoche. Es un
-  backfill de solo lectura: no elimina nada del diario.
+  `ingest.indicator_values` que tienen hora distinta de medianoche. Excluye
+  DGA: sus lecturas son diarias con una hora arbitraria, no detalle horario.
+  Es un backfill de solo lectura: no elimina nada del diario.
 - No hay purga automática. Si se define una retención, se aplica por partición
   mensual (`DROP TABLE`), sin tocar el diario.
 - Volumen estimado: 30-40 estaciones-fuente × 24 h × 30 días ≈ 22.000-29.000
