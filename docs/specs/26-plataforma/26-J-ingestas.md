@@ -77,9 +77,11 @@ no como error: Agromet puede tener la estación caída en origen.
 Si la corrida queda `partial` o `failed`, el wrapper envía un correo a
 `OPS_ALERT_EMAIL` con resumen, errores, advertencias, contexto y las últimas
 100 líneas del log. El aviso parcial se repite como máximo cada
-`WOLL_INGEST_ALERT_COOLDOWN_HOURS` (default 12) y se envía un aviso de
-recuperación cuando la fuente vuelve a `success`. El estado del cooldown vive
-en `/srv/woll/var/ingest/<fuente>.state` (ignorado por git).
+`WOLL_INGEST_ALERT_COOLDOWN_HOURS` (default 24). Si cambia el conjunto de
+errores/advertencias, o la corrida pasa de parcial a fallida, se avisa de
+inmediato sin esperar el cooldown. También se envía un aviso de recuperación
+cuando la fuente vuelve a `success`. El estado del cooldown vive en
+`/srv/woll/var/ingest/<fuente>.state` (ignorado por git).
 
 ## 4. Instalación
 

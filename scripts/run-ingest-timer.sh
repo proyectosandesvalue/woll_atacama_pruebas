@@ -10,7 +10,8 @@
 # - Corre `docker compose run --rm ingest ...`, guarda el log y envía un
 #   correo detallado si la corrida queda parcial o fallida.
 # - Un aviso parcial se repite como máximo cada
-#   WOLL_INGEST_ALERT_COOLDOWN_HOURS horas (default: 12).
+#   WOLL_INGEST_ALERT_COOLDOWN_HOURS horas (default: 24), salvo que cambie el
+#   conjunto de errores/advertencias o la corrida pase de parcial a fallida.
 #
 # Códigos de salida: 0 ok, 2 parcial, 1 fallida.
 #
@@ -33,8 +34,8 @@ read -r -a COMPOSE_CMD <<< "${WOLL_COMPOSE_CMD:-docker compose}"
 LOCK_FILE="/tmp/woll-ingest-${SOURCE}.lock"
 LOG_TAG="woll-ingest-${SOURCE}"
 NOTIFY_CMD="${WOLL_NOTIFY_CMD:-${COMPOSE_DIR}/deploy/vps/notify-alert.sh}"
-COOLDOWN_H="${WOLL_INGEST_ALERT_COOLDOWN_HOURS:-12}"
-[[ "$COOLDOWN_H" =~ ^[0-9]+$ ]] || COOLDOWN_H=12
+COOLDOWN_H="${WOLL_INGEST_ALERT_COOLDOWN_HOURS:-24}"
+[[ "$COOLDOWN_H" =~ ^[0-9]+$ ]] || COOLDOWN_H=24
 
 STATE_DIR="${WOLL_INGEST_STATE_DIR:-${COMPOSE_DIR}/var/ingest}"
 if ! mkdir -p "$STATE_DIR" 2>/dev/null; then
@@ -189,6 +190,15 @@ if [[ "$STATUS" != "ok" ]] && (( ${#ERRORS[@]} == 0 && ${#WARNINGS[@]} == 0 )); 
   )
 fi
 
+# Firma del conjunto de problemas: si cambia (nueva estación, se recupera,
+# aparece un error distinto), se avisa sin esperar el cooldown.
+ISSUE_SIGNATURE="$(
+  {
+    for item in "${ERRORS[@]}"; do printf 'E:%s\n' "$item"; done
+    for item in "${WARNINGS[@]}"; do printf 'W:%s\n' "$item"; done
+  } | sort | sha256sum | cut -d' ' -f1
+)"
+
 if [[ -n "$STATIONS_LINE" ]]; then
   s_total="$(summary_field "$STATIONS_LINE" total)"
   s_ok="$(summary_field "$STATIONS_LINE" ok)"
@@ -212,6 +222,7 @@ fi
 # ── Estado y cooldown por fuente ────────────────────────────────────────
 previous_status="$(sed -n 's/^status=//p' "$STATE_FILE" 2>/dev/null | tail -1 || true)"
 last_alert_epoch="$(sed -n 's/^last_alert_epoch=//p' "$STATE_FILE" 2>/dev/null | tail -1 || true)"
+previous_signature="$(sed -n 's/^signature=//p' "$STATE_FILE" 2>/dev/null | tail -1 || true)"
 [[ "$last_alert_epoch" =~ ^[0-9]+$ ]] || last_alert_epoch=0
 NOW_EPOCH="$(date +%s)"
 COOLDOWN_S=$((COOLDOWN_H * 3600))
@@ -262,7 +273,22 @@ case "$STATUS" in
     fi
     ;;
   partial|failed)
+    should_notify=0
+    reason=""
     if (( NOW_EPOCH - last_alert_epoch >= COOLDOWN_S )); then
+      should_notify=1
+      reason="cooldown vencido"
+    fi
+    if [[ -n "$previous_signature" && "$ISSUE_SIGNATURE" != "$previous_signature" ]]; then
+      should_notify=1
+      reason="cambió el conjunto de problemas"
+    fi
+    if [[ "$STATUS" == "failed" && "$previous_status" != "failed" ]]; then
+      should_notify=1
+      reason="pasó a fallida"
+    fi
+
+    if (( should_notify == 1 )); then
       if [[ "$STATUS" == "partial" ]]; then
         title="Ingesta ${SOURCE} con advertencias"
       else
@@ -270,6 +296,7 @@ case "$STATUS" in
       fi
       send_alert "$title" "$SUMMARY_TEXT"
       last_alert_epoch="$NOW_EPOCH"
+      echo "[${LOG_TAG}] aviso enviado (${reason:-primer aviso})."
     else
       remaining=$((COOLDOWN_S - (NOW_EPOCH - last_alert_epoch)))
       echo "[${LOG_TAG}] aviso silenciado por cooldown; próximo en ~$(((remaining + 3599) / 3600)) h."
@@ -280,6 +307,7 @@ esac
 {
   echo "status=${STATUS}"
   echo "last_alert_epoch=${last_alert_epoch}"
+  echo "signature=${ISSUE_SIGNATURE}"
   echo "updated_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 } >"${STATE_FILE}.tmp.$$"
 mv "${STATE_FILE}.tmp.$$" "$STATE_FILE"

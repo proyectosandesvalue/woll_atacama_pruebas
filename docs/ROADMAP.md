@@ -1313,7 +1313,8 @@ Bitácora cronológica descendente. Se actualiza al cierre de cada sesión.
   (exit 2) si cargó algo con estaciones fallidas o antiguas, y `failed`
   (exit 1) si no cargó nada; `ingest.runs` conserva el detalle. Los correos de
   ingesta, `ops-check` y backup ahora traen resumen, errores, advertencias,
-  contexto y log; la ingesta aplica cooldown por fuente y avisa la
+  contexto y log; la ingesta aplica un cooldown de 24 h, avisa de inmediato
+  si cambia el conjunto de problemas o la corrida pasa a fallida, y avisa la
   recuperación. Evidencia local: 735 tests pasan, 0 fallan (12 omitidos) y
   lint sin errores. En el VPS: Agromet quedó `partial` con 157 valores, exit
   2, correo enviado y `ingest.runs.status=partial`; Meteochile y RedMeteo
