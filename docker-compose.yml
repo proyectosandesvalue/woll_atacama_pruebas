@@ -216,6 +216,11 @@ services:
       GEO_PROVIDER: none
       METEOCHILE_USER: ${METEOCHILE_USER:-}
       METEOCHILE_TOKEN: ${METEOCHILE_TOKEN:-}
+      # Scraping Agromet: timeout, reintentos y umbral de dato desactualizado.
+      AGROMET_TIMEOUT_MS: ${AGROMET_TIMEOUT_MS:-20000}
+      AGROMET_RETRIES: ${AGROMET_RETRIES:-2}
+      AGROMET_RETRY_DELAY_MS: ${AGROMET_RETRY_DELAY_MS:-1000}
+      AGROMET_STALE_HOURS: ${AGROMET_STALE_HOURS:-24}
     entrypoint: ["node", "scripts/ingest-run.mjs"]
     networks:
       - internal
