@@ -1323,7 +1323,8 @@ Bitácora cronológica descendente. Se actualiza al cierre de cada sesión.
     `ingest_upsert_value` no actualizaba `entity_name`; las migraciones `077`
     y `078` normalizan la firma, los permisos y el tipo de columna en bases
     nuevas. Aplicadas en el VPS; la ingesta Agromet ya guarda el nombre de
-    estación, la hora de la observación y 0 filas sin nombre.
+    estación y 0 filas sin nombre. El agregado sigue siendo diario: el detalle
+    horario queda como propuesta separada (`station_hourly`).
   - **Umbral de backup:** `OPS_MAX_BACKUP_HOURS` pasa de 26 a 192 h (8 días)
     porque el timer es semanal; evita alertas de `ops-check` durante toda la
     semana por un backup que aún no vence.
