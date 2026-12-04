@@ -1,5 +1,91 @@
 import { RagError } from "./errors.js";
 
+const HTML_ENTITIES = {
+  amp: "&",
+  lt: "<",
+  gt: ">",
+  quot: '"',
+  apos: "'",
+  nbsp: " ",
+  aacute: "á",
+  eacute: "é",
+  iacute: "í",
+  oacute: "ó",
+  uacute: "ú",
+  ntilde: "ñ",
+  Aacute: "Á",
+  Eacute: "É",
+  Iacute: "Í",
+  Oacute: "Ó",
+  Uacute: "Ú",
+  Ntilde: "Ñ",
+  uuml: "ü",
+  Uuml: "Ü",
+};
+
+function decodeHtmlEntities(text) {
+  return String(text).replace(/&(#x[0-9a-f]+|#\d+|[a-z][a-z0-9]+);/gi, (match, entity) => {
+    if (entity[0] === "#") {
+      const code =
+        entity[1].toLowerCase() === "x"
+          ? Number.parseInt(entity.slice(2), 16)
+          : Number.parseInt(entity.slice(1), 10);
+      return Number.isFinite(code) ? String.fromCodePoint(code) : match;
+    }
+    return HTML_ENTITIES[entity] ?? HTML_ENTITIES[entity.toLowerCase()] ?? match;
+  });
+}
+
+function htmlToText(html) {
+  const text = String(html)
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
+    .replace(/<\/(p|div|section|article|header|footer|li|tr|h[1-6])>/gi, "\n\n")
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<[^>]+>/g, " ");
+  return decodeHtmlEntities(text)
+    .replace(/\r\n?/g, "\n")
+    .replace(/[ \t]+/g, " ")
+    .replace(/ *\n */g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
+/**
+ * Extrae texto de archivos planos (Markdown, TXT o HTML).
+ *
+ * Para textos legales se conserva un solo "page" y el chunker usa los
+ * encabezados (`Artículo`, `Título`, etc.) como sección de cita. No hay OCR:
+ * un archivo vacío se rechaza.
+ *
+ * @param {Buffer|Uint8Array|string} buffer
+ * @param {{ext?: string}} [opts]
+ * @returns {{pages: string[], pageCount: number}}
+ */
+export function extractText(buffer, { ext = ".txt" } = {}) {
+  const raw = Buffer.isBuffer(buffer)
+    ? buffer.toString("utf8")
+    : String(buffer ?? "");
+  let text = raw.replace(/^\uFEFF/, "");
+  const extension = String(ext || ".txt").toLowerCase();
+
+  if (extension === ".html" || extension === ".htm") {
+    text = htmlToText(text);
+  } else if (extension === ".md" || extension === ".markdown") {
+    text = text
+      .replace(/^\s{0,3}#{1,6}\s+/gm, "")
+      .replace(/\*\*(.*?)\*\*/g, "$1")
+      .replace(/__(.*?)__/g, "$1");
+  }
+
+  text = text.replace(/\r\n?/g, "\n").trim();
+  if (!text) {
+    throw new RagError("EMPTY_TEXT", "El archivo de texto no contiene texto.");
+  }
+
+  return { pages: [text], pageCount: 1 };
+}
+
 /**
  * Extrae texto página a página con pdfjs-dist.
  *

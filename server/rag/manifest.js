@@ -12,6 +12,7 @@ import { RagError } from "./errors.js";
 
 export const SLUG_RE = /^[a-z0-9][a-z0-9-]{1,80}$/;
 export const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+export const DOCUMENT_EXT_RE = /\.(pdf|md|markdown|txt|html?)$/i;
 
 /**
  * Valida una entrada del manifiesto. Lanza RagError con un `code` estable.
@@ -33,8 +34,11 @@ export function validateEntry(entry) {
     }
   }
 
-  if (!/\.pdf$/i.test(entry.file)) {
-    throw new RagError("BAD_FILE_TYPE", `${entry.slug}: el archivo debe ser .pdf.`);
+  if (!DOCUMENT_EXT_RE.test(entry.file)) {
+    throw new RagError(
+      "BAD_FILE_TYPE",
+      `${entry.slug}: el archivo debe ser .pdf, .md, .txt o .html.`
+    );
   }
 
   if (!/^https:\/\//i.test(entry.source_url)) {

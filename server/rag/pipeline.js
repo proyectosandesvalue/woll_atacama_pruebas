@@ -4,10 +4,10 @@ import path from "node:path";
 
 import { RagError } from "./errors.js";
 import { getRagConfig } from "./config.js";
-import { extractPdf } from "./extract.js";
+import { extractPdf, extractText } from "./extract.js";
 import { normalizeText, stripRepeatedLines } from "./normalize.js";
 import { chunkPages } from "./chunker.js";
-import { validateEntry } from "./manifest.js";
+import { DOCUMENT_EXT_RE, validateEntry } from "./manifest.js";
 
 export { validateEntry };
 
@@ -70,13 +70,14 @@ export function assertVectors(vectors, expectedCount, dim) {
 }
 
 /**
- * Lee y valida el PDF, sin salir de la carpeta del manifiesto.
+ * Lee y valida un documento (PDF, Markdown, TXT o HTML), sin salir de la
+ * carpeta del manifiesto.
  *
  * @param {any} entry
  * @param {string} baseDir
  * @param {{maxPdfBytes:number}} cfg
  */
-async function readPdf(entry, baseDir, cfg) {
+async function readDocument(entry, baseDir, cfg) {
   let baseReal;
   try {
     baseReal = await realpath(baseDir);
@@ -106,15 +107,23 @@ async function readPdf(entry, baseDir, cfg) {
   if (buffer.length > cfg.maxPdfBytes) {
     throw new RagError(
       "FILE_TOO_LARGE",
-      `${entry.slug}: el PDF supera el máximo de ${cfg.maxPdfBytes} bytes.`
+      `${entry.slug}: el archivo supera el máximo de ${cfg.maxPdfBytes} bytes.`
     );
   }
 
-  if (buffer.subarray(0, 5).toString("latin1") !== "%PDF-") {
+  const ext = path.extname(entry.file).toLowerCase();
+  if (!DOCUMENT_EXT_RE.test(entry.file)) {
+    throw new RagError(
+      "BAD_FILE_TYPE",
+      `${entry.slug}: el archivo debe ser .pdf, .md, .txt o .html.`
+    );
+  }
+
+  if (ext === ".pdf" && buffer.subarray(0, 5).toString("latin1") !== "%PDF-") {
     throw new RagError("NOT_A_PDF", `${entry.slug}: el archivo no tiene la firma %PDF-.`);
   }
 
-  return { buffer, hash: sha256(buffer) };
+  return { buffer, hash: sha256(buffer), ext };
 }
 
 /**
@@ -345,7 +354,7 @@ export async function ingestDocument({
     if (!dryRun && !pool) throw new RagError("NO_DB", "Falta el pool de PostgreSQL.");
     if (!dryRun && !embedder) throw new RagError("NO_EMBEDDER", "Falta el embedder.");
 
-    const read = await readPdf(entry, baseDir, cfg);
+    const read = await readDocument(entry, baseDir, cfg);
     hash = read.hash;
 
     if (!dryRun && !force && (await isUpToDate(pool, slug, hash, embedder.model))) {
@@ -353,29 +362,36 @@ export async function ingestDocument({
       return { slug, status: "skipped", reason: "sin cambios (sha256 idéntico)" };
     }
 
-    const extracted = await extractPdf(read.buffer, { maxPages: cfg.maxPages });
-    pageCount = extracted.pageCount;
+    let cleanedPages;
 
-    const cleanedPages = stripRepeatedLines(extracted.pages).map(normalizeText);
+    if (read.ext === ".pdf") {
+      const extracted = await extractPdf(read.buffer, { maxPages: cfg.maxPages });
+      pageCount = extracted.pageCount;
+      cleanedPages = stripRepeatedLines(extracted.pages).map(normalizeText);
 
-    if (needsOcr(cleanedPages, cfg.minCharsPerPage)) {
-      if (dryRun) {
+      if (needsOcr(cleanedPages, cfg.minCharsPerPage)) {
+        if (dryRun) {
+          return { slug, status: "needs_ocr", pageCount, chunks: 0 };
+        }
+
+        const doc = await persist(pool, {
+          entry,
+          hash,
+          pageCount,
+          status: "needs_ocr",
+          chunks: [],
+          vectors: [],
+          model: null,
+          insertBatch: cfg.insertBatch,
+        });
+
+        await recordRun(pool, { slug, documentId: doc.document_id, status: "needs_ocr" });
         return { slug, status: "needs_ocr", pageCount, chunks: 0 };
       }
-
-      const doc = await persist(pool, {
-        entry,
-        hash,
-        pageCount,
-        status: "needs_ocr",
-        chunks: [],
-        vectors: [],
-        model: null,
-        insertBatch: cfg.insertBatch,
-      });
-
-      await recordRun(pool, { slug, documentId: doc.document_id, status: "needs_ocr" });
-      return { slug, status: "needs_ocr", pageCount, chunks: 0 };
+    } else {
+      const extracted = extractText(read.buffer, { ext: read.ext });
+      pageCount = extracted.pageCount;
+      cleanedPages = extracted.pages.map(normalizeText);
     }
 
     const chunks = chunkPages(

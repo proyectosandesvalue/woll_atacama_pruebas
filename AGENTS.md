@@ -94,6 +94,7 @@ Reglas:
 - **Migración a Docker/VPS:** desde el inicio de la imagen PostgreSQL (PostGIS + pgvector) en Docker, todo el desarrollo es para el entorno Docker/VPS. Vercel + Supabase quedan congelados para demo; no agregar features ni dependencias específicas. La imagen local se replica en el servidor.
 - **Chat:** el LLM nunca escribe SQL; solo invoca RPCs tipadas.
 - **RAG:** la ingesta corre en `scripts/` (nunca en `api/`); los PDFs viven en `rag/inbox/` fuera de git y todo fragmento se marca `untrusted`. El corpus se declara en `rag/manifest.json` con licencia y `copyright_cleared: true`.
+- **Leyes (BCN):** la ingesta curada vive en `scripts/ingest-bcn.mjs` y `rag/legal/norms.json`; se guarda solo la versión vigente y `BCN_SECRET` vive en `.env`. El chat no llama a BCN en vivo: el texto se ingiere al RAG (`.md`/`.txt`/`.html` además de PDF) y se cita norma/artículo. Sin `license_cleared` no se publica en el manifiesto.
 - **Proxy externo:** `/api/proxy` es cerrado (allowlist en `server/proxy/services.js`); `INSTANCE_ID` y `CLIENT_SECRET` viven solo en el servidor. Ver `docs/integrations/proxy-servicios-externos.md`.
 - **Secretos:** solo en variables de entorno. `.env.staging` está en `.gitignore`.
 - **Seguridad frontend:** CSP en Nginx sin `unsafe-eval`; librerías y tipografías vendorizadas en `js/lib/` y `css/fonts/` (sin CDN); datos de API/GeoJSON escapados antes de `innerHTML`; `npm audit --omit=dev --audit-level=high` en CI. Ver `docs/specs/28-seguridad-frontend.md`.
@@ -126,6 +127,7 @@ npm run smoke:chat  # Smoke test end-to-end del orquestador (acepta una pregunta
 npm run eval:chat   # Golden set completo (equivale a run-golden-set.mjs --all)
 npm run ingest:dry  # Ingesta RAG: estima chunks/tokens/costo sin BD ni proveedor
 npm run ingest      # Ingesta RAG real (requiere RAG_DATABASE_URL + EMBEDDINGS_*)
+npm run ingest:bcn -- --dry-run # Normas BCN: valida rag/legal/norms.json (--fetch/--publish requieren BCN_SECRET)
 npm run migrate     # Aplica migraciones al PostgreSQL local
 npm run config:snapshot # Valida/publica la config del visor en admin.* (--dry-run/--publish/--check)
 npm run admin:user  # Alta/rotación del usuario admin; --new-totp es opcional

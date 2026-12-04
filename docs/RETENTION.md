@@ -34,6 +34,7 @@
 | Logs de API, Nginx y workers | Contenedores Docker | Rotación por tamaño: 10 MB × 5 archivos | `logging` de `docker-compose.yml` |
 | Copias de seguridad | Disco del VPS + copia externa | 14 días | `scripts/backup-postgres.sh` (26-G) |
 | Detalle horario de estaciones | `ingest.station_hourly` | Sin plazo automático (decisión 2026-11-30) | Se conserva; retención opcional por partición mensual |
+| Corpus legal BCN | `rag.documents` / `rag.chunks` | Mientras la norma esté vigente; se reemplaza al cambiar | Reingesta 43-A; sin PII |
 | Preferencia de tema | `localStorage` del navegador | Hasta borrar datos del sitio | Navegador; no se envía al servidor |
 
 ### 2.1. Preguntas sin respuesta

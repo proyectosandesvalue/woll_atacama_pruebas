@@ -13,7 +13,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { RagError } from "../rag/errors.js";
-import { normalizeEntry, validateEntry } from "../rag/manifest.js";
+import { DOCUMENT_EXT_RE, normalizeEntry, validateEntry } from "../rag/manifest.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 export const DEFAULT_MAX_PDF_BYTES = 25 * 1024 * 1024;
@@ -41,8 +41,11 @@ function safePath(file, baseDir) {
   if (relative.startsWith("..") || path.isAbsolute(relative)) {
     throw new RagError("BAD_FILE", "El archivo debe vivir dentro de rag/.");
   }
-  if (!/\.pdf$/i.test(absolute)) {
-    throw new RagError("BAD_FILE_TYPE", "El archivo debe ser .pdf.");
+  if (!DOCUMENT_EXT_RE.test(absolute)) {
+    throw new RagError(
+      "BAD_FILE_TYPE",
+      "El archivo debe ser .pdf, .md, .txt o .html."
+    );
   }
   return absolute;
 }

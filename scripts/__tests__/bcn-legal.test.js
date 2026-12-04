@@ -1,0 +1,119 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+import {
+  buildManifestEntry,
+  normalizeBcnJson,
+  normalizeBcnXml,
+  normalizeDate,
+  resolveIdFromSearchXml,
+  validateLegalList,
+} from "../lib/bcn.mjs";
+
+test("el listado de agua es válido y tiene normas verificadas", async () => {
+  const raw = await readFile(new URL("../../rag/legal/norms.json", import.meta.url), "utf8");
+  const data = JSON.parse(raw);
+  const result = validateLegalList(data);
+
+  assert.deepEqual(result.errors, []);
+  assert.equal(result.ok, true);
+  assert.ok(result.stats.total >= 20, `total=${result.stats.total}`);
+  assert.ok(result.stats.verified >= 15, `verified=${result.stats.verified}`);
+  assert.ok(result.stats.categories.agua === undefined);
+  assert.ok(result.stats.categories.codigo_aguas >= 2);
+  assert.ok(result.stats.categories.sanitario >= 5);
+  assert.ok(result.stats.categories.calidad_aguas >= 3);
+});
+
+test("normaliza la respuesta JSON de una norma", () => {
+  const result = normalizeBcnJson({
+    id_norma: 5605,
+    titulo: "CÓDIGO DE AGUAS",
+    organismo: ["MINISTERIO DE JUSTICIA"],
+    fecha_publicacion: "1981-10-29",
+    fecha_version: "2026-10-09",
+    articulos: [
+      { numero: "1", texto: "Las aguas se dividen en marítimas y terrestres." },
+      { numero: "5", texto: "No se podrán constituir derechos de aprovechamiento en glaciares." },
+    ],
+  });
+
+  assert.equal(result.id, 5605);
+  assert.match(result.text, /CÓDIGO DE AGUAS/);
+  assert.match(result.text, /Artículo 1\.- Las aguas/);
+  assert.match(result.text, /Artículo 5\.- No se podrán/);
+  assert.equal(result.publication, "1981-10-29");
+  assert.equal(result.version, "2026-10-09");
+});
+
+test("normaliza la respuesta XML y conserva los encabezados legales", () => {
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<Norma normaId="5605" fechaVersion="2026-10-09">
+  <Identificador>
+    <TiposNumeros><TipoNumero><Tipo>Decreto con Fuerza de Ley</Tipo><Numero>1122</Numero></TipoNumero></TiposNumeros>
+    <Organismos><Organismo>MINISTERIO DE JUSTICIA</Organismo></Organismos>
+    <FechaPublicacion>1981-10-29</FechaPublicacion>
+    <TituloNorma>FIJA TEXTO DEL CODIGO DE AGUAS</TituloNorma>
+  </Identificador>
+  <EstructurasFuncionales>
+    <EstructuraFuncional tipoParte="Título" numeroParte="I">
+      <Texto>Disposiciones generales</Texto>
+    </EstructuraFuncional>
+    <EstructuraFuncional tipoParte="Artículo" numeroParte="1">
+      <Texto>Las aguas se dividen en marítimas y terrestres.</Texto>
+    </EstructuraFuncional>
+    <EstructuraFuncional tipoParte="Artículo" numeroParte="5">
+      <Texto>No se podrán constituir derechos de aprovechamiento en glaciares.</Texto>
+    </EstructuraFuncional>
+  </EstructurasFuncionales>
+</Norma>`;
+
+  const result = normalizeBcnXml(xml);
+  assert.equal(result.id, 5605);
+  assert.match(result.text, /FIJA TEXTO DEL CODIGO DE AGUAS/);
+  assert.match(result.text, /Título I\.-/);
+  assert.match(result.text, /Artículo 1\.-/);
+  assert.match(result.text, /Artículo 5\.-/);
+  assert.equal(result.version, "2026-10-09");
+});
+
+test("resuelve idNorma desde una búsqueda XML", () => {
+  const xml = `<Normas>
+    <Norma><Id>111</Id><Tipo>Ley</Tipo><Numero>21075</Numero></Norma>
+    <Norma><Id>222</Id><Tipo>Decreto</Tipo><Numero>90</Numero></Norma>
+  </Normas>`;
+  assert.equal(resolveIdFromSearchXml(xml, { numero: "90", tipo: "Decreto" }), 222);
+  assert.equal(resolveIdFromSearchXml(xml, { numero: "999" }), 111);
+  assert.equal(resolveIdFromSearchXml("<Normas></Normas>"), null);
+});
+
+test("construye una entrada de manifiesto con licencia y tags", () => {
+  const entry = buildManifestEntry(
+    {
+      slug: "codigo-de-aguas",
+      title: "Código de Aguas",
+      category: "codigo_aguas",
+      tags: ["agua", "glaciares"],
+      license_cleared: true,
+      id_norma: 5605,
+      source_url: "https://www.bcn.cl/leychile/navegar?idNorma=5605",
+    },
+    { publication: "1981-10-29" }
+  );
+
+  assert.equal(entry.file, "inbox/legal/codigo-de-aguas.txt");
+  assert.equal(entry.copyright_cleared, true);
+  assert.equal(entry.publisher, "BCN");
+  assert.ok(entry.tags.includes("normativa"));
+  assert.ok(entry.tags.includes("bcn"));
+  assert.ok(entry.tags.includes("codigo_aguas"));
+});
+
+test("normaliza fechas de BCN", () => {
+  assert.equal(normalizeDate("1981-10-29"), "1981-10-29");
+  assert.equal(normalizeDate("29-10-1981"), "1981-10-29");
+  assert.equal(normalizeDate("29/10/1981"), "1981-10-29");
+  assert.equal(normalizeDate(""), null);
+  assert.equal(normalizeDate("sin fecha"), null);
+});

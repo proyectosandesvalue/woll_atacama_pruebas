@@ -48,8 +48,16 @@ test("faltan campos obligatorios", () => {
   assert.throws(() => validateEntry({ ...valid, title: undefined }), { code: "MISSING_FIELD" });
 });
 
-test("el archivo debe ser PDF", () => {
-  assert.throws(() => validateEntry({ ...valid, file: "inbox/doc.txt" }), {
+test("acepta PDF, Markdown, TXT y HTML; rechaza otros formatos", () => {
+  for (const file of [
+    "inbox/ley-a.pdf",
+    "inbox/ley-a.md",
+    "inbox/ley-a.txt",
+    "inbox/ley-a.html",
+  ]) {
+    assert.doesNotThrow(() => validateEntry({ ...valid, file }));
+  }
+  assert.throws(() => validateEntry({ ...valid, file: "inbox/doc.docx" }), {
     code: "BAD_FILE_TYPE",
   });
 });

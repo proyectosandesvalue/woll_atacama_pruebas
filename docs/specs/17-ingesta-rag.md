@@ -15,7 +15,7 @@
 
 ## 1. Objetivo y contexto
 
-Dejar en PostgreSQL un índice vectorial confiable, versionado y trazable de documentos PDF públicos, listo para que el Sprint 18 recupere fragmentos. No incluye recuperación, tool del chat ni citas.
+Dejar en PostgreSQL un índice vectorial confiable, versionado y trazable de documentos públicos (PDF y, desde 43-A, Markdown/TXT/HTML), listo para que el Sprint 18 recupere fragmentos. No incluye recuperación, tool del chat ni citas.
 
 ## 2. Alcance
 
@@ -71,7 +71,7 @@ Dejar en PostgreSQL un índice vectorial confiable, versionado y trazable de doc
 
 - `copyright_cleared` debe ser exactamente `true`; si falta, el documento se rechaza **antes** de leer el PDF y de llamar al proveedor.
 - `source_url` debe ser `https://`.
-- `file` debe terminar en `.pdf` y vivir dentro de la carpeta del manifiesto (protección contra path traversal).
+- `file` debe terminar en `.pdf`, `.md`, `.txt` o `.html` y vivir dentro de la carpeta del manifiesto (protección contra path traversal). Los textos planos se usan para fuentes API como BCN (43-A); el extractor PDF no cambia.
 - Los PDFs viven en `rag/inbox/`, fuera de git. Solo se versiona el manifiesto.
 
 ### 4.2. Tablas (`rag`)

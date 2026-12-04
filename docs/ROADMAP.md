@@ -1,7 +1,7 @@
 # ROADMAP.md — Plan de sprints
 
 > **Fuente de verdad del roadmap.** Se actualiza al inicio y al cierre de cada sesión de trabajo.
-> Última actualización: 2026-11-19.
+> Última actualización: 2026-12-04.
 >
 > **Infraestructura (2026-11-10):** el destino final es un **VPS propio** (Node persistente + PostgreSQL/PostGIS/pgvector + Nginx/Caddy + proxy persistente). **Vercel + Supabase son solo demo/staging**: Supabase alcanzó su límite de almacenamiento y Vercel Hobby no alcanza para producción. Las optimizaciones serverless son para la demo; no invertir en Upstash/Redis/cron para Vercel salvo que sea portable. **Sprint 26 es la prioridad de producción.** Ver ADR 005.
 > **Disparador de migración:** la creación de la **imagen Docker de PostgreSQL (PostGIS + pgvector)** marca el inicio de la migración. Desde ese commit, el entorno de desarrollo es Docker Compose/VPS, Vercel + Supabase quedan congelados para demo, y todo cambio debe funcionar primero en la imagen local y luego replicarse en el servidor.
@@ -78,7 +78,7 @@
 | 18 | Retrieval RAG + tool en chat | ✅ 18-A a 18-G con corpus de catastro y 24 tools; 4 casos inactivos por corpus pendiente | media | 18-22h | 17 |
 | 19 | APIs externas + CRUD | ⏳ pending | media | 15-25h | 16 |
 | 20 | Adapter real: meteorología | ⏳ pending | baja | 4-6h | 19 |
-| 21 | Adapter real: leyes (BCN) | ⏳ pending | baja | 6-8h | 19 |
+| 21 | Adapter real: leyes (BCN) | 🔶 parcial (lista agua + normalizadores + ingester dry-run; falta API Key y fetch real) | baja | 6-8h | 19 |
 | 22 | Alineación de documentación | 🔶 parcial (A-F cerrados; ajustes pendientes) | alta | 3-4h | — |
 | 23 | Hotfixes críticos del chat y la API | ✅ done | **crítica** | 14-15h | — |
 | 24 | Decisiones y alcance de entrega | ⏳ pending | alta | 5-6h | — |
@@ -98,7 +98,7 @@
 | 40 | Orquestación determinística del chat (épica) | 🔶 parcial (40-C y 40-D.2 cerrados) | alta | 26-31h | 25-A, 25-D |
 | 41 | Recetas de análisis (épica) | ⏳ pending | media | 14-20h + experto | 40-C |
 | 42 | Ingesta de fuentes externas (DGAC, ArClim) | 🔄 parcial (42-A y 42-C completados) | media | 18-28h | 24-A, 24-B |
-| 43 | Normativa urbana: BCN + planes reguladores | ⏳ pending | media | 20-32h | 17, 18, 41-A |
+| 43 | Normativa urbana: BCN + planes reguladores | 🔶 parcial (43-A: RAG texto, lista agua y scaffold BCN; 43-B/C/D pendientes) | media | 20-32h | 17, 18, 41-A |
 | 44 | Catálogo de indicadores satelitales Copernicus | ✅ done | media | 8-10h | proxy (2026-11-06) |
 | 45 | Panel admin: ingesta RAG + gestor de APIs | 🔶 local (45-A/45-B ✅; VPS pendiente) | alta | 24-30h | 14/15, 17, 19 |
 | 46 | Taxonomía normalizada + sidebar | 🔶 local (46-A/46-B/46-C ✅; VPS pendiente) | alta | 20-26h | 14/15, 45 |
@@ -494,7 +494,9 @@ inactivos hasta cargar esos documentos.
 
 ### Sprint 21 — Adapter real: leyes (BCN)
 
-**Estado**: ⏳ pending · **Prioridad**: baja · **Duración**: 6-8h · **Dependencias**: 19
+**Estado**: 🔶 parcial · **Prioridad**: baja · **Duración**: 6-8h · **Dependencias**: 19
+
+**Implementado (2026-12-04):** listado curado `rag/legal/norms.json` para agua; normalizadores BCN JSON/XML; extensión del RAG para `.md`/`.txt`/`.html`; ingester `scripts/ingest-bcn.mjs` con `--dry-run`, `--fetch`, `--publish`, rate limit y tests. Falta la API Key de BCN para el fetch real y la validación de términos.
 
 ---
 
@@ -1040,7 +1042,7 @@ y eliminación.
 
 ### Sprint 43 — Normativa urbana: BCN + planes reguladores
 
-**Estado**: ⏳ pending · **Prioridad**: media · **Duración**: 20-32h · **Dependencias**: 17, 18, 41-A, 42-A
+**Estado**: 🔶 parcial (43-A scaffold) · **Prioridad**: media · **Duración**: 20-32h · **Dependencias**: 17, 18, 41-A, 42-A
 
 **Objetivo**: responder "¿qué norma aplica en esta zona?" uniendo textos (LGUC, OGUC, ordenanzas) con la zonificación de cada comuna (ADR 018).
 
@@ -1049,6 +1051,8 @@ y eliminación.
 - 43-B: ingesta de textos de PRC.
 - 43-C: zonificación de PRC en PostGIS.
 - 43-D: receta `normativa_predio`.
+
+**43-A (2026-12-04, parcial):** el RAG acepta `.md`/`.txt`/`.html` además de PDF; listado curado de 21 normas de agua en `rag/legal/norms.json`; ingester `scripts/ingest-bcn.mjs` con `--dry-run`, `--fetch`, `--publish`, normalizadores JSON/XML y tests. Falta la API Key de BCN, el fetch real, la tool `search_legal` y el golden set legal.
 
 ### Decisiones abiertas de los Sprints 40-43
 
@@ -1304,6 +1308,17 @@ preguntas pendientes para triage operativo.
 ## Sesiones de trabajo
 
 Bitácora cronológica descendente. Se actualiza al cierre de cada sesión.
+
+### 2026-12-04
+- 🔶 **43-A (BCN al RAG, fase agua):** el pipeline RAG acepta `.md`, `.txt` y
+  `.html` además de PDF; se agregó el listado curado de 21 normas de agua en
+  `rag/legal/norms.json` (Código de Aguas, calidad de aguas, glaciares y
+  saneamiento), mapeado a las capas existentes. El ingester
+  `scripts/ingest-bcn.mjs` valida la lista, resuelve `idNorma`, descarga la
+  versión vigente, normaliza JSON/XML y publica en el manifiesto solo si
+  `license_cleared`. Tests: extracción de texto, listado, normalizadores y
+  dry-run. Pendiente: API Key de BCN, fetch real, tool `search_legal` y golden
+  set legal.
 
 ### 2026-11-30
 - ✅ **Ingesta Agromet y alertas operativas:** el parser acepta la fecha de
