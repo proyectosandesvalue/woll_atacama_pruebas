@@ -123,6 +123,8 @@ Esta fase agrega el soporte de archivos de texto al pipeline RAG (hoy solo PDF),
 | 43-A.5 | Tool `search_legal` o filtro de corpus + prompt | 4 | ⏳ |
 | 43-A.6 | Golden set legal + `eval:rag` + cierre | 4 | ⏳ |
 
+**Estado en VPS (2026-12-04):** imágenes `woll/api` y `woll/rag-worker` reconstruidas; `rag-worker` recreado con el extractor de texto; `scripts/ingest-bcn.mjs --dry-run` validado dentro del contenedor API. Falta `BCN_SECRET` para `--fetch`/`--publish`.
+
 ## 7. Tests requeridos
 
 - `server/rag/__tests__/extract.test.js`: texto plano, Markdown, HTML, vacío.

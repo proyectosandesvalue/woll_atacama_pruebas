@@ -1317,8 +1317,9 @@ Bitácora cronológica descendente. Se actualiza al cierre de cada sesión.
   `scripts/ingest-bcn.mjs` valida la lista, resuelve `idNorma`, descarga la
   versión vigente, normaliza JSON/XML y publica en el manifiesto solo si
   `license_cleared`. Tests: extracción de texto, listado, normalizadores y
-  dry-run. Pendiente: API Key de BCN, fetch real, tool `search_legal` y golden
-  set legal.
+  dry-run. En el VPS se reconstruyeron `api` y `rag-worker`; el dry-run de BCN
+  quedó validado dentro del contenedor. Pendiente: API Key de BCN, fetch real,
+  tool `search_legal` y golden set legal.
 
 ### 2026-11-30
 - ✅ **Ingesta Agromet y alertas operativas:** el parser acepta la fecha de
