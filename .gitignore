@@ -42,6 +42,8 @@ data/
 rag/inbox/*
 !rag/inbox/.gitkeep
 rag/**/*.pdf
+# Sidecar de control que genera scripts/ingest-bcn.mjs en runtime
+rag/legal/index.json
 
 # Dumps/backups locales (nunca se versionan)
 backups/

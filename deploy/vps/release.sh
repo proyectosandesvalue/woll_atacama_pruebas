@@ -45,9 +45,9 @@ die() { printf '[release] ERROR: %s\n' "$*" >&2; exit 1; }
 [ -f .env.backup ] || die "falta /srv/woll/.env.backup"
 
 # ── 1. Árbol limpio y sin divergencia ────────────────────────────────
-# rag/manifest.json es dato de runtime (lo edita el panel) y no debe
-# bloquear un release.
-DIRTY="$(git status --porcelain -- . ':(exclude)rag/manifest.json' || true)"
+# rag/manifest.json y rag/legal/index.json son datos de runtime (los edita
+# el panel o el ingester) y no deben bloquear un release.
+DIRTY="$(git status --porcelain -- . ':(exclude)rag/manifest.json' ':(exclude)rag/legal/index.json' || true)"
 [ -z "$DIRTY" ] || die "hay cambios locales en $ROOT; el deploy solo avanza con el árbol limpio"
 git fetch -q origin
 CURRENT="$(git rev-parse --short HEAD)"
