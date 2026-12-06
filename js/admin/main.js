@@ -76,6 +76,7 @@ const state = {
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const THEME_KEY = "woll-theme";
+const NAV_DRAWER_MQ = window.matchMedia("(max-width: 1024px)");
 
 function applyTheme(theme, persist = true) {
   const next = theme === "light" ? "light" : "dark";
@@ -304,6 +305,7 @@ function setLoginError(message) {
 }
 
 function showLogin() {
+  setNavDrawer(false);
   $("#adminView").hidden = true;
   $("#loginView").hidden = false;
   setCsrfToken(null);
@@ -360,6 +362,7 @@ function showLoginCode(challengeId) {
 function showApp(session) {
   $("#loginView").hidden = true;
   $("#adminView").hidden = false;
+  setNavDrawer(false);
   state.role = session.role === "owner" ? "owner" : "editor";
   $("#sessionUser").textContent = session.user || "—";
   $("#sessionExpiry").textContent = session.expiresAt
@@ -376,6 +379,10 @@ function applyRoleUi() {
   document.body.dataset.role = state.role;
   for (const element of document.querySelectorAll('[data-requires="owner"]')) {
     element.hidden = !owner;
+  }
+  for (const group of document.querySelectorAll(".nav-group")) {
+    const items = [...group.querySelectorAll(".nav-item")];
+    group.hidden = items.length === 0 || items.every((item) => item.hidden);
   }
   if (!owner && ["apis", "chat", "audit"].includes(state.view)) {
     state.view = "config";
@@ -422,6 +429,66 @@ function selectView(view) {
   if (view === "audit") loadAudit();
   if (view !== "rag") stopRagPolling();
   if (view !== "layers") stopLayerPolling();
+}
+
+function navElements() {
+  return {
+    shell: $("#adminView"),
+    nav: $("#adminNav"),
+    toggle: $("#navToggle"),
+    icon: $("#navToggleIcon"),
+    backdrop: $("#adminNavBackdrop"),
+    main: $("#adminMain"),
+  };
+}
+
+function setNavDrawer(open, { restoreFocus = false } = {}) {
+  const { shell, nav, toggle, icon, backdrop, main } = navElements();
+  if (!shell || !nav || !toggle) return;
+
+  const drawer = NAV_DRAWER_MQ.matches;
+  const isOpen = Boolean(open) && drawer;
+
+  shell.classList.toggle("nav-open", isOpen);
+  document.body.classList.toggle("nav-open", isOpen);
+  toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+  toggle.setAttribute(
+    "aria-label",
+    isOpen ? "Cerrar menú de secciones" : "Abrir menú de secciones"
+  );
+  if (icon) icon.textContent = isOpen ? "close" : "menu";
+  if (backdrop) backdrop.hidden = !isOpen;
+  if (main) main.inert = isOpen;
+  nav.inert = drawer && !isOpen;
+  if (drawer && !isOpen) nav.setAttribute("aria-hidden", "true");
+  else nav.removeAttribute("aria-hidden");
+
+  if (isOpen) {
+    const active = nav.querySelector(".nav-item.is-active") || nav.querySelector(".nav-item");
+    active?.focus({ preventScroll: true });
+  } else if (restoreFocus && drawer) {
+    toggle.focus({ preventScroll: true });
+  }
+}
+
+function bindNavDrawer() {
+  const { toggle, backdrop } = navElements();
+  toggle?.addEventListener("click", () => {
+    const open = !$("#adminView")?.classList.contains("nav-open");
+    setNavDrawer(open);
+  });
+  backdrop?.addEventListener("click", () => setNavDrawer(false, { restoreFocus: true }));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && $("#adminView")?.classList.contains("nav-open")) {
+      setNavDrawer(false, { restoreFocus: true });
+    }
+  });
+  const closeOnViewportChange = () => setNavDrawer(false);
+  if (typeof NAV_DRAWER_MQ.addEventListener === "function") {
+    NAV_DRAWER_MQ.addEventListener("change", closeOnViewportChange);
+  } else {
+    NAV_DRAWER_MQ.addListener(closeOnViewportChange);
+  }
 }
 
 async function withAuth(promise) {
@@ -1405,6 +1472,14 @@ function setDemandBadge(count) {
   const value = Number(count) || 0;
   badge.textContent = value > 99 ? "99+" : String(value);
   badge.hidden = value === 0;
+  if (value === 0) {
+    badge.removeAttribute("aria-label");
+    badge.removeAttribute("title");
+  } else {
+    const label = `${value} ${value === 1 ? "pregunta pendiente" : "preguntas pendientes"}`;
+    badge.setAttribute("aria-label", label);
+    badge.title = label;
+  }
 }
 
 async function loadDemandBadge() {
@@ -3426,7 +3501,13 @@ function bindEvents() {
   });
 
   for (const button of document.querySelectorAll(".nav-item")) {
-    button.addEventListener("click", () => selectView(button.dataset.view));
+    button.addEventListener("click", () => {
+      selectView(button.dataset.view);
+      if ($("#adminView")?.classList.contains("nav-open")) {
+        setNavDrawer(false);
+        $("#viewTitle")?.focus({ preventScroll: true });
+      }
+    });
   }
 
   for (const id of ["themeToggle", "loginThemeToggle"]) {
@@ -3819,6 +3900,7 @@ async function boot() {
   bindEvents();
   bindHelpPopovers();
   bindFormDrawers();
+  bindNavDrawer();
 
   const resetToken = new URLSearchParams(window.location.search).get("reset");
   if (resetToken) {
