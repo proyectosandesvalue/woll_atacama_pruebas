@@ -7,7 +7,7 @@
 | Tamaño | Mediano |
 | Duración estimada | 12-16 h (fase 1: agua) |
 | Dependencias | 17 (RAG), 18-D (search_documents), 41-A, 42-A |
-| Última revisión | 2026-12-04 |
+| Última revisión | 2026-12-06 |
 
 ## 1. Objetivo y contexto
 
@@ -21,6 +21,7 @@ Esta fase agrega el soporte de archivos de texto al pipeline RAG (hoy solo PDF),
 - Pipeline RAG: aceptar `.pdf`, `.md`, `.txt` y `.html`; conservar el chunker legal (`Artículo`, `Título`, `Capítulo`).
 - Listado curado `rag/legal/norms.json` para la dimensión agua, con IDs BCN verificados y consultas para los pendientes.
 - Listado curado `rag/legal/agricultura.json` para la dimensión agricultura, alineado a las capas de `js/config/agricultura.js`, y checklist manual `rag/legal/descarga-agricultura.md`.
+- Catálogo `rag/legal/dga-catalogo.json` con el inventario de la página de legislación de la DGA (124 documentos únicos), prioridades de carga y verificación de capa de texto; checklist `rag/legal/descarga-dga.md`.
 - Ingester `scripts/ingest-bcn.mjs`: validación, `--dry-run`, `--fetch`, `--publish`, `--only`, `--limit`, `--list`, rate limit y backoff.
 - Texto normalizado en `rag/inbox/legal/<slug>.txt` y metadatos en `rag/legal/index.json`.
 - Entradas del manifiesto RAG con `publisher=BCN`, `source_url`, `license`, `published_at`, `tags`, `copyright_cleared`.
@@ -31,7 +32,7 @@ Esta fase agrega el soporte de archivos de texto al pipeline RAG (hoy solo PDF),
 - Tabla estructurada `ingest.legal_norms` y consultas por vigencia/tipo (fase posterior).
 - Tool específica `search_legal`: en esta fase se usa `search_documents`; la tool dedicada queda para 43-A.5.
 - Planes reguladores (43-B), zonificación (43-C), receta `normativa_predio` (43-D).
-- Otras dimensiones (agricultura, minería, energía, etc.).
+- Otras dimensiones fuera de agua y agricultura (minería, energía, riesgos, planificación).
 - Asesoría legal o interpretación automática de la norma.
 
 ## 3. Reglas del CONTRACT que aplican
@@ -100,6 +101,30 @@ Esta fase agrega el soporte de archivos de texto al pipeline RAG (hoy solo PDF),
 - Cuota estándar oficial: 500 solicitudes/24 h. El ingester aplica 1,2 s entre llamadas, reintentos y backoff.
 - Solo se guarda la versión vigente; la respuesta se normaliza a texto con encabezados `Artículo N.-`, `Título`, etc.
 
+### 4.4 Fuente DGA y capa de texto
+
+La página `https://dga.mop.gob.cl/legislacion/` es la fuente primaria de la DGA
+para agua. Se revisó el 2026-12-06 y se guardó el inventario en
+`rag/legal/dga-catalogo.json`:
+
+- 127 enlaces listados, 124 documentos únicos y 3 URLs repetidas.
+- Secciones: Leyes (15), Normativa de Aguas (72 únicos) y Circulares (37). La
+  Resolución 3.183/2026 aparece en Leyes y Normativa; se cuenta una sola vez.
+- Prioridades: `nucleo` (22), `criterio` (42), `procedimiento` (52), `historico`
+  (6), `referencia` (1) y `cross_ref` (1, D.S. 40/2012 ya está en `norms.json`).
+- ZIP por sección: Leyes `8d2a6fdf605c12c42dc83affdbf86548`; Normativa de Aguas
+  `b731304099e75a88f7766ee323e64fb3`; Circulares
+  `6c55a1e9a56dbc791a473df82207aa77`.
+- **Cinco reglamentos del núcleo no tienen capa de texto**: D.S. 53/2020,
+  D.S. 50/2015, D.S. 203/2013, D.S. 14/2012 y D.S. 177/2012. El pipeline los
+  rechaza como `needs_ocr`; hay que usar la versión BCN en texto o aplicar OCR
+  antes de cargarlos.
+- La página mezcla tipos: la sección Leyes incluye una resolución y la
+  Constitución. El catálogo deduce el tipo del título y lo marca para revisión.
+
+El catálogo no publica nada por sí solo: es una lista de descarga y priorización.
+La carga sigue siendo manual y pasa por el manifiesto RAG.
+
 ## 5. Criterios de aceptación
 
 | # | Dado | Cuando | Entonces | Verificación |
@@ -112,6 +137,8 @@ Esta fase agrega el soporte de archivos de texto al pipeline RAG (hoy solo PDF),
 | CA-6 | `license_cleared=false` | `--publish` | no se agrega al manifiesto; se informa | test/manual |
 | CA-7 | una norma publicada | se consulta el chat | cita norma/artículo y no inventa | golden set |
 | CA-8 | una norma cambia | se reingesta | nueva versión reemplaza a la anterior; la vieja queda `superseded` | integración |
+| CA-9 | `rag/legal/dga-catalogo.json` | se valida | 124 documentos únicos, slugs y URLs sin duplicados, 22 en el núcleo y 5 escaneos marcados | test |
+| CA-10 | `rag/legal/norms.json` | se valida | 39 normas, sin `idNorma` duplicados y con el D.S. 50/2020 corregido | test |
 
 ## 6. Plan por sub-sprint
 
@@ -124,10 +151,13 @@ Esta fase agrega el soporte de archivos de texto al pipeline RAG (hoy solo PDF),
 | 43-A.5 | Tool `search_legal` o filtro de corpus + prompt | 4 | ⏳ |
 | 43-A.6 | Golden set legal + `eval:rag` + cierre | 4 | ⏳ |
 | 43-A.7 | Listado agricultura + checklist + cross-refs | 3 | ✅ |
+| 43-A.8 | Catálogo DGA + núcleo de agua + detección de escaneos | 3 | ✅ |
 
 **Estado en VPS (2026-12-04):** imágenes `woll/api` y `woll/rag-worker` reconstruidas; `rag-worker` recreado con el extractor de texto; `scripts/ingest-bcn.mjs --dry-run` validado dentro del contenedor API. Falta `BCN_SECRET` para `--fetch`/`--publish`.
 
 **Agricultura (43-A.7, 2026-12-06):** listado de 20 normas en `rag/legal/agricultura.json`, alineado a `viveros_sag`, catastro frutícola, plantas de embalaje, cámaras de frío, suelo, canales y satélite. Incluye 5 normas transversales que se reutilizan desde la lista de agua (`cross_refs`) y 4 fichas por confirmar al abrir BCN. La descarga es manual mientras la autorización de uso siga pendiente.
+
+**DGA (43-A.8, 2026-12-06):** catálogo de 124 documentos únicos en `rag/legal/dga-catalogo.json`, checklist `rag/legal/descarga-dga.md` y ampliación del listado de agua a 39 normas. Se corrigió el D.S. 50 de servicios sanitarios rurales (es de 2020, no de 2015) y se detectaron cinco reglamentos escaneados que requieren OCR o la versión BCN. El ZIP de Normativa de Aguas supera los 100 MB; conviene bajar por documento si se corta.
 
 ## 7. Tests requeridos
 
@@ -135,6 +165,7 @@ Esta fase agrega el soporte de archivos de texto al pipeline RAG (hoy solo PDF),
 - `server/rag/__tests__/pipeline.test.js`: extensiones permitidas.
 - `server/rag/__tests__/text.test.js`: dry-run de un texto legal y chunks.
 - `scripts/__tests__/bcn-legal.test.js`: listado, JSON, XML, búsqueda, manifiesto y fechas.
+- `scripts/__tests__/dga-catalogo.test.js`: inventario DGA, unicidad de slugs/URLs, núcleo, escaneos y consistencia con `norms.json`.
 - Manual: `node scripts/ingest-bcn.mjs --dry-run`; con clave, `--fetch --only codigo-de-aguas` y `--publish`.
 - Golden set: preguntas de cauces, glaciares, calidad de aguas y saneamiento con cita.
 
@@ -156,11 +187,13 @@ Esta fase agrega el soporte de archivos de texto al pipeline RAG (hoy solo PDF),
 | R3 | ¿Solo versión vigente? | sí (aprobado) | no |
 | R4 | ¿Se agregan normas secundarias por cuenca? | segunda etapa | no |
 | R5 | ¿Tool dedicada o `search_documents` con filtro? | filtro primero; tool después | no |
+| R6 | ¿Se aplica OCR a los cinco reglamentos escaneados de la DGA? | usar la versión BCN en texto; OCR solo si no hay alternativa | no para el catálogo, sí para cargarlos |
 
 ## 10. Riesgos, reversión y documentación
 
 - **Riesgo:** la API cambia de forma o de auth. Mitigación: normalizadores tolerantes, `--dry-run`, índice sidecar y logs claros.
 - **Riesgo:** se publica texto sin licencia clara. Mitigación: `license_cleared` y `copyright_cleared`; el publicador se niega si falta.
+- **Riesgo:** se cargan PDFs escaneados y el chat queda sin texto. Mitigación: el catálogo marca `text_layer=false` y el pipeline responde `needs_ocr`; no se inventa contenido.
 - **Reversión:** quitar entradas del manifiesto por `slug`; los `.txt` viven en `rag/inbox/` (ignorado) y no hay cambios de schema.
 - **Documentación:** esta spec, `docs/specs/17-ingesta-rag.md` (soporte de texto), `docs/RETENTION.md`, `CHANGELOG.md`, `ROADMAP.md`.
 

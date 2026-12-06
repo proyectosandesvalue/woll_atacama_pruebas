@@ -1,14 +1,16 @@
 {
   "version": 1,
   "dimension": "agua",
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-06",
   "source": "BCN Ley Chile",
   "policy": "Solo versión vigente. El ingester reemplaza la entrada del manifiesto cuando cambia el texto; no guarda versiones históricas.",
   "license": "BCN Ley Chile. Uso con atribución y sujeto a los términos de la API. El chat cita pasajes; no redistribuye el texto completo.",
   "notes": [
-    "Borrador para revisión jurídica y de dominio. Los IDs verificados provienen de BCN; los que tienen id_norma null se resuelven con la API Key y bcn_query.",
-    "No existe una ley específica de glaciares vigente. La protección se cubre con el Código de Aguas, la Ley 21.435, la Ley 19.300 y el Reglamento del SEIA.",
-    "Las normas secundarias de calidad ambiental por cuenca (Huasco, Copiapó, etc.) se agregarán en una segunda etapa."
+    "Listado curado para la dimensión agua. Los IDs verificados provienen de BCN; las normas del catálogo DGA se contrastaron con la página de legislación de la DGA y con BCN.",
+    "No existe una ley específica de glaciares vigente. La protección se cubre con el Código de Aguas, la Ley 21.435, la Ley 19.300, el Reglamento del SEIA y el D.S. 50/2023 sobre información de glaciares y nieves.",
+    "Las normas secundarias de calidad ambiental por cuenca (Huasco, Copiapó, etc.) se agregarán en una segunda etapa.",
+    "El catálogo completo de la DGA vive en rag/legal/dga-catalogo.json y el checklist en rag/legal/descarga-dga.md. Cinco reglamentos del núcleo están escaneados y requieren OCR o la versión BCN en texto.",
+    "La descarga es manual mientras la autorización de uso de BCN está pendiente. No publicar el corpus en el chat hasta confirmarla."
   ],
   "norms": [
     {
@@ -22,8 +24,18 @@
       "bcn_query": "Código de Aguas",
       "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=5605",
       "published_at": "1981-10-29",
-      "tags": ["agua", "codigo-de-aguas", "derechos-de-agua", "glaciares"],
-      "layers": ["derechos_agua_2025", "cuencas_dga", "acuiferos", "glaciares"],
+      "tags": [
+        "agua",
+        "codigo-de-aguas",
+        "derechos-de-agua",
+        "glaciares"
+      ],
+      "layers": [
+        "derechos_agua_2025",
+        "cuencas_dga",
+        "acuiferos",
+        "glaciares"
+      ],
       "relevance": "Marco general de las aguas terrestres, derechos de aprovechamiento y prohibición de derechos en glaciares.",
       "status": "vigente",
       "verified": true,
@@ -40,8 +52,19 @@
       "bcn_query": "Ley 21.435 reforma el Código de Aguas",
       "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1174443",
       "published_at": "2022-04-06",
-      "tags": ["agua", "codigo-de-aguas", "reforma", "glaciares", "caudal-ecologico"],
-      "layers": ["derechos_agua_2025", "cuencas_dga", "acuiferos", "glaciares"],
+      "tags": [
+        "agua",
+        "codigo-de-aguas",
+        "reforma",
+        "glaciares",
+        "caudal-ecologico"
+      ],
+      "layers": [
+        "derechos_agua_2025",
+        "cuencas_dga",
+        "acuiferos",
+        "glaciares"
+      ],
       "relevance": "Reconoce el agua y el saneamiento como derecho humano, prioriza usos y prohíbe derechos de aprovechamiento en glaciares.",
       "status": "vigente",
       "verified": true,
@@ -58,8 +81,19 @@
       "bcn_query": "Ley 19.300 Bases Generales del Medio Ambiente",
       "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=30667",
       "published_at": "1994-03-09",
-      "tags": ["ambiente", "eia", "agua", "glaciares"],
-      "layers": ["glaciares", "hidrografia", "humedales", "plantas_desaladoras_puntos", "plantas_aguas_servidas"],
+      "tags": [
+        "ambiente",
+        "eia",
+        "agua",
+        "glaciares"
+      ],
+      "layers": [
+        "glaciares",
+        "hidrografia",
+        "humedales",
+        "plantas_desaladoras_puntos",
+        "plantas_aguas_servidas"
+      ],
       "relevance": "Exige evaluación de impacto ambiental para proyectos que afecten glaciares, humedales, cursos de agua y recursos hídricos.",
       "status": "vigente",
       "verified": true,
@@ -76,8 +110,19 @@
       "bcn_query": "Decreto 40 2012 Reglamento Sistema de Evaluación de Impacto Ambiental",
       "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1053563",
       "published_at": null,
-      "tags": ["ambiente", "seia", "agua", "glaciares"],
-      "layers": ["glaciares", "hidrografia", "humedales", "plantas_desaladoras_puntos", "plantas_aguas_servidas"],
+      "tags": [
+        "ambiente",
+        "seia",
+        "agua",
+        "glaciares"
+      ],
+      "layers": [
+        "glaciares",
+        "hidrografia",
+        "humedales",
+        "plantas_desaladoras_puntos",
+        "plantas_aguas_servidas"
+      ],
       "relevance": "Detalla los proyectos y efectos que entran al SEIA, incluidos glaciares, caudales y ecosistemas acuáticos.",
       "status": "vigente",
       "verified": true,
@@ -94,8 +139,17 @@
       "bcn_query": "Ley 21.455 Ley Marco de Cambio Climático",
       "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1177286",
       "published_at": "2022-06-13",
-      "tags": ["cambio-climatico", "agua", "seguridad-hidrica", "glaciares"],
-      "layers": ["glaciares", "cuencas_dga", "humedales"],
+      "tags": [
+        "cambio-climatico",
+        "agua",
+        "seguridad-hidrica",
+        "glaciares"
+      ],
+      "layers": [
+        "glaciares",
+        "cuencas_dga",
+        "humedales"
+      ],
       "relevance": "Marco de adaptación y seguridad hídrica; se relaciona con la gestión de cuencas y glaciares.",
       "status": "vigente",
       "verified": true,
@@ -103,20 +157,29 @@
     },
     {
       "slug": "ds-50-2023-glaciares-dga",
-      "title": "D.S. N° 50 de 2023, reglamento sobre la red de monitoreo e inventario de glaciares y nieves",
+      "title": "D.S. N° 50 de 2023, reglamento sobre la información de la red de monitoreo e inventario de glaciares y nieves",
       "category": "glaciares",
       "tipo": "Decreto Supremo",
       "numero": "50",
       "year": 2023,
-      "id_norma": null,
+      "id_norma": 1200021,
       "bcn_query": "Decreto 50 2023 reglamento red de monitoreo inventario glaciares y nieves",
-      "source_url": null,
-      "published_at": null,
-      "tags": ["glaciares", "nieves", "monitoreo", "dga"],
-      "layers": ["glaciares", "cuencas_dga"],
-      "relevance": "Regula la información que la DGA debe publicar sobre la red de monitoreo e inventario de glaciares y nieves.",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1200021",
+      "published_at": "2024-01-11",
+      "tags": [
+        "agua",
+        "glaciares",
+        "nieves",
+        "dga",
+        "monitoreo"
+      ],
+      "layers": [
+        "glaciares",
+        "cuencas_dga"
+      ],
+      "relevance": "Regula la información que la DGA debe proporcionar y publicar sobre la red de monitoreo e inventario de glaciares y nieves.",
       "status": "vigente",
-      "verified": false,
+      "verified": true,
       "license_cleared": true
     },
     {
@@ -130,8 +193,19 @@
       "bcn_query": "Decreto 90 2000 norma emisión residuos líquidos aguas marinas continentales superficiales",
       "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=182637",
       "published_at": "2001-03-07",
-      "tags": ["agua", "calidad-aguas", "riles", "descargas"],
-      "layers": ["puntos_descargas", "plantas_aguas_servidas", "hidrografia", "lagunas_embalses", "humedales"],
+      "tags": [
+        "agua",
+        "calidad-aguas",
+        "riles",
+        "descargas"
+      ],
+      "layers": [
+        "puntos_descargas",
+        "plantas_aguas_servidas",
+        "hidrografia",
+        "lagunas_embalses",
+        "humedales"
+      ],
       "relevance": "Fija límites de contaminantes para descargas de residuos líquidos a cuerpos de agua superficiales y marinos.",
       "status": "vigente",
       "verified": true,
@@ -148,8 +222,16 @@
       "bcn_query": "Decreto 46 2002 norma emisión residuos líquidos aguas subterráneas",
       "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=206883",
       "published_at": "2003-01-17",
-      "tags": ["agua", "calidad-aguas", "riles", "acuiferos"],
-      "layers": ["acuiferos", "puntos_descargas"],
+      "tags": [
+        "agua",
+        "calidad-aguas",
+        "riles",
+        "acuiferos"
+      ],
+      "layers": [
+        "acuiferos",
+        "puntos_descargas"
+      ],
       "relevance": "Regula la infiltración de residuos líquidos a acuíferos según su vulnerabilidad.",
       "status": "vigente",
       "verified": true,
@@ -166,8 +248,18 @@
       "bcn_query": "Decreto 143 2009 calidad primaria aguas continentales superficiales recreación",
       "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=288386",
       "published_at": "2009-03-27",
-      "tags": ["agua", "calidad-aguas", "recreacion", "salud"],
-      "layers": ["hidrografia", "lagunas_embalses", "humedales", "estacion_calidad_agua"],
+      "tags": [
+        "agua",
+        "calidad-aguas",
+        "recreacion",
+        "salud"
+      ],
+      "layers": [
+        "hidrografia",
+        "lagunas_embalses",
+        "humedales",
+        "estacion_calidad_agua"
+      ],
       "relevance": "Niveles de calidad para aguas continentales usadas en recreación con contacto directo.",
       "status": "vigente",
       "verified": true,
@@ -184,8 +276,15 @@
       "bcn_query": "Decreto 144 2009 calidad primaria aguas marinas recreación",
       "source_url": null,
       "published_at": null,
-      "tags": ["agua", "calidad-aguas", "mar", "recreacion"],
-      "layers": ["puntos_descargas"],
+      "tags": [
+        "agua",
+        "calidad-aguas",
+        "mar",
+        "recreacion"
+      ],
+      "layers": [
+        "puntos_descargas"
+      ],
       "relevance": "Niveles de calidad para aguas marinas usadas en recreación con contacto directo.",
       "status": "vigente",
       "verified": false,
@@ -202,8 +301,15 @@
       "bcn_query": "Decreto 145 2009 calidad primaria sedimentos",
       "source_url": null,
       "published_at": null,
-      "tags": ["agua", "calidad-aguas", "sedimentos"],
-      "layers": ["estacion_sedimentos_integrado", "estacion_sedimentos_rutinario"],
+      "tags": [
+        "agua",
+        "calidad-aguas",
+        "sedimentos"
+      ],
+      "layers": [
+        "estacion_sedimentos_integrado",
+        "estacion_sedimentos_rutinario"
+      ],
       "relevance": "Criterios de calidad para sedimentos acuáticos.",
       "status": "vigente",
       "verified": false,
@@ -220,8 +326,16 @@
       "bcn_query": "Decreto 146 2009 calidad primaria biota",
       "source_url": null,
       "published_at": null,
-      "tags": ["agua", "calidad-aguas", "biota", "ecosistemas"],
-      "layers": ["humedales", "hidrografia"],
+      "tags": [
+        "agua",
+        "calidad-aguas",
+        "biota",
+        "ecosistemas"
+      ],
+      "layers": [
+        "humedales",
+        "hidrografia"
+      ],
       "relevance": "Criterios de calidad ambiental para la biota acuática.",
       "status": "vigente",
       "verified": false,
@@ -238,8 +352,17 @@
       "bcn_query": "Código Sanitario DFL 725",
       "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=5595",
       "published_at": "1968-01-31",
-      "tags": ["sanitario", "agua", "aguas-servidas", "salud"],
-      "layers": ["plantas_aguas_servidas", "apr_rural", "territorios_operacionales"],
+      "tags": [
+        "sanitario",
+        "agua",
+        "aguas-servidas",
+        "salud"
+      ],
+      "layers": [
+        "plantas_aguas_servidas",
+        "apr_rural",
+        "territorios_operacionales"
+      ],
       "relevance": "Marco sanitario general para agua potable, alcantarillado, residuos y autorizaciones sanitarias.",
       "status": "vigente",
       "verified": true,
@@ -256,8 +379,17 @@
       "bcn_query": "DFL 382 Ley General de Servicios Sanitarios",
       "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=5545",
       "published_at": "1989-06-21",
-      "tags": ["sanitario", "agua-potable", "aguas-servidas", "concesiones"],
-      "layers": ["territorios_operacionales", "plantas_aguas_servidas", "apr_rural"],
+      "tags": [
+        "sanitario",
+        "agua-potable",
+        "aguas-servidas",
+        "concesiones"
+      ],
+      "layers": [
+        "territorios_operacionales",
+        "plantas_aguas_servidas",
+        "apr_rural"
+      ],
       "relevance": "Régimen de concesiones y prestación de servicios de agua potable y aguas servidas.",
       "status": "vigente",
       "verified": true,
@@ -274,8 +406,16 @@
       "bcn_query": "Decreto 735 1969 reglamento servicios agua consumo humano",
       "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=197226",
       "published_at": "1969-12-19",
-      "tags": ["sanitario", "agua-potable", "consumo-humano", "calidad"],
-      "layers": ["apr_rural", "territorios_operacionales"],
+      "tags": [
+        "sanitario",
+        "agua-potable",
+        "consumo-humano",
+        "calidad"
+      ],
+      "layers": [
+        "apr_rural",
+        "territorios_operacionales"
+      ],
       "relevance": "Requisitos de calidad y control del agua para consumo humano.",
       "status": "vigente",
       "verified": true,
@@ -292,8 +432,16 @@
       "bcn_query": "Ley 21.075 aguas grises",
       "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1115066",
       "published_at": "2018-02-15",
-      "tags": ["sanitario", "aguas-grises", "reutilizacion", "aguas-servidas"],
-      "layers": ["plantas_aguas_servidas", "apr_rural"],
+      "tags": [
+        "sanitario",
+        "aguas-grises",
+        "reutilizacion",
+        "aguas-servidas"
+      ],
+      "layers": [
+        "plantas_aguas_servidas",
+        "apr_rural"
+      ],
       "relevance": "Regula la reutilización de aguas grises y su relación con las aguas servidas domésticas.",
       "status": "vigente",
       "verified": true,
@@ -310,8 +458,16 @@
       "bcn_query": "Decreto 40 2022 reglamento condiciones sanitarias reutilización aguas grises",
       "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1203416",
       "published_at": "2024-05-09",
-      "tags": ["sanitario", "aguas-grises", "reutilizacion", "reglamento"],
-      "layers": ["plantas_aguas_servidas", "apr_rural"],
+      "tags": [
+        "sanitario",
+        "aguas-grises",
+        "reutilizacion",
+        "reglamento"
+      ],
+      "layers": [
+        "plantas_aguas_servidas",
+        "apr_rural"
+      ],
       "relevance": "Condiciones sanitarias para instalar y operar sistemas de reutilización de aguas grises.",
       "status": "vigente",
       "verified": true,
@@ -328,8 +484,16 @@
       "bcn_query": "Decreto 50 2002 RIDAA instalaciones domiciliarias agua potable alcantarillado",
       "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=207101",
       "published_at": "2003-01-28",
-      "tags": ["sanitario", "agua-potable", "alcantarillado", "instalaciones"],
-      "layers": ["plantas_aguas_servidas", "apr_rural"],
+      "tags": [
+        "sanitario",
+        "agua-potable",
+        "alcantarillado",
+        "instalaciones"
+      ],
+      "layers": [
+        "plantas_aguas_servidas",
+        "apr_rural"
+      ],
       "relevance": "Diseño y construcción de instalaciones domiciliarias de agua potable y alcantarillado.",
       "status": "vigente",
       "verified": true,
@@ -346,8 +510,15 @@
       "bcn_query": "Decreto 4 2009 reglamento manejo lodos plantas tratamiento aguas servidas",
       "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1007456",
       "published_at": "2009-10-28",
-      "tags": ["sanitario", "aguas-servidas", "lodos", "ptas"],
-      "layers": ["plantas_aguas_servidas"],
+      "tags": [
+        "sanitario",
+        "aguas-servidas",
+        "lodos",
+        "ptas"
+      ],
+      "layers": [
+        "plantas_aguas_servidas"
+      ],
       "relevance": "Manejo, tratamiento, disposición y aplicación al suelo de lodos de plantas de tratamiento.",
       "status": "vigente",
       "verified": true,
@@ -364,29 +535,511 @@
       "bcn_query": "Ley 20.998 servicios sanitarios rurales",
       "source_url": null,
       "published_at": null,
-      "tags": ["sanitario", "apr", "rural", "agua-potable"],
-      "layers": ["apr_rural", "territorios_operacionales"],
+      "tags": [
+        "sanitario",
+        "apr",
+        "rural",
+        "agua-potable"
+      ],
+      "layers": [
+        "apr_rural",
+        "territorios_operacionales"
+      ],
       "relevance": "Marco de los servicios sanitarios rurales y de los comités y cooperativas de agua potable rural.",
       "status": "vigente",
       "verified": false,
       "license_cleared": true
     },
     {
-      "slug": "ds-50-2015-reglamento-servicios-sanitarios-rurales",
-      "title": "D.S. N° 50, reglamento de la Ley 20.998 sobre servicios sanitarios rurales",
+      "slug": "ds-50-2020-reglamento-servicios-sanitarios-rurales",
+      "title": "D.S. N° 50, reglamento de la Ley 20.998 sobre servicios sanitarios rurales (publicado el 19-10-2020)",
       "category": "sanitario",
       "tipo": "Decreto Supremo",
       "numero": "50",
-      "year": 2015,
+      "year": 2020,
       "id_norma": 1150724,
       "bcn_query": "Decreto 50 reglamento Ley 20.998 servicios sanitarios rurales",
       "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1150724",
-      "published_at": null,
-      "tags": ["sanitario", "apr", "rural", "reglamento"],
-      "layers": ["apr_rural", "territorios_operacionales"],
-      "relevance": "Reglamento de los servicios sanitarios rurales; confirmar año y vigencia con la API.",
+      "published_at": "2020-10-19",
+      "tags": [
+        "sanitario",
+        "apr",
+        "rural",
+        "reglamento"
+      ],
+      "layers": [
+        "apr_rural",
+        "territorios_operacionales"
+      ],
+      "relevance": "Reglamento de los servicios sanitarios rurales; regula licencias, operadores, tarifas y fiscalización. La ficha BCN lo publica como Decreto 50 de 2020 (promulgado en 2019).",
       "status": "vigente",
-      "verified": false,
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ley-21841-2026-prorroga-regularizacion",
+      "title": "Ley 21.841, prorroga el plazo para la regularización e inscripción de derechos de aprovechamiento de aguas",
+      "category": "derechos_agua",
+      "tipo": "Ley",
+      "numero": "21841",
+      "year": 2026,
+      "id_norma": 1228972,
+      "bcn_query": "Ley 21841 Ley 21.841, prorroga el plazo para la regularización e inscripción de derechos de aprovechamiento de aguas",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1228972",
+      "published_at": "2026-10-09",
+      "tags": [
+        "agua",
+        "derechos-de-agua",
+        "regularizacion",
+        "dga"
+      ],
+      "layers": [
+        "derechos_agua_2025",
+        "cuencas_dga"
+      ],
+      "relevance": "Extiende hasta 2032 el plazo para regularizar e inscribir derechos de aprovechamiento; crea la solicitud colectiva ante la DGA.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ley-21740-2025-fiscalizacion",
+      "title": "Ley 21.740, modifica el Código de Aguas en materia de fiscalización y vigilancia de la DGA",
+      "category": "fiscalizacion",
+      "tipo": "Ley",
+      "numero": "21740",
+      "year": 2025,
+      "id_norma": 1212671,
+      "bcn_query": "Ley 21740 Ley 21.740, modifica el Código de Aguas en materia de fiscalización y vigilancia de la DGA",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1212671",
+      "published_at": "2025-04-23",
+      "tags": [
+        "agua",
+        "fiscalizacion",
+        "sanciones",
+        "dga"
+      ],
+      "layers": [
+        "derechos_agua_2025",
+        "cuencas_dga",
+        "decrero_escasez_2023"
+      ],
+      "relevance": "Actualiza el procedimiento de fiscalización y vigilancia de la DGA y las sanciones por infracciones al Código de Aguas.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ley-21671-2024-escasez-hidrica",
+      "title": "Ley 21.671, agiliza la entrada en vigencia de los decretos de zona de escasez hídrica",
+      "category": "derechos_agua",
+      "tipo": "Ley",
+      "numero": "21671",
+      "year": 2024,
+      "id_norma": 1203876,
+      "bcn_query": "Ley 21671 Ley 21.671, agiliza la entrada en vigencia de los decretos de zona de escasez hídrica",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1203876",
+      "published_at": "2024-05-30",
+      "tags": [
+        "agua",
+        "escasez-hidrica",
+        "decretos",
+        "dga"
+      ],
+      "layers": [
+        "decrero_escasez_2021",
+        "decrero_escasez_2022",
+        "decrero_escasez_2023",
+        "derechos_agua_2025"
+      ],
+      "relevance": "Modifica el Código de Aguas para agilizar la entrada en vigencia de los decretos de declaración de zona de escasez hídrica.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ley-21586-2023-perfeccionamiento",
+      "title": "Ley 21.586, modifica la Ley 21.435 y el Código de Aguas sobre inscripción y perfeccionamiento de derechos",
+      "category": "derechos_agua",
+      "tipo": "Ley",
+      "numero": "21586",
+      "year": 2023,
+      "id_norma": 1194150,
+      "bcn_query": "Ley 21586 Ley 21.586, modifica la Ley 21.435 y el Código de Aguas sobre inscripción y perfeccionamiento de derechos",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1194150",
+      "published_at": "2023-07-13",
+      "tags": [
+        "agua",
+        "derechos-de-agua",
+        "perfeccionamiento",
+        "dga"
+      ],
+      "layers": [
+        "derechos_agua_2025"
+      ],
+      "relevance": "Amplía plazos de inscripción e introduce el procedimiento administrativo de perfeccionamiento de títulos de derechos de aprovechamiento.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ds-53-2025-derechos-in-situ",
+      "title": "D.S. N° 53 de 2025, reglamento sobre derechos de aprovechamiento de aguas no extractivos o in situ",
+      "category": "derechos_agua",
+      "tipo": "Decreto Supremo",
+      "numero": "53",
+      "year": 2025,
+      "id_norma": 1214648,
+      "bcn_query": "Decreto Supremo 53 D.S. N° 53 de 2025, reglamento sobre derechos de aprovechamiento de aguas no extractivos o in situ",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1214648",
+      "published_at": "2025-07-03",
+      "tags": [
+        "agua",
+        "derechos-de-agua",
+        "in-situ",
+        "conservacion",
+        "dga"
+      ],
+      "layers": [
+        "derechos_agua_2025",
+        "glaciares",
+        "salares"
+      ],
+      "relevance": "Reglamenta los derechos de aprovechamiento no extractivos o in situ, incluidos los fines de conservación ambiental y turismo sustentable.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ds-58-2023-planes-estrategicos",
+      "title": "D.S. N° 58 de 2023, reglamento de los planes estratégicos de recursos hídricos en cuencas",
+      "category": "planificacion_hidrica",
+      "tipo": "Decreto Supremo",
+      "numero": "58",
+      "year": 2023,
+      "id_norma": 1199798,
+      "bcn_query": "Decreto Supremo 58 D.S. N° 58 de 2023, reglamento de los planes estratégicos de recursos hídricos en cuencas",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1199798",
+      "published_at": "2024-01-04",
+      "tags": [
+        "agua",
+        "cuencas",
+        "planificacion",
+        "dga"
+      ],
+      "layers": [
+        "cuencas_dga",
+        "derechos_agua_2025"
+      ],
+      "relevance": "Establece el procedimiento para elaborar, revisar, actualizar, monitorear y reportar los planes estratégicos de recursos hídricos en cuencas.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ds-53-2020-monitoreo-extracciones",
+      "title": "D.S. N° 53 de 2020, reglamento de monitoreo de extracciones efectivas de aguas superficiales",
+      "category": "fiscalizacion",
+      "tipo": "Decreto Supremo",
+      "numero": "53",
+      "year": 2020,
+      "id_norma": 1150576,
+      "bcn_query": "Decreto Supremo 53 D.S. N° 53 de 2020, reglamento de monitoreo de extracciones efectivas de aguas superficiales",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1150576",
+      "published_at": "2020-10-15",
+      "tags": [
+        "agua",
+        "monitoreo",
+        "extracciones",
+        "dga"
+      ],
+      "layers": [
+        "derechos_agua_2025",
+        "hidrografia"
+      ],
+      "relevance": "Regula el monitoreo de extracciones efectivas de aguas superficiales y la instrumentación asociada.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ds-50-2015-obras-mayores",
+      "title": "D.S. N° 50 de 2015, reglamento del artículo 295 del Código de Aguas sobre obras hidráulicas mayores",
+      "category": "obras_hidraulicas",
+      "tipo": "Decreto Supremo",
+      "numero": "50",
+      "year": 2015,
+      "id_norma": 1085618,
+      "bcn_query": "Decreto Supremo 50 D.S. N° 50 de 2015, reglamento del artículo 295 del Código de Aguas sobre obras hidráulicas mayores",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1085618",
+      "published_at": "2015-12-19",
+      "tags": [
+        "agua",
+        "obras-hidraulicas",
+        "embalses",
+        "dga"
+      ],
+      "layers": [
+        "hidrografia",
+        "lagunas_embalses"
+      ],
+      "relevance": "Fija las condiciones técnicas que deben cumplir las obras hidráulicas mayores para su aprobación por la DGA.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ds-203-2013-aguas-subterraneas",
+      "title": "D.S. N° 203 de 2013, reglamento sobre exploración y explotación de aguas subterráneas",
+      "category": "aguas_subterraneas",
+      "tipo": "Decreto Supremo",
+      "numero": "203",
+      "year": 2013,
+      "id_norma": 1060095,
+      "bcn_query": "Decreto Supremo 203 D.S. N° 203 de 2013, reglamento sobre exploración y explotación de aguas subterráneas",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1060095",
+      "published_at": "2014-03-07",
+      "tags": [
+        "agua",
+        "aguas-subterraneas",
+        "acuiferos",
+        "dga"
+      ],
+      "layers": [
+        "acuiferos",
+        "derechos_agua_2025"
+      ],
+      "relevance": "Regula la exploración y explotación de aguas subterráneas, incluidos pozos, norias y obras de captación.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ds-14-2012-caudal-ecologico",
+      "title": "D.S. N° 14 de 2012, reglamento para la determinación del caudal ecológico mínimo",
+      "category": "caudal_ecologico",
+      "tipo": "Decreto Supremo",
+      "numero": "14",
+      "year": 2012,
+      "id_norma": 1053200,
+      "bcn_query": "Decreto Supremo 14 D.S. N° 14 de 2012, reglamento para la determinación del caudal ecológico mínimo",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1053200",
+      "published_at": "2013-07-30",
+      "tags": [
+        "agua",
+        "caudal-ecologico",
+        "rios",
+        "hidrografia"
+      ],
+      "layers": [
+        "hidrografia",
+        "lagunas_embalses"
+      ],
+      "relevance": "Establece la metodología para determinar el caudal ecológico mínimo de los cursos de agua.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ds-1220-1997-catastro-publico",
+      "title": "D.S. N° 1.220 de 1997, reglamento del catastro público de aguas",
+      "category": "catastro",
+      "tipo": "Decreto Supremo",
+      "numero": "1220",
+      "year": 1997,
+      "id_norma": 121902,
+      "bcn_query": "Decreto Supremo 1220 D.S. N° 1.220 de 1997, reglamento del catastro público de aguas",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=121902",
+      "published_at": "1998-07-25",
+      "tags": [
+        "agua",
+        "catastro",
+        "derechos-de-agua",
+        "dga"
+      ],
+      "layers": [
+        "derechos_agua_2025",
+        "cuencas_dga"
+      ],
+      "relevance": "Reglamenta el Catastro Público de Aguas que lleva la DGA.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ds-187-1983-organizaciones-usuarios",
+      "title": "D.S. N° 187 de 1983, reglamento sobre registro de organizaciones de usuarios",
+      "category": "organizaciones_usuarios",
+      "tipo": "Decreto Supremo",
+      "numero": "187",
+      "year": 1983,
+      "id_norma": 10657,
+      "bcn_query": "Decreto Supremo 187 D.S. N° 187 de 1983, reglamento sobre registro de organizaciones de usuarios",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=10657",
+      "published_at": "1983-06-28",
+      "tags": [
+        "agua",
+        "organizaciones-de-usuarios",
+        "juntas-de-vigilancia",
+        "dga"
+      ],
+      "layers": [
+        "derechos_agua_2025"
+      ],
+      "relevance": "Reglamenta el registro de comunidades de agua, asociaciones de canalistas y juntas de vigilancia.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ds-743-2005-tabla-equivalencias",
+      "title": "D.S. N° 743 de 2005, tabla de equivalencia entre caudales de agua y usos",
+      "category": "derechos_agua",
+      "tipo": "Decreto Supremo",
+      "numero": "743",
+      "year": 2005,
+      "id_norma": 245204,
+      "bcn_query": "Decreto Supremo 743 D.S. N° 743 de 2005, tabla de equivalencia entre caudales de agua y usos",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=245204",
+      "published_at": "2005-12-16",
+      "tags": [
+        "agua",
+        "caudales",
+        "usos",
+        "dga"
+      ],
+      "layers": [
+        "derechos_agua_2025"
+      ],
+      "relevance": "Fija la tabla de equivalencia entre caudales de agua y usos habituales en el país.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ds-177-2012-tabla-equivalencias",
+      "title": "D.S. N° 177 de 2012, usos no contemplados en la tabla de equivalencia y rectificación del uso hidroeléctrico",
+      "category": "derechos_agua",
+      "tipo": "Decreto Supremo",
+      "numero": "177",
+      "year": 2012,
+      "id_norma": 1041160,
+      "bcn_query": "Decreto Supremo 177 D.S. N° 177 de 2012, usos no contemplados en la tabla de equivalencia y rectificación del uso hidroeléctrico",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1041160",
+      "published_at": "2012-06-20",
+      "tags": [
+        "agua",
+        "caudales",
+        "usos",
+        "hidroelectricidad"
+      ],
+      "layers": [
+        "derechos_agua_2025"
+      ],
+      "relevance": "Agrega usos no contemplados en el D.S. 743/2005 y rectifica la definición de uso en generación hidroeléctrica de pasada.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ds-189-2010-art-129-bis-21",
+      "title": "D.S. N° 189 de 2010, procedimiento para aplicar el artículo 129 bis 21 del Código de Aguas",
+      "category": "derechos_agua",
+      "tipo": "Decreto Supremo",
+      "numero": "189",
+      "year": 2010,
+      "id_norma": 1020551,
+      "bcn_query": "Decreto Supremo 189 D.S. N° 189 de 2010, procedimiento para aplicar el artículo 129 bis 21 del Código de Aguas",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1020551",
+      "published_at": "2010-12-06",
+      "tags": [
+        "agua",
+        "derechos-de-agua",
+        "procedimiento",
+        "dga"
+      ],
+      "layers": [
+        "derechos_agua_2025"
+      ],
+      "relevance": "Fija el procedimiento para la aplicación del artículo 129 bis 21 del Código de Aguas.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ds-138-2009-embalses",
+      "title": "D.S. N° 138 de 2009, reglamento de operación de embalses frente a alertas y emergencias de crecidas",
+      "category": "obras_hidraulicas",
+      "tipo": "Decreto Supremo",
+      "numero": "138",
+      "year": 2009,
+      "id_norma": 1010784,
+      "bcn_query": "Decreto Supremo 138 D.S. N° 138 de 2009, reglamento de operación de embalses frente a alertas y emergencias de crecidas",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1010784",
+      "published_at": "2010-02-06",
+      "tags": [
+        "agua",
+        "embalses",
+        "crecidas",
+        "emergencias"
+      ],
+      "layers": [
+        "lagunas_embalses",
+        "hidrografia"
+      ],
+      "relevance": "Reglamenta la operación de embalses frente a alertas y emergencias de crecidas y otras medidas asociadas.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ds-51-2023-fondo-investigacion",
+      "title": "D.S. N° 51 de 2023, reglamento del fondo para la investigación, innovación y educación en recursos hídricos",
+      "category": "planificacion_hidrica",
+      "tipo": "Decreto Supremo",
+      "numero": "51",
+      "year": 2023,
+      "id_norma": 1199915,
+      "bcn_query": "Decreto Supremo 51 D.S. N° 51 de 2023, reglamento del fondo para la investigación, innovación y educación en recursos hídricos",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1199915",
+      "published_at": "2024-01-09",
+      "tags": [
+        "agua",
+        "investigacion",
+        "fondo",
+        "dga"
+      ],
+      "layers": [
+        "cuencas_dga"
+      ],
+      "relevance": "Regula el concurso público anual de iniciativas financiadas con cargo al fondo del artículo 293 ter del Código de Aguas.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ds-52-2023-coordinacion-investigacion",
+      "title": "D.S. N° 52 de 2023, reglamento de coordinación de programas de investigación e inversión en recursos hídricos",
+      "category": "planificacion_hidrica",
+      "tipo": "Decreto Supremo",
+      "numero": "52",
+      "year": 2023,
+      "id_norma": 1197604,
+      "bcn_query": "Decreto Supremo 52 D.S. N° 52 de 2023, reglamento de coordinación de programas de investigación e inversión en recursos hídricos",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1197604",
+      "published_at": "2023-11-07",
+      "tags": [
+        "agua",
+        "investigacion",
+        "coordinacion",
+        "dga"
+      ],
+      "layers": [
+        "cuencas_dga"
+      ],
+      "relevance": "Regula la coordinación de la DGA con los programas de investigación e inversión en recursos hídricos financiados por el Estado.",
+      "status": "vigente",
+      "verified": true,
       "license_cleared": true
     }
   ]

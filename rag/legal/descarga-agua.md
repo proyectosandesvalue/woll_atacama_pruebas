@@ -10,6 +10,13 @@
 > **Listado curado:** `rag/legal/norms.json`. Este archivo es la lista de
 > descarga; los IDs marcados “por resolver” se buscan en BCN y se agregan al
 > JSON antes de cargar.
+>
+> **Fuente alternativa DGA:** la página
+> [Legislación de la DGA](https://dga.mop.gob.cl/legislacion/) publica los PDF
+> oficiales de casi todas estas normas y de otras que no están en BCN. El
+> catálogo completo está en `rag/legal/dga-catalogo.json` y el checklist en
+> `rag/legal/descarga-dga.md`. Ojo: cinco reglamentos del núcleo están
+> escaneados y el pipeline RAG no hace OCR.
 
 ## Cómo descargar
 
@@ -30,6 +37,28 @@
 
 - [ ] **Código de Aguas (DFL N° 1.122 de 1981, texto vigente)** — ID `5605` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=5605) — `codigo-de-aguas.pdf`
 - [ ] **Ley 21.435 reforma el Código de Aguas** — ID `1174443` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=1174443) — `reforma-codigo-de-aguas-2022.pdf`
+- [ ] **Ley 21.841, prórroga de regularización e inscripción** — ID `1228972` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=1228972) — `ley-21841-2026-prorroga-regularizacion.pdf`
+- [ ] **Ley 21.740, fiscalización y vigilancia de la DGA** — ID `1212671` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=1212671) — `ley-21740-2025-fiscalizacion.pdf`
+- [ ] **Ley 21.671, decretos de escasez hídrica** — ID `1203876` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=1203876) — `ley-21671-2024-escasez-hidrica.pdf`
+- [ ] **Ley 21.586, inscripción y perfeccionamiento de derechos** — ID `1194150` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=1194150) — `ley-21586-2023-perfeccionamiento.pdf`
+- [ ] **D.S. 53/2025, derechos no extractivos o in situ** — ID `1214648` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=1214648) — `ds-53-2025-derechos-in-situ.pdf`
+- [ ] **D.S. 58/2023, planes estratégicos de recursos hídricos** — ID `1199798` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=1199798) — `ds-58-2023-planes-estrategicos.pdf`
+- [ ] **D.S. 53/2020, monitoreo de extracciones efectivas** — ID `1150576` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=1150576) — `ds-53-2020-monitoreo-extracciones.pdf` — ⚠️ escaneado en DGA; usar BCN
+- [ ] **D.S. 50/2015, obras hidráulicas mayores** — ID `1085618` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=1085618) — `ds-50-2015-obras-mayores.pdf` — ⚠️ escaneado en DGA; usar BCN
+- [ ] **D.S. 203/2013, aguas subterráneas** — ID `1060095` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=1060095) — `ds-203-2013-aguas-subterraneas.pdf` — ⚠️ escaneado en DGA; usar BCN
+- [ ] **D.S. 14/2012, caudal ecológico mínimo** — ID `1053200` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=1053200) — `ds-14-2012-caudal-ecologico.pdf` — ⚠️ escaneado en DGA; usar BCN
+- [ ] **D.S. 177/2012, usos no contemplados en la tabla de equivalencia** — ID `1041160` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=1041160) — `ds-177-2012-tabla-equivalencias.pdf` — ⚠️ escaneado en DGA; usar BCN
+- [ ] **D.S. 1.220/1997, catastro público de aguas** — ID `121902` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=121902) — `ds-1220-1997-catastro-publico.pdf`
+- [ ] **D.S. 187/1983, registro de organizaciones de usuarios** — ID `10657` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=10657) — `ds-187-1983-organizaciones-usuarios.pdf`
+- [ ] **D.S. 743/2005, tabla de equivalencia caudales/usos** — ID `245204` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=245204) — `ds-743-2005-tabla-equivalencias.pdf`
+- [ ] **D.S. 189/2010, artículo 129 bis 21 del Código de Aguas** — ID `1020551` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=1020551) — `ds-189-2010-art-129-bis-21.pdf`
+- [ ] **D.S. 138/2009, operación de embalses ante crecidas** — ID `1010784` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=1010784) — `ds-138-2009-embalses.pdf`
+- [ ] **D.S. 51/2023, fondo de investigación en recursos hídricos** — ID `1199915` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=1199915) — `ds-51-2023-fondo-investigacion.pdf`
+- [ ] **D.S. 52/2023, coordinación de programas de investigación** — ID `1197604` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=1197604) — `ds-52-2023-coordinacion-investigacion.pdf`
+
+> Este núcleo se agregó al listado el 2026-12-06 después de contrastar la página
+> de la DGA con BCN. Los cinco PDF marcados como escaneados no se pueden ingerir
+> sin OCR; descarga la versión de BCN o aplica OCR antes de cargarlos.
 
 ### Calidad de aguas y emisiones
 
@@ -66,7 +95,7 @@
 - [ ] **D.S. N° 50 de 2002, RIDAA** — ID `207101` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=207101) — `ds-50-2002-ridaa.pdf`
 - [ ] **D.S. N° 4 de 2009, manejo de lodos de plantas de tratamiento de aguas servidas** — ID `1007456` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=1007456) — `ds-4-2009-lodos-ptas.pdf`
 - [ ] **Ley 20.998, servicios sanitarios rurales** — ID por resolver — [Buscar en BCN](https://www.google.com/search?q=site%3Abcn.cl%2Fleychile+Ley+20.998+servicios+sanitarios+rurales) — `ley-20998-servicios-sanitarios-rurales.pdf`
-- [ ] **D.S. N° 50, reglamento de la Ley 20.998** — ID `1150724` (confirmar año y vigencia) — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=1150724) — `ds-50-2015-reglamento-servicios-sanitarios-rurales.pdf`
+- [ ] **D.S. N° 50 de 2020, reglamento de la Ley 20.998 sobre servicios sanitarios rurales** — ID `1150724` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=1150724) — `ds-50-2020-reglamento-servicios-sanitarios-rurales.pdf`
 
 ## Cómo cargarlas al programa
 

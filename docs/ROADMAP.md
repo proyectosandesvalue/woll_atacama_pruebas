@@ -98,7 +98,7 @@
 | 40 | Orquestación determinística del chat (épica) | 🔶 parcial (40-C y 40-D.2 cerrados) | alta | 26-31h | 25-A, 25-D |
 | 41 | Recetas de análisis (épica) | ⏳ pending | media | 14-20h + experto | 40-C |
 | 42 | Ingesta de fuentes externas (DGAC, ArClim) | 🔄 parcial (42-A y 42-C completados) | media | 18-28h | 24-A, 24-B |
-| 43 | Normativa urbana: BCN + planes reguladores | 🔶 parcial (43-A: RAG texto, listas agua/agricultura y scaffold BCN; 43-B/C/D pendientes) | media | 20-32h | 17, 18, 41-A |
+| 43 | Normativa urbana: BCN + planes reguladores | 🔶 parcial (43-A: RAG texto, listas agua/agricultura, catálogo DGA y scaffold BCN; 43-B/C/D pendientes) | media | 20-32h | 17, 18, 41-A |
 | 44 | Catálogo de indicadores satelitales Copernicus | ✅ done | media | 8-10h | proxy (2026-11-06) |
 | 45 | Panel admin: ingesta RAG + gestor de APIs | 🔶 local (45-A/45-B ✅; VPS pendiente) | alta | 24-30h | 14/15, 17, 19 |
 | 46 | Taxonomía normalizada + sidebar | 🔶 local (46-A/46-B/46-C ✅; VPS pendiente) | alta | 20-26h | 14/15, 45 |
@@ -1052,7 +1052,7 @@ y eliminación.
 - 43-C: zonificación de PRC en PostGIS.
 - 43-D: receta `normativa_predio`.
 
-**43-A (2026-12-04, parcial):** el RAG acepta `.md`/`.txt`/`.html` además de PDF; listado curado de 21 normas de agua en `rag/legal/norms.json` y 20 de agricultura en `rag/legal/agricultura.json`; ingester `scripts/ingest-bcn.mjs` con `--dry-run`, `--fetch`, `--publish`, `--list`, normalizadores JSON/XML y tests. Falta la API Key de BCN, el fetch real, la tool `search_legal` y el golden set legal.
+**43-A (2026-12-04, parcial):** el RAG acepta `.md`/`.txt`/`.html` además de PDF; listado curado de 39 normas de agua en `rag/legal/norms.json`, 20 de agricultura en `rag/legal/agricultura.json` y catálogo de 124 documentos DGA en `rag/legal/dga-catalogo.json`; ingester `scripts/ingest-bcn.mjs` con `--dry-run`, `--fetch`, `--publish`, `--list`, normalizadores JSON/XML y tests. Falta la API Key de BCN, el fetch real, la tool `search_legal` y el golden set legal.
 
 ### Decisiones abiertas de los Sprints 40-43
 
@@ -1310,6 +1310,19 @@ preguntas pendientes para triage operativo.
 Bitácora cronológica descendente. Se actualiza al cierre de cada sesión.
 
 ### 2026-12-06
+- ✅ **43-A.8 (catálogo DGA y núcleo de agua):** la página de legislación de la
+  DGA tiene 127 enlaces y 124 documentos únicos (3 URLs repetidas). Se guardó
+  `rag/legal/dga-catalogo.json` con tipo, año, prioridad y capa de texto, y
+  `rag/legal/descarga-dga.md` con los ZIP por sección y el plan de carga. El
+  listado de agua sube de 21 a 39 normas: se agregaron las leyes 21.841,
+  21.740, 21.671 y 21.586 y 14 reglamentos (obras mayores, aguas subterráneas,
+  caudal ecológico, monitoreo de extracciones, derechos in situ, planes
+  estratégicos, catastro, organizaciones de usuarios, tabla de equivalencias,
+  embalses y fondos de investigación). Se corrigió el D.S. 50 de servicios
+  sanitarios rurales (es de 2020, no de 2015) y el ID del D.S. 50/2023 de
+  glaciares. Hallazgo: cinco reglamentos del núcleo están escaneados (D.S.
+  53/2020, 50/2015, 203/2013, 14/2012 y 177/2012); el pipeline no hace OCR, así
+  que se rechazan como `needs_ocr` y hay que usar la versión BCN o aplicar OCR.
 - 🔶 **43-A.7 (BCN agricultura):** listado curado de 20 normas en
   `rag/legal/agricultura.json`, alineado a `viveros_sag`, catastro frutícola,
   plantas de embalaje, cámaras de frío, capacidad de uso de suelo, canales y
@@ -1321,9 +1334,10 @@ Bitácora cronológica descendente. Se actualiza al cierre de cada sesión.
 
 ### 2026-12-04
 - 🔶 **43-A (BCN al RAG, fase agua):** el pipeline RAG acepta `.md`, `.txt` y
-  `.html` además de PDF; se agregó el listado curado de 21 normas de agua en
-  `rag/legal/norms.json` (Código de Aguas, calidad de aguas, glaciares y
-  saneamiento), mapeado a las capas existentes. El ingester
+  `.html` además de PDF; se agregó el listado curado de normas de agua en
+  `rag/legal/norms.json` (hoy 39 normas: Código de Aguas, calidad de aguas,
+  glaciares, saneamiento, derechos y reglamentos DGA), mapeado a las capas
+  existentes. El ingester
   `scripts/ingest-bcn.mjs` valida la lista, resuelve `idNorma`, descarga la
   versión vigente, normaliza JSON/XML y publica en el manifiesto solo si
   `license_cleared`. Tests: extracción de texto, listado, normalizadores y
