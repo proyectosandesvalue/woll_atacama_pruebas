@@ -4,12 +4,14 @@
  *
  * Uso:
  *   node scripts/ingest-bcn.mjs --dry-run
+ *   node scripts/ingest-bcn.mjs --dry-run --list rag/legal/agricultura.json
  *   node scripts/ingest-bcn.mjs --fetch --only codigo-de-aguas
  *   node scripts/ingest-bcn.mjs --fetch --publish
  *
  * Requiere `BCN_SECRET` para `--fetch`/`--publish`. El listado curado vive
- * en `rag/legal/norms.json`; los textos se escriben en `rag/inbox/legal/` y
- * el manifiesto RAG se actualiza solo con `--publish` y `license_cleared`.
+ * en `rag/legal/norms.json` (agua) y `rag/legal/agricultura.json`; los textos
+ * se escriben en `rag/inbox/legal/` y el manifiesto RAG se actualiza solo con
+ * `--publish` y `license_cleared`.
  *
  * La API puede ser la legacy (`https://www.leychile.cl/servicio`, `secret`
  * en query) o la nueva (`BCN_API_BASE`, API-Key en header). Ajustar
@@ -74,19 +76,25 @@ function sha256(text) {
 }
 
 async function loadList() {
-  const data = JSON.parse(await readFile(LIST_PATH, "utf8"));
+  const listPath = path.resolve(
+    ROOT,
+    option("--list", path.relative(ROOT, LIST_PATH))
+  );
+  const data = JSON.parse(await readFile(listPath, "utf8"));
   const validation = validateLegalList(data);
   if (!validation.ok) {
-    console.error("[bcn] el listado tiene errores:");
+    console.error(`[bcn] el listado ${listPath} tiene errores:`);
     for (const error of validation.errors) console.error(`  - ${error}`);
     process.exit(1);
   }
-  return { data, validation };
+  return { data, validation, listPath };
 }
 
-function printDryRun(validation, norms) {
+function printDryRun(data, validation, norms, listPath) {
   log({
     mode: "dry-run",
+    list: path.relative(ROOT, listPath),
+    dimension: data.dimension || null,
     stats: validation.stats,
     warnings: validation.warnings,
     norms: norms.map((norm) => ({
@@ -271,7 +279,7 @@ async function recordRun({ status, loaded, metadata }) {
 }
 
 async function main() {
-  const { data, validation } = await loadList();
+  const { data, validation, listPath } = await loadList();
   const only = new Set(csv("--only"));
   const limit = Math.max(0, Number(option("--limit", "0")) || 0);
 
@@ -279,7 +287,7 @@ async function main() {
   if (limit > 0) norms = norms.slice(0, limit);
 
   if (!has("--fetch") && !has("--publish")) {
-    printDryRun(validation, norms);
+    printDryRun(data, validation, norms, listPath);
     return;
   }
 

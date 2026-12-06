@@ -20,7 +20,8 @@ Esta fase agrega el soporte de archivos de texto al pipeline RAG (hoy solo PDF),
 **Dentro**
 - Pipeline RAG: aceptar `.pdf`, `.md`, `.txt` y `.html`; conservar el chunker legal (`Artículo`, `Título`, `Capítulo`).
 - Listado curado `rag/legal/norms.json` para la dimensión agua, con IDs BCN verificados y consultas para los pendientes.
-- Ingester `scripts/ingest-bcn.mjs`: validación, `--dry-run`, `--fetch`, `--publish`, `--only`, `--limit`, rate limit y backoff.
+- Listado curado `rag/legal/agricultura.json` para la dimensión agricultura, alineado a las capas de `js/config/agricultura.js`, y checklist manual `rag/legal/descarga-agricultura.md`.
+- Ingester `scripts/ingest-bcn.mjs`: validación, `--dry-run`, `--fetch`, `--publish`, `--only`, `--limit`, `--list`, rate limit y backoff.
 - Texto normalizado en `rag/inbox/legal/<slug>.txt` y metadatos en `rag/legal/index.json`.
 - Entradas del manifiesto RAG con `publisher=BCN`, `source_url`, `license`, `published_at`, `tags`, `copyright_cleared`.
 - Tests puros para extracción de texto, normalización BCN y validación del listado.
@@ -122,8 +123,11 @@ Esta fase agrega el soporte de archivos de texto al pipeline RAG (hoy solo PDF),
 | 43-A.4 | Fetch real con API Key + ajuste de endpoints/auth | 2 | ⏳ |
 | 43-A.5 | Tool `search_legal` o filtro de corpus + prompt | 4 | ⏳ |
 | 43-A.6 | Golden set legal + `eval:rag` + cierre | 4 | ⏳ |
+| 43-A.7 | Listado agricultura + checklist + cross-refs | 3 | ✅ |
 
 **Estado en VPS (2026-12-04):** imágenes `woll/api` y `woll/rag-worker` reconstruidas; `rag-worker` recreado con el extractor de texto; `scripts/ingest-bcn.mjs --dry-run` validado dentro del contenedor API. Falta `BCN_SECRET` para `--fetch`/`--publish`.
+
+**Agricultura (43-A.7, 2026-12-06):** listado de 20 normas en `rag/legal/agricultura.json`, alineado a `viveros_sag`, catastro frutícola, plantas de embalaje, cámaras de frío, suelo, canales y satélite. Incluye 5 normas transversales que se reutilizan desde la lista de agua (`cross_refs`) y 4 fichas por confirmar al abrir BCN. La descarga es manual mientras la autorización de uso siga pendiente.
 
 ## 7. Tests requeridos
 

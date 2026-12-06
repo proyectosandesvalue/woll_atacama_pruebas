@@ -1,0 +1,606 @@
+{
+  "version": 1,
+  "dimension": "agricultura",
+  "updated_at": "2026-12-06",
+  "source": "BCN Ley Chile",
+  "policy": "Solo versión vigente. El ingester reemplaza la entrada del manifiesto cuando cambia el texto; no guarda versiones históricas.",
+  "license": "BCN Ley Chile. Uso con atribución y sujeto a los términos de la API. El chat cita pasajes; no redistribuye el texto completo.",
+  "notes": [
+    "Listado inicial para la dimensión agricultura, alineado a las capas de js/config/agricultura.js.",
+    "La descarga es manual mientras la autorización de uso de BCN está pendiente. No publicar en el chat hasta confirmarla.",
+    "Las normas de plantas de embalaje y cámaras de frío combinan el marco fitosanitario (D.L. 3.557, Ley 18.755) con planes de trabajo SAG por mercado; la Resolución 7.550/2021 y el RSA son la referencia general de trazabilidad e inocuidad.",
+    "Quedan fuera de esta primera lista: seguros agrícolas, crédito y fomento no ligado a las capas, y normativa laboral."
+  ],
+  "norms": [
+    {
+      "slug": "dl-3557-1980-proteccion-agricola",
+      "title": "D.L. N° 3.557 de 1980, disposiciones sobre Protección Agrícola",
+      "category": "sanidad_vegetal",
+      "tipo": "Decreto Ley",
+      "numero": "3557",
+      "year": 1980,
+      "id_norma": 7178,
+      "bcn_query": "Decreto Ley 3557 1980 Protección Agrícola",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=7178",
+      "published_at": "1981-02-09",
+      "tags": [
+        "agricultura",
+        "sanidad-vegetal",
+        "plaguicidas",
+        "sag"
+      ],
+      "layers": [
+        "viveros_sag",
+        "catastro_plantas_embalaje",
+        "camaras_frio",
+        "capacidad_uso_suelo"
+      ],
+      "relevance": "Marco general de protección agrícola y fitosanitaria; base de las resoluciones del SAG sobre plagas, viveros y plaguicidas.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ley-18755-sag",
+      "title": "Ley 18.755, establece normas sobre el Servicio Agrícola y Ganadero",
+      "category": "sanidad_vegetal",
+      "tipo": "Ley",
+      "numero": "18755",
+      "year": 1989,
+      "id_norma": 30135,
+      "bcn_query": "Ley 18.755 Servicio Agrícola y Ganadero",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=30135",
+      "published_at": "1989-01-07",
+      "tags": [
+        "agricultura",
+        "sag",
+        "fiscalizacion",
+        "sanidad-vegetal"
+      ],
+      "layers": [
+        "viveros_sag",
+        "catastro_plantas_embalaje",
+        "camaras_frio",
+        "capacidad_uso_suelo"
+      ],
+      "relevance": "Organización y atribuciones del SAG, incluida la fiscalización fitosanitaria y de insumos agrícolas.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "res-1557-2014-autorizacion-plaguicidas",
+      "title": "Resolución Exenta N° 1.557 de 2014, exigencias para la autorización de plaguicidas",
+      "category": "sanidad_vegetal",
+      "tipo": "Resolución",
+      "numero": "1557",
+      "year": 2014,
+      "id_norma": 1060172,
+      "bcn_query": "Resolución 1557 2014 autorización de plaguicidas SAG",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1060172",
+      "published_at": "2014-03-10",
+      "tags": [
+        "agricultura",
+        "plaguicidas",
+        "sag",
+        "autorizacion"
+      ],
+      "layers": [
+        "viveros_sag",
+        "capacidad_uso_suelo"
+      ],
+      "relevance": "Requisitos para autorizar, importar y usar plaguicidas de uso agrícola.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "res-243-2025-plaguicidas",
+      "title": "Resolución Exenta N° 243 de 2025, obligaciones para compraventa, almacenaje, manipulación y aplicación de plaguicidas de uso agrícola",
+      "category": "sanidad_vegetal",
+      "tipo": "Resolución",
+      "numero": "243",
+      "year": 2025,
+      "id_norma": 1210459,
+      "bcn_query": "Resolución 243 2025 plaguicidas uso agrícola SAG",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1210459",
+      "published_at": "2025-01-20",
+      "tags": [
+        "agricultura",
+        "plaguicidas",
+        "sag",
+        "aplicacion",
+        "cuaderno-de-campo"
+      ],
+      "layers": [
+        "viveros_sag",
+        "capacidad_uso_suelo"
+      ],
+      "relevance": "Obligaciones de almacenamiento, manipulación y aplicación de plaguicidas; incluye el cuaderno de aplicaciones.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ley-21349-fertilizantes",
+      "title": "Ley 21.349, normas sobre composición, etiquetado y comercialización de fertilizantes y bioestimulantes",
+      "category": "insumos",
+      "tipo": "Ley",
+      "numero": "21349",
+      "year": 2021,
+      "id_norma": 1162023,
+      "bcn_query": "Ley 21.349 fertilizantes y bioestimulantes",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1162023",
+      "published_at": null,
+      "tags": [
+        "agricultura",
+        "fertilizantes",
+        "bioestimulantes",
+        "insumos"
+      ],
+      "layers": [
+        "capacidad_uso_suelo",
+        "viveros_sag"
+      ],
+      "relevance": "Marco de calidad, etiquetado y comercialización de fertilizantes y bioestimulantes.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ds-61-2023-reglamento-fertilizantes",
+      "title": "D.S. N° 61 de 2023, reglamento de la Ley 21.349 sobre fertilizantes y bioestimulantes",
+      "category": "insumos",
+      "tipo": "Decreto Supremo",
+      "numero": "61",
+      "year": 2023,
+      "id_norma": 1195412,
+      "bcn_query": "Decreto 61 2023 reglamento Ley 21.349 fertilizantes bioestimulantes",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1195412",
+      "published_at": "2023-08-28",
+      "tags": [
+        "agricultura",
+        "fertilizantes",
+        "bioestimulantes",
+        "reglamento"
+      ],
+      "layers": [
+        "capacidad_uso_suelo",
+        "viveros_sag"
+      ],
+      "relevance": "Reglamento de composición, etiquetado, trazabilidad y comercialización de fertilizantes y bioestimulantes.",
+      "status": "vigente",
+      "verified": false,
+      "license_cleared": true,
+      "notes": "Confirmar título y idNorma al abrir la ficha de BCN antes de cargar."
+    },
+    {
+      "slug": "res-8654-2024-etiquetas-fertilizantes",
+      "title": "Resolución Exenta N° 8.654 de 2024, requisitos de etiquetas y folletos de fertilizantes y bioestimulantes",
+      "category": "insumos",
+      "tipo": "Resolución",
+      "numero": "8654",
+      "year": 2024,
+      "id_norma": 1209481,
+      "bcn_query": "Resolución 8654 2024 etiquetas fertilizantes bioestimulantes",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1209481",
+      "published_at": "2024-12-18",
+      "tags": [
+        "agricultura",
+        "fertilizantes",
+        "etiquetado",
+        "sag"
+      ],
+      "layers": [
+        "capacidad_uso_suelo",
+        "viveros_sag"
+      ],
+      "relevance": "Requisitos prácticos de etiquetas y folletos para fertilizantes y bioestimulantes.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ley-20089-organicos",
+      "title": "Ley 20.089, crea el Sistema Nacional de Certificación de Productos Orgánicos Agrícolas",
+      "category": "insumos",
+      "tipo": "Ley",
+      "numero": "20089",
+      "year": 2006,
+      "id_norma": 246460,
+      "bcn_query": "Ley 20.089 certificación productos orgánicos agrícolas",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=246460",
+      "published_at": "2006-01-17",
+      "tags": [
+        "agricultura",
+        "organico",
+        "certificacion",
+        "sag"
+      ],
+      "layers": [
+        "viveros_sag",
+        "catastro_variedades_frutales",
+        "catastro_especies_frutales"
+      ],
+      "relevance": "Marco de producción, elaboración, etiquetado y certificación de productos orgánicos agrícolas.",
+      "status": "vigente",
+      "verified": false,
+      "license_cleared": true,
+      "notes": "Confirmar título y idNorma al abrir la ficha de BCN antes de cargar."
+    },
+    {
+      "slug": "ds-3-2016-reglamento-organicos",
+      "title": "D.S. N° 3 de 2016, reglamento de la Ley 20.089 sobre productos orgánicos agrícolas",
+      "category": "insumos",
+      "tipo": "Decreto Supremo",
+      "numero": "3",
+      "year": 2016,
+      "id_norma": 1097610,
+      "bcn_query": "Decreto 3 2016 reglamento Ley 20.089 orgánicos",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1097610",
+      "published_at": "2017-06-05",
+      "tags": [
+        "agricultura",
+        "organico",
+        "reglamento",
+        "certificacion"
+      ],
+      "layers": [
+        "viveros_sag",
+        "catastro_variedades_frutales",
+        "catastro_especies_frutales"
+      ],
+      "relevance": "Reglamento del sistema nacional de certificación de productos orgánicos agrícolas.",
+      "status": "vigente",
+      "verified": false,
+      "license_cleared": true,
+      "notes": "Confirmar título y idNorma al abrir la ficha de BCN antes de cargar."
+    },
+    {
+      "slug": "ds-17-2007-normas-tecnicas-organicas",
+      "title": "D.S. N° 17 de 2007, oficializa normas técnicas de la Ley 20.089",
+      "category": "insumos",
+      "tipo": "Decreto Supremo",
+      "numero": "17",
+      "year": 2007,
+      "id_norma": 264164,
+      "bcn_query": "Decreto 17 2007 normas técnicas Ley 20.089 orgánicos",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=264164",
+      "published_at": "2007-08-27",
+      "tags": [
+        "agricultura",
+        "organico",
+        "normas-tecnicas"
+      ],
+      "layers": [
+        "viveros_sag",
+        "catastro_variedades_frutales",
+        "catastro_especies_frutales"
+      ],
+      "relevance": "Normas técnicas de producción orgánica aplicables a la certificación.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "dl-1764-1977-semillas",
+      "title": "D.L. N° 1.764 de 1977, normas para la investigación, producción y comercio de semillas",
+      "category": "semillas_viveros",
+      "tipo": "Decreto Ley",
+      "numero": "1764",
+      "year": 1977,
+      "id_norma": 6733,
+      "bcn_query": "Decreto Ley 1764 1977 semillas",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=6733",
+      "published_at": "1977-04-30",
+      "tags": [
+        "agricultura",
+        "semillas",
+        "viveros",
+        "sag"
+      ],
+      "layers": [
+        "viveros_sag",
+        "catastro_variedades_frutales",
+        "catastro_especies_frutales"
+      ],
+      "relevance": "Marco de investigación, producción y comercio de semillas.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "decreto-188-1978-reglamento-semillas",
+      "title": "Decreto N° 188 de 1978, reglamento general del D.L. 1.764 sobre semillas",
+      "category": "semillas_viveros",
+      "tipo": "Decreto Supremo",
+      "numero": "188",
+      "year": 1978,
+      "id_norma": 10674,
+      "bcn_query": "Decreto 188 1978 reglamento semillas",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=10674",
+      "published_at": "1978-08-23",
+      "tags": [
+        "agricultura",
+        "semillas",
+        "reglamento",
+        "sag"
+      ],
+      "layers": [
+        "viveros_sag",
+        "catastro_variedades_frutales",
+        "catastro_especies_frutales"
+      ],
+      "relevance": "Reglamento general de semillas y plantas frutales.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "decreto-195-1980-semillas-frutales",
+      "title": "Decreto N° 195 de 1980, reglamento del D.L. 1.764 para semillas y plantas frutales",
+      "category": "semillas_viveros",
+      "tipo": "Decreto Supremo",
+      "numero": "195",
+      "year": 1980,
+      "id_norma": 10789,
+      "bcn_query": "Decreto 195 1980 reglamento semillas plantas frutales",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=10789",
+      "published_at": "1980-06-26",
+      "tags": [
+        "agricultura",
+        "semillas",
+        "frutales",
+        "viveros"
+      ],
+      "layers": [
+        "viveros_sag",
+        "catastro_variedades_frutales",
+        "catastro_especies_frutales"
+      ],
+      "relevance": "Reglamento específico para semillas y plantas frutales; base para viveros y material de propagación.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ley-19342-obtentores",
+      "title": "Ley 19.342, regula los derechos de los obtentores de variedades vegetales",
+      "category": "semillas_viveros",
+      "tipo": "Ley",
+      "numero": "19342",
+      "year": 1994,
+      "id_norma": 30709,
+      "bcn_query": "Ley 19.342 derechos obtentores variedades vegetales",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=30709",
+      "published_at": "1994-11-03",
+      "tags": [
+        "agricultura",
+        "semillas",
+        "variedades",
+        "propiedad-intelectual"
+      ],
+      "layers": [
+        "viveros_sag",
+        "catastro_variedades_frutales"
+      ],
+      "relevance": "Protección de nuevas variedades vegetales y registro de obtentores.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "res-981-2015-viveros",
+      "title": "Resolución Exenta N° 981, establece normas para viveros y depósitos de plantas",
+      "category": "semillas_viveros",
+      "tipo": "Resolución",
+      "numero": "981",
+      "year": 2015,
+      "id_norma": 1023157,
+      "bcn_query": "Resolución 981 viveros depósitos de plantas SAG",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1023157",
+      "published_at": null,
+      "tags": [
+        "agricultura",
+        "viveros",
+        "sag",
+        "plantas"
+      ],
+      "layers": [
+        "viveros_sag"
+      ],
+      "relevance": "Requisitos de inscripción, producción y fiscalización de viveros y depósitos de plantas.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ley-20412-suelos",
+      "title": "Ley 20.412, sistema de incentivos para la sustentabilidad agroambiental de los suelos agropecuarios",
+      "category": "suelo_riego",
+      "tipo": "Ley",
+      "numero": "20412",
+      "year": 2010,
+      "id_norma": 1010857,
+      "bcn_query": "Ley 20.412 suelos agropecuarios SIRSD",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1010857",
+      "published_at": null,
+      "tags": [
+        "agricultura",
+        "suelo",
+        "sirsd",
+        "sustentabilidad"
+      ],
+      "layers": [
+        "capacidad_uso_suelo"
+      ],
+      "relevance": "Incentivos para recuperar y conservar el recurso suelo agropecuario.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ds-51-2011-reglamento-sirsd",
+      "title": "D.S. N° 51 de 2011, reglamento de la Ley 20.412 sobre suelos agropecuarios",
+      "category": "suelo_riego",
+      "tipo": "Decreto Supremo",
+      "numero": "51",
+      "year": 2011,
+      "id_norma": 1038989,
+      "bcn_query": "Decreto 51 2011 reglamento Ley 20.412 SIRSD",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1038989",
+      "published_at": "2012-04-14",
+      "tags": [
+        "agricultura",
+        "suelo",
+        "sirsd",
+        "reglamento"
+      ],
+      "layers": [
+        "capacidad_uso_suelo"
+      ],
+      "relevance": "Reglamento del sistema de incentivos para la sustentabilidad de los suelos agropecuarios.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ley-18450-fomento-riego",
+      "title": "Ley 18.450, fomento de la inversión privada en obras de riego y drenaje",
+      "category": "suelo_riego",
+      "tipo": "Ley",
+      "numero": "18450",
+      "year": 1985,
+      "id_norma": 29855,
+      "bcn_query": "Ley 18.450 fomento inversión riego y drenaje",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=29855",
+      "published_at": null,
+      "tags": [
+        "agricultura",
+        "riego",
+        "drenaje",
+        "cnr"
+      ],
+      "layers": [
+        "red_canales",
+        "hidrografia"
+      ],
+      "relevance": "Bonificaciones para obras de riego y drenaje; se relaciona con canales y disponibilidad hídrica.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "res-7550-2021-trazabilidad-frutas",
+      "title": "Resolución Exenta N° 7.550 de 2021, trazabilidad e inocuidad de frutas y hortalizas de exportación",
+      "category": "exportacion_inocuidad",
+      "tipo": "Resolución",
+      "numero": "7550",
+      "year": 2021,
+      "id_norma": 1169394,
+      "bcn_query": "Resolución 7550 2021 trazabilidad inocuidad frutas hortalizas exportación",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1169394",
+      "published_at": "2021-12-03",
+      "tags": [
+        "agricultura",
+        "exportacion",
+        "trazabilidad",
+        "inocuidad",
+        "sag"
+      ],
+      "layers": [
+        "catastro_plantas_embalaje",
+        "camaras_frio"
+      ],
+      "relevance": "Referencia general de trazabilidad e inocuidad para el proceso exportador de frutas y hortalizas.",
+      "status": "vigente",
+      "verified": false,
+      "license_cleared": true,
+      "notes": "Confirmar título y idNorma al abrir la ficha de BCN antes de cargar."
+    },
+    {
+      "slug": "ds-977-1996-reglamento-sanitario-alimentos",
+      "title": "D.S. N° 977 de 1996, Reglamento Sanitario de los Alimentos",
+      "category": "exportacion_inocuidad",
+      "tipo": "Decreto Supremo",
+      "numero": "977",
+      "year": 1996,
+      "id_norma": 71271,
+      "bcn_query": "Decreto 977 1996 Reglamento Sanitario de los Alimentos",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=71271",
+      "published_at": "1997-05-13",
+      "tags": [
+        "agricultura",
+        "alimentos",
+        "inocuidad",
+        "exportacion"
+      ],
+      "layers": [
+        "catastro_plantas_embalaje",
+        "camaras_frio"
+      ],
+      "relevance": "Condiciones sanitarias de alimentos; aplica a plantas de embalaje, cámaras y exportación.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    }
+  ],
+  "cross_refs": [
+    {
+      "slug": "codigo-de-aguas",
+      "title": "Código de Aguas (DFL N° 1.122 de 1981, texto vigente)",
+      "list": "rag/legal/norms.json",
+      "layers": [
+        "red_canales",
+        "hidrografia",
+        "capacidad_uso_suelo"
+      ],
+      "reason": "Norma transversal ya incluida en el listado de agua; se descarga una sola vez."
+    },
+    {
+      "slug": "reforma-codigo-de-aguas-2022",
+      "title": "Ley 21.435, reforma al Código de Aguas",
+      "list": "rag/legal/norms.json",
+      "layers": [
+        "red_canales",
+        "hidrografia",
+        "capacidad_uso_suelo"
+      ],
+      "reason": "Norma transversal ya incluida en el listado de agua; se descarga una sola vez."
+    },
+    {
+      "slug": "ley-19300-bases-medio-ambiente",
+      "title": "Ley 19.300 sobre Bases Generales del Medio Ambiente",
+      "list": "rag/legal/norms.json",
+      "layers": [
+        "capacidad_uso_suelo",
+        "red_canales",
+        "hidrografia"
+      ],
+      "reason": "Norma transversal ya incluida en el listado de agua; se descarga una sola vez."
+    },
+    {
+      "slug": "ds-40-2012-reglamento-seia",
+      "title": "D.S. N° 40 de 2012, Reglamento del Sistema de Evaluación de Impacto Ambiental",
+      "list": "rag/legal/norms.json",
+      "layers": [
+        "capacidad_uso_suelo",
+        "red_canales",
+        "hidrografia"
+      ],
+      "reason": "Norma transversal ya incluida en el listado de agua; se descarga una sola vez."
+    },
+    {
+      "slug": "ley-21455-cambio-climatico",
+      "title": "Ley 21.455, Ley Marco de Cambio Climático",
+      "list": "rag/legal/norms.json",
+      "layers": [
+        "capacidad_uso_suelo",
+        "copernicus_ndvi",
+        "copernicus_evi",
+        "copernicus_savi"
+      ],
+      "reason": "Norma transversal ya incluida en el listado de agua; se descarga una sola vez."
+    }
+  ]
+}

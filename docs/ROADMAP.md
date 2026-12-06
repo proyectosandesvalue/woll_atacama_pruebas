@@ -98,7 +98,7 @@
 | 40 | Orquestación determinística del chat (épica) | 🔶 parcial (40-C y 40-D.2 cerrados) | alta | 26-31h | 25-A, 25-D |
 | 41 | Recetas de análisis (épica) | ⏳ pending | media | 14-20h + experto | 40-C |
 | 42 | Ingesta de fuentes externas (DGAC, ArClim) | 🔄 parcial (42-A y 42-C completados) | media | 18-28h | 24-A, 24-B |
-| 43 | Normativa urbana: BCN + planes reguladores | 🔶 parcial (43-A: RAG texto, lista agua y scaffold BCN; 43-B/C/D pendientes) | media | 20-32h | 17, 18, 41-A |
+| 43 | Normativa urbana: BCN + planes reguladores | 🔶 parcial (43-A: RAG texto, listas agua/agricultura y scaffold BCN; 43-B/C/D pendientes) | media | 20-32h | 17, 18, 41-A |
 | 44 | Catálogo de indicadores satelitales Copernicus | ✅ done | media | 8-10h | proxy (2026-11-06) |
 | 45 | Panel admin: ingesta RAG + gestor de APIs | 🔶 local (45-A/45-B ✅; VPS pendiente) | alta | 24-30h | 14/15, 17, 19 |
 | 46 | Taxonomía normalizada + sidebar | 🔶 local (46-A/46-B/46-C ✅; VPS pendiente) | alta | 20-26h | 14/15, 45 |
@@ -496,7 +496,7 @@ inactivos hasta cargar esos documentos.
 
 **Estado**: 🔶 parcial · **Prioridad**: baja · **Duración**: 6-8h · **Dependencias**: 19
 
-**Implementado (2026-12-04):** listado curado `rag/legal/norms.json` para agua; normalizadores BCN JSON/XML; extensión del RAG para `.md`/`.txt`/`.html`; ingester `scripts/ingest-bcn.mjs` con `--dry-run`, `--fetch`, `--publish`, rate limit y tests. Falta la API Key de BCN para el fetch real y la validación de términos.
+**Implementado (2026-12-04):** listados curados `rag/legal/norms.json` (agua) y `rag/legal/agricultura.json` (agricultura); normalizadores BCN JSON/XML; extensión del RAG para `.md`/`.txt`/`.html`; ingester `scripts/ingest-bcn.mjs` con `--dry-run`, `--fetch`, `--publish`, `--list`, rate limit y tests. Falta la API Key de BCN para el fetch real y la validación de términos.
 
 ---
 
@@ -1052,7 +1052,7 @@ y eliminación.
 - 43-C: zonificación de PRC en PostGIS.
 - 43-D: receta `normativa_predio`.
 
-**43-A (2026-12-04, parcial):** el RAG acepta `.md`/`.txt`/`.html` además de PDF; listado curado de 21 normas de agua en `rag/legal/norms.json`; ingester `scripts/ingest-bcn.mjs` con `--dry-run`, `--fetch`, `--publish`, normalizadores JSON/XML y tests. Falta la API Key de BCN, el fetch real, la tool `search_legal` y el golden set legal.
+**43-A (2026-12-04, parcial):** el RAG acepta `.md`/`.txt`/`.html` además de PDF; listado curado de 21 normas de agua en `rag/legal/norms.json` y 20 de agricultura en `rag/legal/agricultura.json`; ingester `scripts/ingest-bcn.mjs` con `--dry-run`, `--fetch`, `--publish`, `--list`, normalizadores JSON/XML y tests. Falta la API Key de BCN, el fetch real, la tool `search_legal` y el golden set legal.
 
 ### Decisiones abiertas de los Sprints 40-43
 
@@ -1308,6 +1308,16 @@ preguntas pendientes para triage operativo.
 ## Sesiones de trabajo
 
 Bitácora cronológica descendente. Se actualiza al cierre de cada sesión.
+
+### 2026-12-06
+- 🔶 **43-A.7 (BCN agricultura):** listado curado de 20 normas en
+  `rag/legal/agricultura.json`, alineado a `viveros_sag`, catastro frutícola,
+  plantas de embalaje, cámaras de frío, capacidad de uso de suelo, canales y
+  satélite. Incluye 16 fichas verificadas, 4 por confirmar y 5 normas
+  transversales reutilizadas desde agua (`cross_refs`). Se agregó
+  `rag/legal/descarga-agricultura.md` y el ingester acepta `--list` para
+  validar cualquier dimensión. La descarga sigue siendo manual mientras la
+  autorización de BCN esté pendiente.
 
 ### 2026-12-04
 - 🔶 **43-A (BCN al RAG, fase agua):** el pipeline RAG acepta `.md`, `.txt` y
