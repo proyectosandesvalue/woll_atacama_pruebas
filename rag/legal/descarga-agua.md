@@ -1,8 +1,10 @@
 # Descarga manual — normativa de agua (BCN)
 
 > **Uso:** descargar la **versión vigente** de cada norma desde la red chilena,
-> guardarla como PDF con el nombre sugerido y cargarla al RAG. No publicar ni
-> cargar al chat hasta que la autorización de uso de BCN esté confirmada.
+> guardarla como PDF con el nombre sugerido y cargarla al RAG. Los textos
+> legales están fuera del derecho de autor; la edición, metadatos y compilación
+> de BCN están bajo **CC BY-NC-ND 4.0**. Para el corpus completo o uso
+> comercial, solicita autorización a la BCN.
 >
 > **Fuente:** BCN Ley Chile. Guardar siempre la URL de la norma y la fecha de
 > la versión descargada. Citar “Ley Chile - Biblioteca del Congreso Nacional”.
@@ -107,7 +109,7 @@
    - `title`: el título de la lista.
    - `source_url`: la URL de BCN de la norma.
    - `publisher`: `BCN`.
-   - `license`: `BCN Ley Chile; uso con atribución`.
+   - `license`: `BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.`.
    - `published_at`: fecha original de publicación.
    - `tags`: `normativa`, `bcn`, `agua`, la categoría y el tema.
    - `copyright_cleared`: solo si el uso está autorizado.
@@ -125,7 +127,7 @@
   "title": "Código de Aguas (DFL N° 1.122, texto vigente)",
   "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=5605",
   "publisher": "BCN",
-  "license": "BCN Ley Chile; uso con atribución",
+  "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
   "language": "es",
   "published_at": "1981-10-29",
   "copyright_cleared": true,

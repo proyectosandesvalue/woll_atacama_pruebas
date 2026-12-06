@@ -4,10 +4,10 @@
   "updated_at": "2026-12-06",
   "source": "BCN Ley Chile",
   "policy": "Solo versión vigente. El ingester reemplaza la entrada del manifiesto cuando cambia el texto; no guarda versiones históricas.",
-  "license": "BCN Ley Chile. Uso con atribución y sujeto a los términos de la API. El chat cita pasajes; no redistribuye el texto completo.",
+  "license": "BCN Ley Chile: contenidos BCN bajo CC BY-NC-ND 4.0; los textos legales están fuera del ámbito de protección del derecho de autor. Atribución: 'Ley Chile – Biblioteca del Congreso Nacional' con fecha de obtención. Uso no comercial.",
   "notes": [
     "Listado inicial para la dimensión agricultura, alineado a las capas de js/config/agricultura.js.",
-    "La descarga es manual mientras la autorización de uso de BCN está pendiente. No publicar en el chat hasta confirmarla.",
+    "La descarga es manual. Los textos legales están fuera del derecho de autor; la edición, metadatos y compilación de BCN están bajo CC BY-NC-ND 4.0. La API de Ley Chile prohíbe la indexación masiva o el almacenamiento persistente de gran escala sin autorización expresa; para el corpus completo, solicitar autorización a la BCN.",
     "Las normas de plantas de embalaje y cámaras de frío combinan el marco fitosanitario (D.L. 3.557, Ley 18.755) con planes de trabajo SAG por mercado; la Resolución 7.550/2021 y el RSA son la referencia general de trazabilidad e inocuidad.",
     "Quedan fuera de esta primera lista: seguros agrícolas, crédito y fomento no ligado a las capas, y normativa laboral."
   ],

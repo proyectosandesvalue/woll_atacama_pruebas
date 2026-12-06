@@ -4,13 +4,13 @@
   "updated_at": "2026-12-06",
   "source": "BCN Ley Chile",
   "policy": "Solo versión vigente. El ingester reemplaza la entrada del manifiesto cuando cambia el texto; no guarda versiones históricas.",
-  "license": "BCN Ley Chile. Uso con atribución y sujeto a los términos de la API. El chat cita pasajes; no redistribuye el texto completo.",
+  "license": "BCN Ley Chile: contenidos BCN bajo CC BY-NC-ND 4.0; los textos legales están fuera del ámbito de protección del derecho de autor. Atribución: 'Ley Chile – Biblioteca del Congreso Nacional' con fecha de obtención. Uso no comercial.",
   "notes": [
     "Listado curado para la dimensión agua. Los IDs verificados provienen de BCN; las normas del catálogo DGA se contrastaron con la página de legislación de la DGA y con BCN.",
     "No existe una ley específica de glaciares vigente. La protección se cubre con el Código de Aguas, la Ley 21.435, la Ley 19.300, el Reglamento del SEIA y el D.S. 50/2023 sobre información de glaciares y nieves.",
     "Las normas secundarias de calidad ambiental por cuenca (Huasco, Copiapó, etc.) se agregarán en una segunda etapa.",
     "El catálogo completo de la DGA vive en rag/legal/dga-catalogo.json y el checklist en rag/legal/descarga-dga.md. Cinco reglamentos del núcleo están escaneados y requieren OCR o la versión BCN en texto.",
-    "La descarga es manual mientras la autorización de uso de BCN está pendiente. No publicar el corpus en el chat hasta confirmarla."
+    "La descarga es manual. Los textos legales están fuera del derecho de autor; la edición, metadatos y compilación de BCN están bajo CC BY-NC-ND 4.0. La API de Ley Chile prohíbe la indexación masiva o el almacenamiento persistente de gran escala sin autorización expresa; para el corpus completo, solicitar autorización a la BCN."
   ],
   "norms": [
     {

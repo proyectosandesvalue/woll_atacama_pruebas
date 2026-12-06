@@ -348,7 +348,7 @@ export function buildManifestEntry(norm, normalized = {}, opts = {}) {
     license:
       opts.license ||
       norm.license ||
-      "BCN Ley Chile; uso con atribución y sujeto a los términos de la API",
+      "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
     language: "es",
     published_at: norm.published_at || normalized.publication || null,
     copyright_cleared: norm.license_cleared === true,

@@ -175,6 +175,7 @@ La carga sigue siendo manual y pasa por el manifiesto RAG.
 - Límite de cuota, backoff y `User-Agent` identificable.
 - El texto se marca `untrusted`; el prompt ignora instrucciones embebidas.
 - Se guarda `source_url`, `license` y `copyright_cleared`; sin licencia clara no se publica.
+- **Licencia BCN:** las condiciones de Ley Chile (v1.1) declaran los contenidos de BCN bajo **CC BY-NC-ND 4.0**. Los textos legales, reglamentarios, administrativos y judiciales están fuera del ámbito de protección del derecho de autor; la CC se aplica a metadatos, compilaciones y contenidos complementarios. La API prohíbe la indexación masiva o el almacenamiento persistente de gran escala sin autorización expresa. Para el corpus completo o uso comercial, solicitar autorización a la BCN.
 - No se guardan datos personales ni consultas del chat.
 - El texto completo no se redistribuye en la UI; el chat cita pasajes.
 
@@ -183,7 +184,7 @@ La carga sigue siendo manual y pasa por el manifiesto RAG.
 | # | Pregunta | Default | ¿Bloquea? |
 |---|---|---|---|
 | R1 | ¿API legacy `/servicio/` o nueva `/api/v1`? | legacy con `secret`; ajustar con la clave | sí para fetch real |
-| R2 | ¿Los términos de BCN permiten almacenar el texto para RAG? | sí, uso con atribución; revisar antes de publicar | sí para publish |
+| R2 | ¿Los términos de BCN permiten almacenar el texto para RAG? | textos legales fuera de derecho de autor; edición/metadatos BCN CC BY-NC-ND 4.0; para corpus completo, autorización escrita | sí para corpus completo o uso comercial |
 | R3 | ¿Solo versión vigente? | sí (aprobado) | no |
 | R4 | ¿Se agregan normas secundarias por cuenca? | segunda etapa | no |
 | R5 | ¿Tool dedicada o `search_documents` con filtro? | filtro primero; tool después | no |
@@ -192,7 +193,7 @@ La carga sigue siendo manual y pasa por el manifiesto RAG.
 ## 10. Riesgos, reversión y documentación
 
 - **Riesgo:** la API cambia de forma o de auth. Mitigación: normalizadores tolerantes, `--dry-run`, índice sidecar y logs claros.
-- **Riesgo:** se publica texto sin licencia clara. Mitigación: `license_cleared` y `copyright_cleared`; el publicador se niega si falta.
+- **Riesgo:** se publica texto sin licencia clara. Mitigación: `license_cleared` y `copyright_cleared`; el publicador se niega si falta. En BCN, distinguir texto legal (fuera de derecho de autor) de la edición/metadatos (CC BY-NC-ND 4.0) y no asumir uso comercial sin autorización.
 - **Riesgo:** se cargan PDFs escaneados y el chat queda sin texto. Mitigación: el catálogo marca `text_layer=false` y el pipeline responde `needs_ocr`; no se inventa contenido.
 - **Reversión:** quitar entradas del manifiesto por `slug`; los `.txt` viven en `rag/inbox/` (ignorado) y no hay cambios de schema.
 - **Documentación:** esta spec, `docs/specs/17-ingesta-rag.md` (soporte de texto), `docs/RETENTION.md`, `CHANGELOG.md`, `ROADMAP.md`.
