@@ -27,8 +27,8 @@ administrativos transitorios, manuales internos y documentos duplicados.
 | **Total** | **127** | **124** | — |
 
 La página tiene **3 URLs repetidas**. Al deduplicar quedan **124 documentos**:
-11 leyes, 1 DFL, 1 Constitución, 21 decretos, 43 resoluciones, 37 circulares,
-9 manuales o guías y 1 documento sin tipo claro. La Resolución DGA Exenta
+11 leyes, 2 DFL (Código de Aguas y DFL 2.603), 1 Constitución, 21 decretos,
+43 resoluciones, 37 circulares y 9 manuales o guías. La Resolución DGA Exenta
 N° 3.183/2026 aparece en “Leyes” y en “Normativa de Aguas”; se cuenta una sola
 vez y se conserva en “Leyes”.
 
