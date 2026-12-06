@@ -1310,6 +1310,11 @@ preguntas pendientes para triage operativo.
 Bitácora cronológica descendente. Se actualiza al cierre de cada sesión.
 
 ### 2026-12-06
+- ✅ **Panel admin — navegación lateral:** el header quedó con marca y utilidades;
+  las nueve secciones se agrupan en una barra lateral (Operación, Conocimiento,
+  Sistema) y, bajo 1024 px, en un drawer con hamburguesa, backdrop, Escape y
+  foco gestionado. Se corrigió el desborde horizontal de las vistas en móvil y
+  se agregó `scripts/__tests__/admin-nav.test.js`.
 - ✅ **43-A.8 (catálogo DGA y núcleo de agua):** la página de legislación de la
   DGA tiene 127 enlaces y 124 documentos únicos (3 URLs repetidas). Se guardó
   `rag/legal/dga-catalogo.json` con tipo, año, prioridad y capa de texto, y
