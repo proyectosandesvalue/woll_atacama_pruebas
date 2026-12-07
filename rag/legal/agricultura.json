@@ -712,6 +712,63 @@
       "status": "vigente",
       "verified": true,
       "license_cleared": true
+    },
+    {
+      "slug": "decreto-82-2010-suelos-aguas-humedales",
+      "title": "Decreto N° 82 de 2010, reglamento de suelos, aguas y humedales",
+      "category": "suelo_riego",
+      "tipo": "Decreto",
+      "numero": "82",
+      "year": 2010,
+      "id_norma": 1022943,
+      "bcn_query": "Decreto 82 2010 reglamento suelos aguas humedales",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1022943",
+      "published_at": "2011-02-11",
+      "tags": [
+        "agricultura",
+        "suelo",
+        "agua",
+        "humedales",
+        "bosque-nativo",
+        "ordenamiento"
+      ],
+      "layers": [
+        "capacidad_uso_suelo",
+        "humedales",
+        "hidrografia"
+      ],
+      "relevance": "Reglamento de la Ley 20.283 sobre suelos, aguas y humedales; ordena las intervenciones en ecosistemas asociados a bosque nativo.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "res-7093-2025-plaguicidas-refundido",
+      "title": "Resolución Exenta N° 7.093 de 2025, modifica la Resolución 243/2025 y aprueba texto refundido sobre plaguicidas de uso agrícola",
+      "category": "sanidad_vegetal",
+      "tipo": "Resolución",
+      "numero": "7093",
+      "year": 2025,
+      "id_norma": 1216755,
+      "bcn_query": "Resolución 7093 2025 plaguicidas uso agrícola texto refundido",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1216755",
+      "published_at": "2025-09-16",
+      "tags": [
+        "agricultura",
+        "plaguicidas",
+        "sag",
+        "refundido",
+        "almacenaje",
+        "aplicacion"
+      ],
+      "layers": [
+        "viveros_sag",
+        "capacidad_uso_suelo"
+      ],
+      "relevance": "Actualiza y refunde las obligaciones de compraventa, almacenaje, manipulación y aplicación de plaguicidas de uso agrícola.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
     }
   ],
   "cross_refs": [

@@ -272,10 +272,10 @@
       "tipo": "Decreto Supremo",
       "numero": "144",
       "year": 2009,
-      "id_norma": null,
+      "id_norma": 1001042,
       "bcn_query": "Decreto 144 2009 calidad primaria aguas marinas recreación",
-      "source_url": null,
-      "published_at": null,
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1001042",
+      "published_at": "2009-04-07",
       "tags": [
         "agua",
         "calidad-aguas",
@@ -287,7 +287,7 @@
       ],
       "relevance": "Niveles de calidad para aguas marinas usadas en recreación con contacto directo.",
       "status": "vigente",
-      "verified": false,
+      "verified": true,
       "license_cleared": true
     },
     {
@@ -531,10 +531,10 @@
       "tipo": "Ley",
       "numero": "20998",
       "year": 2017,
-      "id_norma": null,
+      "id_norma": 1100197,
       "bcn_query": "Ley 20.998 servicios sanitarios rurales",
-      "source_url": null,
-      "published_at": null,
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1100197",
+      "published_at": "2017-02-14",
       "tags": [
         "sanitario",
         "apr",
@@ -547,7 +547,7 @@
       ],
       "relevance": "Marco de los servicios sanitarios rurales y de los comités y cooperativas de agua potable rural.",
       "status": "vigente",
-      "verified": false,
+      "verified": true,
       "license_cleared": true
     },
     {
@@ -1038,6 +1038,36 @@
         "cuencas_dga"
       ],
       "relevance": "Regula la coordinación de la DGA con los programas de investigación e inversión en recursos hídricos financiados por el Estado.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "res-dga-4000-2023",
+      "title": "Resolución Exenta N° 4.000 de 2023, manual de normas y procedimientos para la conservación y protección de recursos hídricos",
+      "category": "planificacion_hidrica",
+      "tipo": "Resolución",
+      "numero": "4000",
+      "year": 2023,
+      "id_norma": 1200418,
+      "bcn_query": "Resolución 4000 2023 DGA manual conservación protección recursos hídricos",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1200418",
+      "published_at": "2024-01-19",
+      "tags": [
+        "agua",
+        "dga",
+        "conservacion",
+        "manual",
+        "planificacion",
+        "recursos-hidricos"
+      ],
+      "layers": [
+        "cuencas_dga",
+        "hidrografia",
+        "glaciares",
+        "humedales"
+      ],
+      "relevance": "Rectifica la Resolución DGA 1.752/2023 y aprueba el manual de normas y procedimientos para la conservación y protección de los recursos hídricos.",
       "status": "vigente",
       "verified": true,
       "license_cleared": true

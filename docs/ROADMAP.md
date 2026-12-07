@@ -1359,6 +1359,15 @@ y corrigió el `ON CONFLICT` del evento de chat antes del cierre.
 Bitácora cronológica descendente. Se actualiza al cierre de cada sesión.
 
 ### 2026-12-07
+- ✅ **Agricultura: exportación, almacenaje y transporte:** el listado de
+  agricultura sube de 20 a 26 normas. Se agregaron el Decreto 602/1977
+  (calidad y requisitos de exportación de frutas y hortalizas frescas), las
+  resoluciones 6.590/2009 (certificación fitosanitaria de exportación),
+  292/1997 (normas generales de certificación), 7.550/2021 (control oficial
+  de inocuidad hortofrutícola), 892/2020 (límites máximos de residuos de
+  plaguicidas) y el Decreto 118/2015 (HACCP). No hay una norma única de
+  transporte de frutas: aplica el RSA y, en plantas, HACCP/aseguramiento de
+  calidad; los requisitos por país son planes de trabajo SAG.
 - ✅ **Sprint 51 cerrado (analítica):** migración `083`, pageviews first-party
   sin cookies, eventos de chat sin pregunta, GeoIP local DB-IP Lite con
   fallback a headers, API owner-only con supresión de celdas pequeñas y vista
