@@ -1345,7 +1345,7 @@ agregados owner-only.
 - **CA-8** `ANALYTICS_ENABLED=0` no inserta eventos y no rompe el visor/chat.
 
 **Resultados:** migración, captura, API, vista, CSV, retención y privacidad
-implementados; atribución DB-IP en la vista. `npm test` 833 casos (821 pasan,
+implementados; atribución DB-IP en la vista. `npm test` 834 casos (822 pasan,
 12 omitidos, 0 fallos) y lint 0 errores. En el VPS se aplicó la migración `083`,
 se descargó DB-IP Lite City, se configuró `ANALYTICS_SALT` y se activó el flag;
 el pageview real insertó país/región/ciudad, el evento de chat registró tools y
