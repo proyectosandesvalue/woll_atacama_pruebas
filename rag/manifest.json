@@ -9,7 +9,13 @@
     "language": "es",
     "published_at": "2024-09-01",
     "copyright_cleared": true,
-    "tags": ["agricultura", "catastro", "atacama", "2024", "fruticultura"]
+    "tags": [
+      "agricultura",
+      "catastro",
+      "atacama",
+      "2024",
+      "fruticultura"
+    ]
   },
   {
     "file": "inbox/catastro-fruticola-atacama-2018.pdf",
@@ -21,6 +27,524 @@
     "language": "es",
     "published_at": "2018-07-01",
     "copyright_cleared": true,
-    "tags": ["agricultura", "catastro", "atacama", "2018", "fruticultura", "historico"]
+    "tags": [
+      "agricultura",
+      "catastro",
+      "atacama",
+      "2018",
+      "fruticultura",
+      "historico"
+    ]
+  },
+  {
+    "file": "inbox/codigo-aguas.pdf",
+    "slug": "codigo-aguas",
+    "title": "Código de Aguas (DFL N° 1.122 de 1981, texto vigente)",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=5605",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "1981-10-29",
+    "copyright_cleared": true,
+    "tags": [
+      "agua",
+      "bcn",
+      "codigo-de-aguas",
+      "normativa",
+      "nucleo",
+      "texto-bcn"
+    ]
+  },
+  {
+    "file": "inbox/legal/dga/normativa/ds-187-1983-organizaciones-usuarios.pdf",
+    "slug": "ds-187-1983-organizaciones-usuarios",
+    "title": "D.S. N° 187 de 1983, reglamento sobre registro de organizaciones de usuarios",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=10657",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "1983-06-28",
+    "copyright_cleared": true,
+    "tags": [
+      "agua",
+      "dga",
+      "juntas-de-vigilancia",
+      "normativa",
+      "nucleo",
+      "organizaciones-de-usuarios"
+    ]
+  },
+  {
+    "file": "inbox/legal/dga/normativa/ds-1220-1997-catastro-publico.pdf",
+    "slug": "ds-1220-1997-catastro-publico",
+    "title": "D.S. N° 1.220 de 1997, reglamento del catastro público de aguas",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=121902",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "1998-07-25",
+    "copyright_cleared": true,
+    "tags": [
+      "agua",
+      "catastro",
+      "derechos-de-agua",
+      "dga",
+      "normativa",
+      "nucleo"
+    ]
+  },
+  {
+    "file": "inbox/legal/dga/normativa/ds-743-2005-tabla-equivalencias.pdf",
+    "slug": "ds-743-2005-tabla-equivalencias",
+    "title": "D.S. N° 743 de 2005, tabla de equivalencia entre caudales de agua y usos",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=245204",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2005-12-16",
+    "copyright_cleared": true,
+    "tags": [
+      "agua",
+      "caudales",
+      "dga",
+      "normativa",
+      "nucleo",
+      "usos"
+    ]
+  },
+  {
+    "file": "inbox/legal/dga/normativa/ds-138-2009-embalses.pdf",
+    "slug": "ds-138-2009-embalses",
+    "title": "D.S. N° 138 de 2009, reglamento de operación de embalses frente a alertas y emergencias de crecidas",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1010784",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2010-02-06",
+    "copyright_cleared": true,
+    "tags": [
+      "agua",
+      "crecidas",
+      "dga",
+      "embalses",
+      "emergencias",
+      "normativa",
+      "nucleo"
+    ]
+  },
+  {
+    "file": "inbox/legal/dga/normativa/ds-189-2010-art-129-bis-21.pdf",
+    "slug": "ds-189-2010-art-129-bis-21",
+    "title": "D.S. N° 189 de 2010, procedimiento para aplicar el artículo 129 bis 21 del Código de Aguas",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1020551",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2010-12-06",
+    "copyright_cleared": true,
+    "tags": [
+      "agua",
+      "derechos-de-agua",
+      "dga",
+      "normativa",
+      "nucleo",
+      "procedimiento"
+    ]
+  },
+  {
+    "file": "inbox/legal/dga/leyes/ley-21064.pdf",
+    "slug": "ley-21064",
+    "title": "Ley 21.064, introduce modificaciones al marco normativo que rige las aguas en materia de fiscalización y sanciones",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1114175",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2018-01-27",
+    "copyright_cleared": true,
+    "tags": [
+      "agua",
+      "dga",
+      "normativa",
+      "nucleo"
+    ]
+  },
+  {
+    "file": "inbox/legal/dga/leyes/reforma-codigo-de-aguas-2022.pdf",
+    "slug": "reforma-codigo-de-aguas-2022",
+    "title": "Ley 21.435, reforma el Código de Aguas",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1174443",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2022-04-06",
+    "copyright_cleared": true,
+    "tags": [
+      "agua",
+      "caudal-ecologico",
+      "codigo-de-aguas",
+      "dga",
+      "glaciares",
+      "normativa",
+      "nucleo",
+      "reforma"
+    ]
+  },
+  {
+    "file": "inbox/legal/dga/normativa/ds-50-2023-glaciares-dga.pdf",
+    "slug": "ds-50-2023-glaciares-dga",
+    "title": "D.S. N° 50 de 2023, reglamento sobre la información de la red de monitoreo e inventario de glaciares y nieves",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1200021",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2024-01-11",
+    "copyright_cleared": true,
+    "tags": [
+      "agua",
+      "dga",
+      "glaciares",
+      "monitoreo",
+      "nieves",
+      "normativa",
+      "nucleo"
+    ]
+  },
+  {
+    "file": "inbox/legal/dga/normativa/ds-51-2023-fondo-investigacion.pdf",
+    "slug": "ds-51-2023-fondo-investigacion",
+    "title": "D.S. N° 51 de 2023, reglamento del fondo para la investigación, innovación y educación en recursos hídricos",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1199915",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2024-01-09",
+    "copyright_cleared": true,
+    "tags": [
+      "agua",
+      "dga",
+      "fondo",
+      "investigacion",
+      "normativa",
+      "nucleo"
+    ]
+  },
+  {
+    "file": "inbox/legal/dga/normativa/ds-52-2023-coordinacion-investigacion.pdf",
+    "slug": "ds-52-2023-coordinacion-investigacion",
+    "title": "D.S. N° 52 de 2023, reglamento de coordinación de programas de investigación e inversión en recursos hídricos",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1197604",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2023-11-07",
+    "copyright_cleared": true,
+    "tags": [
+      "agua",
+      "coordinacion",
+      "dga",
+      "investigacion",
+      "normativa",
+      "nucleo"
+    ]
+  },
+  {
+    "file": "inbox/legal/dga/normativa/ds-58-2023-planes-estrategicos.pdf",
+    "slug": "ds-58-2023-planes-estrategicos",
+    "title": "D.S. N° 58 de 2023, reglamento de los planes estratégicos de recursos hídricos en cuencas",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1199798",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2024-01-04",
+    "copyright_cleared": true,
+    "tags": [
+      "agua",
+      "cuencas",
+      "dga",
+      "normativa",
+      "nucleo",
+      "planificacion"
+    ]
+  },
+  {
+    "file": "inbox/legal/dga/leyes/ley-21586-2023-perfeccionamiento.pdf",
+    "slug": "ley-21586-2023-perfeccionamiento",
+    "title": "Ley 21.586, modifica la Ley 21.435 y el Código de Aguas sobre inscripción y perfeccionamiento de derechos",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1194150",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2023-07-13",
+    "copyright_cleared": true,
+    "tags": [
+      "agua",
+      "derechos-de-agua",
+      "dga",
+      "normativa",
+      "nucleo",
+      "perfeccionamiento"
+    ]
+  },
+  {
+    "file": "inbox/legal/dga/leyes/ley-21671-2024-escasez-hidrica.pdf",
+    "slug": "ley-21671-2024-escasez-hidrica",
+    "title": "Ley 21.671, agiliza la entrada en vigencia de los decretos de zona de escasez hídrica",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1203876",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2024-05-30",
+    "copyright_cleared": true,
+    "tags": [
+      "agua",
+      "decretos",
+      "dga",
+      "escasez-hidrica",
+      "normativa",
+      "nucleo"
+    ]
+  },
+  {
+    "file": "inbox/legal/dga/normativa/ds-53-2025-derechos-in-situ.pdf",
+    "slug": "ds-53-2025-derechos-in-situ",
+    "title": "D.S. N° 53 de 2025, reglamento sobre derechos de aprovechamiento de aguas no extractivos o in situ",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1214648",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2025-07-03",
+    "copyright_cleared": true,
+    "tags": [
+      "agua",
+      "conservacion",
+      "derechos-de-agua",
+      "dga",
+      "in-situ",
+      "normativa",
+      "nucleo"
+    ]
+  },
+  {
+    "file": "inbox/legal/dga/leyes/ley-21740-2025-fiscalizacion.pdf",
+    "slug": "ley-21740-2025-fiscalizacion",
+    "title": "Ley 21.740, modifica el Código de Aguas en materia de fiscalización y vigilancia de la DGA",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1212671",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2025-04-23",
+    "copyright_cleared": true,
+    "tags": [
+      "agua",
+      "dga",
+      "fiscalizacion",
+      "normativa",
+      "nucleo",
+      "sanciones"
+    ]
+  },
+  {
+    "file": "inbox/legal/dga/leyes/ley-21841-2026-prorroga-regularizacion.pdf",
+    "slug": "ley-21841-2026-prorroga-regularizacion",
+    "title": "Ley 21.841, prorroga el plazo para la regularización e inscripción de derechos de aprovechamiento de aguas",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1228972",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2026-10-09",
+    "copyright_cleared": true,
+    "tags": [
+      "agua",
+      "derechos-de-agua",
+      "dga",
+      "normativa",
+      "nucleo",
+      "regularizacion"
+    ]
+  },
+  {
+    "file": "inbox/legal/dga/calidad/ds-90-2000-riles.pdf",
+    "slug": "ds-90-2000-riles",
+    "title": "D.S. N° 90 de 2000, norma de emisión de residuos líquidos a aguas marinas y continentales superficiales",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=182637",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2001-03-07",
+    "copyright_cleared": true,
+    "tags": [
+      "agua",
+      "calidad-aguas",
+      "calidad_aguas",
+      "descargas",
+      "dga",
+      "normativa",
+      "riles"
+    ]
+  },
+  {
+    "file": "inbox/legal/dga/calidad/ds-46-2002-riles-subterraneas.pdf",
+    "slug": "ds-46-2002-riles-subterraneas",
+    "title": "D.S. N° 46 de 2002, norma de emisión de residuos líquidos a aguas subterráneas",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=206883",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2003-01-17",
+    "copyright_cleared": true,
+    "tags": [
+      "acuiferos",
+      "agua",
+      "calidad-aguas",
+      "calidad_aguas",
+      "dga",
+      "normativa",
+      "riles"
+    ]
+  },
+  {
+    "file": "inbox/legal/dga/calidad/ds-143-2009-calidad-aguas-continentales.pdf",
+    "slug": "ds-143-2009-calidad-aguas-continentales",
+    "title": "D.S. N° 143 de 2009, normas de calidad primaria para aguas continentales superficiales aptas para recreación",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=288386",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2009-03-27",
+    "copyright_cleared": true,
+    "tags": [
+      "agua",
+      "calidad-aguas",
+      "calidad_aguas",
+      "dga",
+      "normativa",
+      "recreacion",
+      "salud"
+    ]
+  },
+  {
+    "file": "inbox/legal/dga/calidad/ds-144-2009-calidad-aguas-marinas.pdf",
+    "slug": "ds-144-2009-calidad-aguas-marinas",
+    "title": "D.S. N° 144 de 2009, normas de calidad primaria para aguas marinas aptas para recreación",
+    "source_url": "https://bcn.cl/3m4vu",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2009-04-07",
+    "copyright_cleared": true,
+    "tags": [
+      "agua",
+      "calidad-aguas",
+      "calidad_aguas",
+      "dga",
+      "mar",
+      "normativa",
+      "recreacion"
+    ]
+  },
+  {
+    "file": "inbox/legal/dga/normativa/ds-50-2015-obras-mayores.pdf",
+    "slug": "ds-50-2015-obras-mayores",
+    "title": "D.S. N° 50 de 2015, reglamento del artículo 295 del Código de Aguas sobre obras hidráulicas mayores",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1085618",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2015-12-19",
+    "copyright_cleared": true,
+    "tags": [
+      "agua",
+      "bcn",
+      "dga",
+      "embalses",
+      "normativa",
+      "nucleo",
+      "obras-hidraulicas",
+      "texto-bcn"
+    ]
+  },
+  {
+    "file": "inbox/legal/dga/normativa/ds-203-2013-aguas-subterraneas.pdf",
+    "slug": "ds-203-2013-aguas-subterraneas",
+    "title": "D.S. N° 203 de 2013, reglamento sobre exploración y explotación de aguas subterráneas",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1060095",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2014-03-07",
+    "copyright_cleared": true,
+    "tags": [
+      "acuiferos",
+      "agua",
+      "aguas-subterraneas",
+      "bcn",
+      "dga",
+      "normativa",
+      "nucleo",
+      "texto-bcn"
+    ]
+  },
+  {
+    "file": "inbox/legal/dga/normativa/ds-14-2012-caudal-ecologico.pdf",
+    "slug": "ds-14-2012-caudal-ecologico",
+    "title": "D.S. N° 14 de 2012, reglamento para la determinación del caudal ecológico mínimo",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1053200",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2013-07-30",
+    "copyright_cleared": true,
+    "tags": [
+      "agua",
+      "bcn",
+      "caudal-ecologico",
+      "hidrografia",
+      "normativa",
+      "nucleo",
+      "rios",
+      "texto-bcn"
+    ]
+  },
+  {
+    "file": "inbox/legal/dga/normativa/ds-53-2020-monitoreo-extracciones.pdf",
+    "slug": "ds-53-2020-monitoreo-extracciones",
+    "title": "D.S. N° 53 de 2020, reglamento de monitoreo de extracciones efectivas de aguas superficiales",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1150576",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2020-10-15",
+    "copyright_cleared": true,
+    "tags": [
+      "agua",
+      "bcn",
+      "dga",
+      "extracciones",
+      "monitoreo",
+      "normativa",
+      "nucleo",
+      "texto-bcn"
+    ]
+  },
+  {
+    "file": "inbox/legal/dga/normativa/ds-177-2012-tabla-equivalencias.pdf",
+    "slug": "ds-177-2012-tabla-equivalencias",
+    "title": "D.S. N° 177 de 2012, usos no contemplados en la tabla de equivalencia y rectificación del uso hidroeléctrico",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1041160",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2012-06-20",
+    "copyright_cleared": true,
+    "tags": [
+      "agua",
+      "bcn",
+      "caudales",
+      "hidroelectricidad",
+      "normativa",
+      "nucleo",
+      "texto-bcn",
+      "usos"
+    ]
   }
 ]
