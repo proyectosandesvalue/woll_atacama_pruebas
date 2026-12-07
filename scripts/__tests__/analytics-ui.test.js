@@ -53,6 +53,36 @@ test("la API y la UI exponen las métricas sin filas crudas", () => {
   assert.ok(!metricsView.includes("question\""), "no debe mostrar preguntas crudas");
 });
 
+test("cada tarjeta y tabla de Métricas tiene ayuda contextual", () => {
+  const buttons = [
+    ...metricsView.matchAll(
+      /<button class="help-btn" type="button" data-help="([^"]+)"[\s\S]*?aria-expanded="false"[\s\S]*?aria-controls="([^"]+)"/g
+    ),
+  ];
+  assert.equal(buttons.length, 12, "faltan ayudas en tarjetas, gráfico o tablas");
+  assert.equal(new Set(buttons.map((match) => match[1])).size, 12);
+  for (const [, id, controls] of buttons) {
+    assert.equal(id, controls);
+    assert.ok(metricsView.includes(`id="${id}"`), `falta el popover ${id}`);
+  }
+  for (const label of [
+    "Qué significa Visitantes",
+    "Qué significa Páginas vistas",
+    "Qué significa Consultas de chat",
+    "Qué significa Preguntas por minuto",
+    "Qué significa Abstención",
+    "Qué significa Feedback",
+    "Cómo leer el gráfico de evolución",
+    "Ayuda sobre la tabla de países",
+    "Ayuda sobre la tabla de ciudades",
+    "Ayuda sobre la tabla de páginas",
+    "Ayuda sobre la tabla de temas y tools",
+    "Ayuda sobre la tabla de feedback",
+  ]) {
+    assert.ok(metricsView.includes(`aria-label="${label}"`), `falta la ayuda: ${label}`);
+  }
+});
+
 test("Métricas exporta CSV solo con agregados", () => {
   assert.match(metricsView, /id="metricsExport"/);
   assert.match(MAIN, /function buildMetricsCsv\(/);

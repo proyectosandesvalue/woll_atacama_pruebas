@@ -182,13 +182,16 @@ function clearHelpPosition(popover) {
 }
 
 /**
- * Los popovers del chat se mueven al body mientras están abiertos para que
+ * Los popovers flotantes se mueven al body mientras están abiertos para que
  * position: fixed use el viewport y queden por encima del header sticky.
- * Así se abren hacia arriba sin tapar la lista de abajo; si no hay espacio
- * suficiente arriba, se abren abajo con scroll interno.
+ * Así se abren hacia arriba sin tapar el contenido de abajo; si no hay
+ * espacio suficiente arriba, se abren abajo con scroll interno.
  */
 function positionHelpPopover(button, popover) {
-  if (!popover.classList.contains("help-popover-chat")) return;
+  const floating =
+    popover.classList.contains("help-popover-chat") ||
+    popover.classList.contains("help-popover-floating");
+  if (!floating) return;
 
   if (!popover._helpHome) {
     popover._helpHome = {

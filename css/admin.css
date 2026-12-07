@@ -1319,6 +1319,32 @@ details.prompt[open] summary::before { content: "−"; }
   padding: 13px 14px;
 }
 
+.metric-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.metric-head .metric-label {
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.metric-help {
+  margin-top: -3px;
+  margin-right: -5px;
+}
+
+.metric-help .help-btn {
+  width: 24px;
+  height: 24px;
+}
+
+.metric-help .help-btn .material-symbols-outlined {
+  font-size: 16px;
+}
+
 .metrics-strip .metric-label {
   font-size: 0.61rem;
   letter-spacing: 0.08em;

@@ -9,7 +9,7 @@
 
   <link rel="stylesheet" href="css/fonts.css" />
   <link rel="stylesheet" href="css/base.css" />
-  <link rel="stylesheet" href="css/admin.css?v=20261207c" />
+  <link rel="stylesheet" href="css/admin.css?v=20261207f" />
   <link rel="icon" href="assets/img/cropped-logo2-192x192.png" type="image/x-icon" />
 </head>
 
@@ -1903,32 +1903,110 @@
       <section id="view-metrics" class="view" aria-labelledby="viewTitle" hidden>
         <div class="metrics metrics-strip">
           <article class="metric">
-            <span class="metric-label">Visitantes</span>
+            <div class="metric-head">
+              <span class="metric-label">Visitantes</span>
+              <div class="help-wrap metric-help">
+                <button class="help-btn" type="button" data-help="help-metric-visitors"
+                        aria-label="Qué significa Visitantes" aria-expanded="false"
+                        aria-controls="help-metric-visitors">
+                  <span class="material-symbols-outlined" aria-hidden="true">help</span>
+                </button>
+                <div id="help-metric-visitors" class="help-popover help-popover-floating" hidden>
+                  <strong>Visitantes</strong>
+                  <p>Personas distintas que cargaron al menos una página pública en el rango. Se cuentan una vez por día con un hash anónimo: no se usan cookies ni se guarda la IP.</p>
+                </div>
+              </div>
+            </div>
             <strong class="metric-value" id="metricsVisitors">—</strong>
             <small>únicos por día</small>
           </article>
           <article class="metric">
-            <span class="metric-label">Páginas vistas</span>
+            <div class="metric-head">
+              <span class="metric-label">Páginas vistas</span>
+              <div class="help-wrap metric-help">
+                <button class="help-btn" type="button" data-help="help-metric-pageviews"
+                        aria-label="Qué significa Páginas vistas" aria-expanded="false"
+                        aria-controls="help-metric-pageviews">
+                  <span class="material-symbols-outlined" aria-hidden="true">help</span>
+                </button>
+                <div id="help-metric-pageviews" class="help-popover help-popover-floating" hidden>
+                  <strong>Páginas vistas</strong>
+                  <p>Total de cargas de páginas públicas del visor, la portada, la ayuda y las páginas legales. Una misma persona puede sumar varias páginas vistas en el mismo día.</p>
+                </div>
+              </div>
+            </div>
             <strong class="metric-value" id="metricsPageviews">—</strong>
             <small>en páginas públicas</small>
           </article>
           <article class="metric">
-            <span class="metric-label">Consultas de chat</span>
+            <div class="metric-head">
+              <span class="metric-label">Consultas de chat</span>
+              <div class="help-wrap metric-help">
+                <button class="help-btn" type="button" data-help="help-metric-chats"
+                        aria-label="Qué significa Consultas de chat" aria-expanded="false"
+                        aria-controls="help-metric-chats">
+                  <span class="material-symbols-outlined" aria-hidden="true">help</span>
+                </button>
+                <div id="help-metric-chats" class="help-popover help-popover-floating" hidden>
+                  <strong>Consultas de chat</strong>
+                  <p>Consultas que recibieron una respuesta correcta del chat. No incluye errores, bloqueos por exceso de solicitudes ni consultas rechazadas por estar fuera del alcance del visor.</p>
+                </div>
+              </div>
+            </div>
             <strong class="metric-value" id="metricsChats">—</strong>
             <small>respuestas registradas</small>
           </article>
           <article class="metric">
-            <span class="metric-label">Preguntas / minuto</span>
+            <div class="metric-head">
+              <span class="metric-label">Preguntas / minuto</span>
+              <div class="help-wrap metric-help">
+                <button class="help-btn" type="button" data-help="help-metric-peak"
+                        aria-label="Qué significa Preguntas por minuto" aria-expanded="false"
+                        aria-controls="help-metric-peak">
+                  <span class="material-symbols-outlined" aria-hidden="true">help</span>
+                </button>
+                <div id="help-metric-peak" class="help-popover help-popover-floating" hidden>
+                  <strong>Preguntas por minuto</strong>
+                  <p>El número grande es el pico de consultas concentradas en un solo minuto dentro del rango. Debajo se muestra el promedio por minuto. Sirve para detectar horarios de mayor demanda y dimensionar capacidad.</p>
+                </div>
+              </div>
+            </div>
             <strong class="metric-value" id="metricsPeak">—</strong>
             <small id="metricsPeakHint">pico del rango</small>
           </article>
           <article class="metric">
-            <span class="metric-label">Abstención</span>
+            <div class="metric-head">
+              <span class="metric-label">Abstención</span>
+              <div class="help-wrap metric-help">
+                <button class="help-btn" type="button" data-help="help-metric-abstention"
+                        aria-label="Qué significa Abstención" aria-expanded="false"
+                        aria-controls="help-metric-abstention">
+                  <span class="material-symbols-outlined" aria-hidden="true">help</span>
+                </button>
+                <div id="help-metric-abstention" class="help-popover help-popover-floating" hidden>
+                  <strong>Abstención</strong>
+                  <p>Porcentaje de consultas en las que el chat no encontró evidencia suficiente para responder. Un valor alto indica que faltan datos, capas, documentos o herramientas para cubrir esos temas.</p>
+                </div>
+              </div>
+            </div>
             <strong class="metric-value" id="metricsAbstention">—</strong>
             <small>sin evidencia suficiente</small>
           </article>
           <article class="metric">
-            <span class="metric-label">Feedback</span>
+            <div class="metric-head">
+              <span class="metric-label">Feedback</span>
+              <div class="help-wrap metric-help">
+                <button class="help-btn" type="button" data-help="help-metric-feedback"
+                        aria-label="Qué significa Feedback" aria-expanded="false"
+                        aria-controls="help-metric-feedback">
+                  <span class="material-symbols-outlined" aria-hidden="true">help</span>
+                </button>
+                <div id="help-metric-feedback" class="help-popover help-popover-floating" hidden>
+                  <strong>Feedback</strong>
+                  <p>Valoraciones positivas y negativas que las personas dejaron sobre las respuestas del chat. El primer número es positivo y el segundo negativo. En la tabla de Feedback se detallan los motivos negativos.</p>
+                </div>
+              </div>
+            </div>
             <strong class="metric-value metric-value-sm" id="metricsFeedback">—</strong>
             <small>positivo / negativo</small>
           </article>
@@ -1959,6 +2037,20 @@
               <h2>Evolución</h2>
               <p class="muted">Páginas, visitantes y consultas del rango seleccionado.</p>
             </div>
+            <div class="panel-head-actions">
+              <div class="help-wrap">
+                <button class="help-btn" type="button" data-help="help-metric-chart"
+                        aria-label="Cómo leer el gráfico de evolución" aria-expanded="false"
+                        aria-controls="help-metric-chart">
+                  <span class="material-symbols-outlined" aria-hidden="true">help</span>
+                </button>
+                <div id="help-metric-chart" class="help-popover help-popover-floating" hidden>
+                  <strong>Cómo leer el gráfico</strong>
+                  <p>Compara páginas vistas, visitantes y consultas del rango. Con pocos intervalos se usan barras agrupadas; con rangos largos, una línea con puntos. Si el rango tiene un solo intervalo, se muestra una barra por métrica y la fecha aparece como título.</p>
+                  <p>Las cifras corresponden a la zona horaria de Chile y el rango máximo es de 90 días.</p>
+                </div>
+              </div>
+            </div>
           </div>
           <div class="metrics-chart-wrap">
             <canvas id="metricsChart" role="img" aria-label="Evolución de visitas y consultas"></canvas>
@@ -1967,7 +2059,22 @@
 
         <div class="metrics-tables">
           <div class="panel">
-            <div class="panel-head"><div><h2>Países</h2><p class="muted">Origen de las visitas.</p></div></div>
+            <div class="panel-head">
+              <div><h2>Países</h2><p class="muted">Origen de las visitas.</p></div>
+              <div class="panel-head-actions">
+                <div class="help-wrap">
+                  <button class="help-btn" type="button" data-help="help-table-countries"
+                          aria-label="Ayuda sobre la tabla de países" aria-expanded="false"
+                          aria-controls="help-table-countries">
+                    <span class="material-symbols-outlined" aria-hidden="true">help</span>
+                  </button>
+                  <div id="help-table-countries" class="help-popover help-popover-floating" hidden>
+                    <strong>Países de origen</strong>
+                    <p>Origen aproximado de las visitas según la IP. La geolocalización se resuelve con una base local DB-IP Lite: no se envía la IP a un servicio externo ni se guarda. Se muestran los 10 países con más visitas.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
             <div class="table-wrap">
               <table class="data-table">
                 <thead><tr><th scope="col">País</th><th scope="col">Visitas</th></tr></thead>
@@ -1978,7 +2085,22 @@
           </div>
 
           <div class="panel">
-            <div class="panel-head"><div><h2>Ciudades de Chile</h2><p class="muted">Celdas con menos de 5 visitas se agrupan en “otros”.</p></div></div>
+            <div class="panel-head">
+              <div><h2>Ciudades de Chile</h2><p class="muted">Celdas con menos de 5 visitas se agrupan en “otros”.</p></div>
+              <div class="panel-head-actions">
+                <div class="help-wrap">
+                  <button class="help-btn" type="button" data-help="help-table-cities"
+                          aria-label="Ayuda sobre la tabla de ciudades" aria-expanded="false"
+                          aria-controls="help-table-cities">
+                    <span class="material-symbols-outlined" aria-hidden="true">help</span>
+                  </button>
+                  <div id="help-table-cities" class="help-popover help-popover-floating" hidden>
+                    <strong>Ciudades de Chile</strong>
+                    <p>Ciudades estimadas para las visitas chilenas. Región y ciudad son aproximadas y dependen de la base GeoIP. Las celdas con menos de 5 visitas se agrupan en “otros” para evitar identificar a personas.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
             <div class="table-wrap">
               <table class="data-table">
                 <thead><tr><th scope="col">Región</th><th scope="col">Ciudad</th><th scope="col">Visitas</th></tr></thead>
@@ -1989,7 +2111,22 @@
           </div>
 
           <div class="panel">
-            <div class="panel-head"><div><h2>Páginas</h2><p class="muted">Páginas públicas más visitadas.</p></div></div>
+            <div class="panel-head">
+              <div><h2>Páginas</h2><p class="muted">Páginas públicas más visitadas.</p></div>
+              <div class="panel-head-actions">
+                <div class="help-wrap">
+                  <button class="help-btn" type="button" data-help="help-table-pages"
+                          aria-label="Ayuda sobre la tabla de páginas" aria-expanded="false"
+                          aria-controls="help-table-pages">
+                    <span class="material-symbols-outlined" aria-hidden="true">help</span>
+                  </button>
+                  <div id="help-table-pages" class="help-popover help-popover-floating" hidden>
+                    <strong>Páginas más visitadas</strong>
+                    <p>Páginas públicas con más cargas en el rango. Sirve para saber qué contenido atrae más visitas. El total de páginas vistas puede ser mayor porque una misma persona puede abrir varias páginas.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
             <div class="table-wrap">
               <table class="data-table">
                 <thead><tr><th scope="col">Página</th><th scope="col">Visitas</th></tr></thead>
@@ -2000,7 +2137,22 @@
           </div>
 
           <div class="panel">
-            <div class="panel-head"><div><h2>Temas y tools</h2><p class="muted">Dominio, intent, pipeline y tools más consultados.</p></div></div>
+            <div class="panel-head">
+              <div><h2>Temas y tools</h2><p class="muted">Dominio, intent, pipeline y tools más consultados.</p></div>
+              <div class="panel-head-actions">
+                <div class="help-wrap">
+                  <button class="help-btn" type="button" data-help="help-table-topics"
+                          aria-label="Ayuda sobre la tabla de temas y tools" aria-expanded="false"
+                          aria-controls="help-table-topics">
+                    <span class="material-symbols-outlined" aria-hidden="true">help</span>
+                  </button>
+                  <div id="help-table-topics" class="help-popover help-popover-floating" hidden>
+                    <strong>Temas y tools</strong>
+                    <p>Clasificación automática de las consultas del chat. <b>Dominio</b> es el área temática; <b>intent</b>, el tipo de pregunta; <b>pipeline</b>, la ruta determinística usada; <b>tool</b>, la función consultada. “sin_clasificar” o “sin_pipeline” indican que no se pudo asignar esa categoría.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
             <div class="table-wrap">
               <table class="data-table">
                 <thead><tr><th scope="col">Tipo</th><th scope="col">Valor</th><th scope="col">Consultas</th></tr></thead>
@@ -2011,7 +2163,22 @@
           </div>
 
           <div class="panel">
-            <div class="panel-head"><div><h2>Feedback</h2><p class="muted">Valoraciones y motivos negativos.</p></div></div>
+            <div class="panel-head">
+              <div><h2>Feedback</h2><p class="muted">Valoraciones y motivos negativos.</p></div>
+              <div class="panel-head-actions">
+                <div class="help-wrap">
+                  <button class="help-btn" type="button" data-help="help-table-feedback"
+                          aria-label="Ayuda sobre la tabla de feedback" aria-expanded="false"
+                          aria-controls="help-table-feedback">
+                    <span class="material-symbols-outlined" aria-hidden="true">help</span>
+                  </button>
+                  <div id="help-table-feedback" class="help-popover help-popover-floating" hidden>
+                    <strong>Feedback del chat</strong>
+                    <p>Valoraciones positivas y negativas, y motivos elegidos cuando la valoración es negativa: irrelevante, incorrecta, incompleta u otro. Solo aparecen los casos con feedback registrado en el rango.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
             <div class="table-wrap">
               <table class="data-table">
                 <thead><tr><th scope="col">Tipo</th><th scope="col">Valor</th><th scope="col">Casos</th></tr></thead>
@@ -2192,7 +2359,7 @@
   </div>
 
   <script src="js/lib/chart.js/chart.umd.min.js"></script>
-  <script type="module" src="js/admin/main.js?v=20261207c"></script>
+  <script type="module" src="js/admin/main.js?v=20261207f"></script>
 </body>
 
 </html>
