@@ -3,8 +3,11 @@ import assert from "node:assert/strict";
 
 import { TOOL_DEFINITIONS, getToolDefinitions } from "../tools/index.js";
 
-test("el catálogo completo tiene 24 tools y search_documents", () => {
-  assert.equal(TOOL_DEFINITIONS.length, 24);
+test("el catálogo completo tiene 25 tools, list_documents y search_documents", () => {
+  assert.equal(TOOL_DEFINITIONS.length, 25);
+  assert.ok(
+    TOOL_DEFINITIONS.some((t) => t.function?.name === "list_documents")
+  );
   assert.ok(
     TOOL_DEFINITIONS.some((t) => t.function?.name === "search_documents")
   );
@@ -42,12 +45,18 @@ test("el catálogo completo tiene 24 tools y search_documents", () => {
   );
 });
 
-test("el killswitch quita search_documents de las tools del LLM", () => {
+test("el killswitch quita list_documents y search_documents de las tools del LLM", () => {
   const enabled = getToolDefinitions({ documentsEnabled: true });
   const disabled = getToolDefinitions({ documentsEnabled: false });
-  assert.equal(enabled.length, 24);
+  assert.equal(enabled.length, 25);
   assert.equal(disabled.length, 23);
-  assert.ok(disabled.every((t) => t.function?.name !== "search_documents"));
+  assert.ok(
+    disabled.every(
+      (t) =>
+        t.function?.name !== "search_documents" &&
+        t.function?.name !== "list_documents"
+    )
+  );
   assert.ok(disabled.some((t) => t.function?.name === "aggregate_layer"));
 });
 

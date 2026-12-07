@@ -75,7 +75,7 @@
 | 15 | Panel admin — solo lectura | 🔶 local (login, config, chat y auditoría ✅; VPS pendiente) | alta | 6-8h | 14 |
 | 16 | Panel admin — CRUD de capas | ⏳ pending | alta | 8-12h | 08, 14, 15 |
 | 17 | Ingesta RAG (PDFs → chunks → embeddings) | 🔶 pipeline ✅; corpus real de 2 catastros (2018/2024); falta el 3.º para CA-12 | media | 8-12h | — (CLI); 15 solo para el panel |
-| 18 | Retrieval RAG + tool en chat | ✅ 18-A a 18-G con corpus de catastro y 24 tools; 4 casos inactivos por corpus pendiente | media | 18-22h | 17 |
+| 18 | Retrieval RAG + tool en chat | ✅ 18-A a 18-G con corpus de catastro, 25 tools y catálogo documental; 4 casos inactivos por corpus pendiente | media | 18-22h | 17 |
 | 19 | APIs externas + CRUD | ⏳ pending | media | 15-25h | 16 |
 | 20 | Adapter real: meteorología | ⏳ pending | baja | 4-6h | 19 |
 | 21 | Adapter real: leyes (BCN) | 🔶 parcial (lista agua + normalizadores + ingester dry-run; falta API Key y fetch real) | baja | 6-8h | 19 |
@@ -442,7 +442,7 @@ golden set documental del Sprint 18.
 
 ### Sprint 18 — Retrieval RAG + tool en chat
 
-**Estado**: ✅ 18-A a 18-G con el corpus de catastro (2018/2024) y 24 tools; 4 casos de normativa/plan regulador siguen inactivos por falta de corpus · **Prioridad**: media · **Duración**: 18-22h · **Dependencias**: 17
+**Estado**: ✅ 18-A a 18-G con el corpus de catastro (2018/2024), 25 tools y catálogo documental; 4 casos de normativa/plan regulador siguen inactivos por falta de corpus · **Prioridad**: media · **Duración**: 18-22h · **Dependencias**: 17
 **Eje obligatorio**: `docs/CONTRACT.md` §6.7 y ADR 025. El chat se gobierna como
 orquestador de fuentes, no como RAG puro.
 
@@ -473,7 +473,7 @@ enrutamiento explícito, evidencia, abstención y evaluación por ruta.
   `search_documents` de las tools; “Despublicar” como job del worker
   (migración 066) que marca `superseded` y borra chunks conservando el
   documento. Spec `docs/specs/18-F-rag-panel-operacion.md`.
-- **18-G — Cierre de las 24 tools.** ✅ Citas multi-capa y climate,
+- **18-G — Cierre de las tools.** ✅ Citas multi-capa y climate,
   compactación de series/comparaciones/rankings/fechas WMS, router que no
   intercepta análisis, migraciones 074/075 y 11 casos golden nuevos.
   Golden 59/59 (tool 42/42, RAG 6/6, mixta 2/2, abstención 6/6).
@@ -1310,6 +1310,11 @@ preguntas pendientes para triage operativo.
 Bitácora cronológica descendente. Se actualiza al cierre de cada sesión.
 
 ### 2026-12-06
+- ✅ **Catálogo documental en el chat:** nueva tool `list_documents` (25 tools)
+  que lista los documentos `ready` con metadatos y tags, para responder “¿qué
+  información tienes cargada?” sin inventar colecciones. La migración `082`
+  agrega la regla al prompt `chat.documents`; el killswitch quita
+  `list_documents` y `search_documents`. Tests: tool, inventario y killswitch.
 - ✅ **Panel admin — navegación lateral:** el header quedó con marca y utilidades;
   las nueve secciones se agrupan en una barra lateral (Operación, Conocimiento,
   Sistema) y, bajo 1024 px, en un drawer con hamburguesa, backdrop, Escape y

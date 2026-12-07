@@ -136,11 +136,35 @@ Debe agregarse a `TOOLS_WITHOUT_LAYER_ID` en `server/chat/runners.js`,
 registrarse en `server/chat/tools/index.js` y tener un caso explícito en
 `compact()` para no volcar pasajes completos sin control.
 
+### 4.2.1. Tool `list_documents`
+
+| Campo | Valor |
+|---|---|
+| Nombre | `list_documents` |
+| Archivo | `server/chat/tools/list-documents.js` |
+| Argumentos | `limit` (opcional, 1-100), `tag` (opcional, filtro exacto) |
+| Timeout | 6 s (el de `runTool`) |
+| Efecto | Solo lectura de metadatos de `rag.documents`; no devuelve contenido |
+
+Devuelve `total`, `returned`, `documents[]` (slug, título, editor, fecha,
+páginas, chunks y tags) y `by_tag`. Sirve para que el usuario sepa qué corpus
+tiene cargado el chat sin revisar el panel:
+
+- “¿Qué información tienes?”
+- “¿Qué normas puedes consultar?”
+- “¿Tienes documentos de calidad de aguas?”
+
+El killswitch `chat.documents.enabled=false` quita `list_documents` y
+`search_documents` de las tools del LLM.
+
 ### 4.3. Prompt
 
 Nuevo prompt `chat.documents` en `admin.prompt_templates`, editable desde el
 panel, con fallback hardcodeado `DOCUMENT_RULES`. Reglas mínimas:
 
+- Usar `list_documents` cuando el usuario pregunte qué información, documentos,
+  normas o estudios tiene cargados, o qué puede consultar. Resumir por
+  categorías/tags y no inventar colecciones.
 - Usar `search_documents` para normativa, metodología, glosario, historia y
   contexto documental; **no** para conteos, agregaciones, filtros ni mapas.
 - Citar `[documento, p. X]` y respetar las citas que devuelve el backend.
@@ -246,7 +270,7 @@ que exista el corpus correspondiente. No se fuerza su activación.
 > La operación del bloque documental desde el panel (settings, killswitch y
 > despublicar) se cerró en el sub-sprint **18-F**:
 > `docs/specs/18-F-rag-panel-operacion.md`.
-> El cierre de las 24 tools (citas multi-capa, compactación, router de
+> El cierre de las tools (citas multi-capa, compactación, router de
 > análisis y golden nuevo) se cerró en **18-G**:
 > `docs/specs/18-G-cierre-24-tools.md`.
 

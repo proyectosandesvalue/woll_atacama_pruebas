@@ -325,9 +325,10 @@ get_wms_layer_info	Metadatos de capas WMS/Copernicus (leyenda, rango, fechas).
 get_wms_pixel	Píxel Copernicus: color RGB, fecha, nubosidad y escena.
 get_wms_available_dates	Fechas con imágenes disponibles en Copernicus para un área.
 get_wms_statistics	Estadísticas numéricas de un índice Copernicus por comuna y fecha.
+list_documents	Catálogo de documentos `ready` con metadatos (título, año, editor, páginas, chunks y tags).
 search_documents	Fragmentos documentales de `rag.chunks` con cita (Sprint 18-D).
 El registro está en tools/index.js. `getToolDefinitions({documentsEnabled})`
-quita `search_documents` cuando el RAG está desactivado. _helpers.js contiene
+quita `list_documents` y `search_documents` cuando el RAG está desactivado. _helpers.js contiene
 normalizeArgs y withTimeout.
 `search_documents` no usa RPC: consulta `rag.*` con `db.query()` y un embedder
 de consulta (`RETRIEVAL_QUERY`). Devuelve pasajes `untrusted`; el orquestador

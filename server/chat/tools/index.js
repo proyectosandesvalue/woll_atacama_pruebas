@@ -21,6 +21,7 @@ import getWmsLayerInfo from "./get-wms-layer-info.js";
 import getWmsPixel from "./get-wms-pixel.js";
 import getWmsAvailableDates from "./get-wms-available-dates.js";
 import getWmsStatistics from "./get-wms-statistics.js";
+import listDocuments from "./list-documents.js";
 import searchDocuments from "./search-documents.js";
 
 const ALL_TOOLS = [
@@ -52,6 +53,7 @@ const ALL_TOOLS = [
   getWmsAvailableDates,
   getWmsStatistics,
   // Documentos (RAG)
+  listDocuments,
   searchDocuments
 ];
 
@@ -70,6 +72,8 @@ export const TOOL_RUNNERS = Object.fromEntries(
 export function getToolDefinitions({ documentsEnabled = true } = {}) {
   if (documentsEnabled) return TOOL_DEFINITIONS;
   return TOOL_DEFINITIONS.filter(
-    (tool) => tool.function?.name !== "search_documents"
+    (tool) =>
+      tool.function?.name !== "search_documents" &&
+      tool.function?.name !== "list_documents"
   );
 }

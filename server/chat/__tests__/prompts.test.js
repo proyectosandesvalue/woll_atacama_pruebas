@@ -64,8 +64,9 @@ test("incluye el bloque WMS/Copernicus", async () => {
   assert.match(prompt, /get_wms_pixel/);
 });
 
-test("DOCUMENT_RULES prohíbe usar documentos para conteos", () => {
+test("DOCUMENT_RULES prohíbe usar documentos para conteos y ordena listar el catálogo", () => {
   assert.match(DOCUMENT_RULES, /search_documents/);
+  assert.match(DOCUMENT_RULES, /list_documents/);
   assert.match(DOCUMENT_RULES, /NO la uses para conteos/);
   assert.match(DOCUMENT_RULES, /No cites un documento/);
 });

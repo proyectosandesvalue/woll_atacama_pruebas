@@ -30,6 +30,7 @@ const TOOLS_WITHOUT_LAYER_ID = new Set([
   "spatial_overlay",
   "nearest_distance",
   "get_layer_metadata",
+  "list_documents",
   "search_documents",
 ]);
 
