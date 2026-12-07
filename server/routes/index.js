@@ -11,6 +11,7 @@ import { adminLayerRoutes } from "./admin-layers.js";
 import { adminRagRoutes } from "./admin-rag.js";
 import { adminTaxonomyRoutes } from "./admin-taxonomy.js";
 import { adminUnansweredRoutes } from "./admin-unanswered.js";
+import { adminUserRoutes } from "./admin-users.js";
 import { arclimRoute } from "./arclim.js";
 import { chatRoute, feedbackRoute } from "./chat.js";
 import { chatInfoRoute } from "./chat-info.js";
@@ -21,6 +22,7 @@ import { proxyRoute } from "./proxy.js";
 import { rasterRoutes } from "./raster.js";
 import { stationRoutes } from "./stations.js";
 import { taxonomyRoutes } from "./taxonomy.js";
+import { wmsPixelValueRoute } from "./wms.js";
 
 export const routes = [
   chatRoute,
@@ -34,12 +36,14 @@ export const routes = [
   ...adminLayerRoutes,
   ...adminChatConfigRoutes,
   ...adminUnansweredRoutes,
+  ...adminUserRoutes,
   proxyRoute,
   arclimRoute,
   ...layerRoutes,
   ...rasterRoutes,
   ...taxonomyRoutes,
   ...stationRoutes,
+  wmsPixelValueRoute,
   healthRoute,
   readyRoute,
 ];

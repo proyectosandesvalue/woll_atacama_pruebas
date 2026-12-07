@@ -53,10 +53,18 @@ test("createSession/verifySession firma y detecta manipulación", () => {
   const payload = verifySession(session.token, secret, 1_760_000_000_000);
   assert.equal(payload.sub, "admin");
   assert.equal(payload.csrf, session.csrf);
+  assert.equal(payload.ver, 1);
 
   assert.equal(verifySession(session.token, "y".repeat(48)), null);
   assert.equal(verifySession(session.token + "x", secret), null);
   assert.equal(verifySession(session.token, secret, 1_760_000_000_000 + 9 * 3600_000), null);
+});
+
+test("createSession conserva la versión de sesión", () => {
+  const secret = "x".repeat(48);
+  const session = createSession({ user: "admin", secret, ver: 4 });
+  const payload = verifySession(session.token, secret);
+  assert.equal(payload.ver, 4);
 });
 
 test("parseCookies y serializeSessionCookie son compatibles", () => {

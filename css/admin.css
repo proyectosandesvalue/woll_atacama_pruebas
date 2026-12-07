@@ -1295,6 +1295,15 @@ details.prompt[open] summary::before { content: "−"; }
 }
 .nav-badge[hidden] { display: none !important; }
 
+/* ── Usuarios (26-M.5) ─────────────────────────────────── */
+
+.users-table { min-width: 1040px; }
+.users-table .row-actions { min-width: 220px; }
+.users-table .badge { margin-left: 0; }
+.users-table .badge + .badge,
+.users-table code + .badge { margin-left: 6px; }
+.users-table td:nth-child(6) { white-space: nowrap; }
+
 .demand-filters {
   display: flex;
   flex-wrap: wrap;

@@ -5,7 +5,7 @@
  * innerHTML para contenido dinámico.
  */
 
-import { api, setCsrfToken } from "./api.js?v=20261126";
+import { api, setCsrfToken } from "./api.js?v=20261206a";
 
 const VIEW_META = {
   config: { eyebrow: "Operación / Configuración", title: "Configuración del visor", mode: "solo lectura" },
@@ -17,6 +17,7 @@ const VIEW_META = {
   chat: { eyebrow: "Operación / Chat IA", title: "Prompts y mensajes", mode: "editable" },
   demand: { eyebrow: "Operación / Demanda", title: "Preguntas sin respuesta", mode: "editable" },
   audit: { eyebrow: "Operación / Trazabilidad", title: "Auditoría", mode: "solo lectura" },
+  users: { eyebrow: "Sistema / Accesos", title: "Usuarios del panel", mode: "editable" },
 };
 
 let pendingChallengeId = null;
@@ -26,7 +27,7 @@ const state = {
   view: "config",
   role: "editor",
   layers: [],
-  loaded: { config: false, layers: false, rag: false, apis: false, taxonomy: false, chat: false, demand: false, audit: false },
+  loaded: { config: false, layers: false, rag: false, apis: false, taxonomy: false, chat: false, demand: false, audit: false, users: false },
   layerManager: {
     data: null,
     loading: false,
@@ -72,6 +73,12 @@ const state = {
     reload: false,
     selectedId: null,
   },
+  users: {
+    data: [],
+    loading: false,
+    editing: null,
+  },
+  currentUser: "",
 };
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -364,6 +371,7 @@ function showApp(session) {
   $("#adminView").hidden = false;
   setNavDrawer(false);
   state.role = session.role === "owner" ? "owner" : "editor";
+  state.currentUser = session.user || "";
   $("#sessionUser").textContent = session.user || "—";
   $("#sessionExpiry").textContent = session.expiresAt
     ? `vence ${formatDate(session.expiresAt)}`
@@ -384,7 +392,7 @@ function applyRoleUi() {
     const items = [...group.querySelectorAll(".nav-item")];
     group.hidden = items.length === 0 || items.every((item) => item.hidden);
   }
-  if (!owner && ["apis", "chat", "audit"].includes(state.view)) {
+  if (!owner && ["apis", "chat", "audit", "users"].includes(state.view)) {
     state.view = "config";
   }
 }
@@ -427,6 +435,7 @@ function selectView(view) {
   if (view === "chat" && !state.loaded.chat) loadChat();
   if (view === "demand") loadDemand();
   if (view === "audit") loadAudit();
+  if (view === "users") loadUsers();
   if (view !== "rag") stopRagPolling();
   if (view !== "layers") stopLayerPolling();
 }
@@ -3385,6 +3394,272 @@ async function loadAudit() {
   }
 }
 
+// ── Usuarios (26-M.5) ─────────────────────────────────────
+
+function setUsersStatus(message, kind = "ok") {
+  const node = $("#usersStatus");
+  if (!node) return;
+  node.textContent = message || "";
+  node.hidden = !message;
+  node.classList.toggle("is-error", kind === "error");
+}
+
+function setUserFormStatus(message, kind = "ok") {
+  const node = $("#userFormStatus");
+  if (!node) return;
+  node.textContent = message || "";
+  node.hidden = !message;
+  node.classList.toggle("is-error", kind === "error");
+}
+
+function renderUsers() {
+  const body = $("#usersBody");
+  const empty = $("#usersEmpty");
+  if (!body || !empty) return;
+
+  const items = Array.isArray(state.users.data) ? state.users.data : [];
+  const term = ($("#usersSearch")?.value || "").trim().toLowerCase();
+  const rows = items.filter((user) => {
+    if (!term) return true;
+    return [
+      user.username,
+      user.email,
+      user.role,
+      user.two_factor,
+      user.activo ? "activo" : "inactivo",
+    ]
+      .filter(Boolean)
+      .some((value) => String(value).toLowerCase().includes(term));
+  });
+
+  $("#usersMetricTotal").textContent = String(items.length);
+  $("#usersMetricOwners").textContent = String(
+    items.filter((user) => user.role === "owner").length
+  );
+  $("#usersMetricEditors").textContent = String(
+    items.filter((user) => user.role === "editor").length
+  );
+  $("#usersMetricInactive").textContent = String(
+    items.filter((user) => !user.activo).length
+  );
+
+  const fragment = document.createDocumentFragment();
+  for (const user of rows) {
+    const self = user.username === state.currentUser;
+    const statusChildren = [
+      el("span", {
+        className: user.activo ? "badge badge-ok" : "badge badge-fail",
+        text: user.activo ? "activo" : "inactivo",
+      }),
+    ];
+    if (user.access_pending) {
+      statusChildren.push(
+        el("span", { className: "badge badge-warn", text: "enlace pendiente" })
+      );
+    }
+
+    const linkButton = el("button", {
+      className: "btn btn-secondary btn-mini",
+      text: "Enlace",
+      attrs: { type: "button", "data-user-link": user.username },
+    });
+    if (!user.activo || !user.email) {
+      linkButton.disabled = true;
+      linkButton.title = "La cuenta necesita un correo y estar activa.";
+    }
+
+    fragment.appendChild(
+      el("tr", {}, [
+        el("td", {}, [
+          el("code", { text: user.username }),
+          self ? el("span", { className: "badge", text: "tú" }) : null,
+        ]),
+        el("td", { className: "dim", text: user.email || "—" }),
+        el("td", {}, [
+          el("span", {
+            className: user.role === "owner" ? "badge badge-ok" : "badge",
+            text: user.role || "editor",
+          }),
+        ]),
+        el("td", {}, [el("span", {}, statusChildren)]),
+        el("td", {}, [
+          el("span", {
+            className: user.two_factor === "none" ? "badge badge-warn" : "badge",
+            text: user.two_factor || "email",
+          }),
+        ]),
+        el("td", { text: formatDate(user.last_login_at) }),
+        el("td", { text: String(user.devices || 0) }),
+        el("td", {}, [
+          el("div", { className: "row-actions" }, [
+            el("button", {
+              className: "btn btn-secondary btn-mini",
+              text: "Editar",
+              attrs: { type: "button", "data-user-edit": user.username },
+            }),
+            linkButton,
+            el("button", {
+              className: "btn btn-secondary btn-mini",
+              text: "Revocar",
+              attrs: { type: "button", "data-user-revoke": user.username },
+            }),
+          ]),
+        ]),
+      ])
+    );
+  }
+
+  body.replaceChildren(fragment);
+  empty.hidden = rows.length > 0;
+}
+
+function prepareUserForm(username = null) {
+  const form = $("#userForm");
+  if (!form) return;
+  form.reset();
+
+  const item = username
+    ? state.users.data.find((user) => user.username === username)
+    : null;
+  if (username && !item) return;
+
+  const self = item?.username === state.currentUser;
+  state.users.editing = item?.username || null;
+  $("#userFormMode").value = item ? "edit" : "create";
+  $("#userFormTitle").textContent = item
+    ? `Editar ${item.username}`
+    : "Nuevo usuario";
+  $("#userUsername").value = item?.username || "";
+  $("#userUsername").readOnly = Boolean(item);
+  $("#userEmail").value = item?.email || "";
+  $("#userRole").value = item?.role || "editor";
+  $("#userRole").disabled = Boolean(self);
+  $("#userActive").checked = item ? Boolean(item.activo) : true;
+  $("#userActive").disabled = Boolean(self);
+  $("#userActiveWrap").hidden = !item;
+  $("#userSubmit").textContent = item ? "Guardar cambios" : "Crear usuario";
+  setUserFormStatus("");
+}
+
+function openUserForm(username = null) {
+  prepareUserForm(username);
+  setDrawerOpen("userFormDrawer", true);
+}
+
+async function loadUsers({ keepStatus = false } = {}) {
+  state.users.loading = true;
+  if (!keepStatus) setUsersStatus("Cargando usuarios…");
+  try {
+    const data = await withAuth(api.usersList());
+    if (!data) return;
+    state.users.data = Array.isArray(data.items) ? data.items : [];
+    state.loaded.users = true;
+    renderUsers();
+    if (!keepStatus) setUsersStatus("");
+  } catch (err) {
+    setUsersStatus(`No se pudieron cargar los usuarios: ${err.message}`, "error");
+  } finally {
+    state.users.loading = false;
+  }
+}
+
+async function saveUser(event) {
+  event.preventDefault();
+  const editing = state.users.editing;
+  const username = $("#userUsername").value.trim();
+  const email = $("#userEmail").value.trim();
+  const role = $("#userRole").value;
+  const activo = $("#userActive").checked;
+
+  if (!editing && !/^[A-Za-z0-9._@-]{3,80}$/.test(username)) {
+    setUserFormStatus(
+      "El usuario debe tener 3-80 caracteres: letras, números, punto, guion, guion bajo o @.",
+      "error"
+    );
+    return;
+  }
+  if (!email.includes("@")) {
+    setUserFormStatus("El correo no es válido.", "error");
+    return;
+  }
+
+  const button = $("#userSubmit");
+  const label = button.textContent;
+  button.disabled = true;
+  button.textContent = "Guardando…";
+  setUserFormStatus("");
+
+  try {
+    if (editing) {
+      const data = await withAuth(
+        api.userUpdate({ username: editing, email, role, activo })
+      );
+      if (!data) return;
+      if (data.sessionInvalidated) {
+        setLoginError("Tu correo cambió. Vuelve a ingresar con los datos nuevos.");
+        showLogin();
+        return;
+      }
+      setDrawerOpen("userFormDrawer", false, { focus: false });
+      setUsersStatus("Usuario actualizado.");
+      await loadUsers({ keepStatus: true });
+    } else {
+      const data = await withAuth(api.userCreate({ username, email, role }));
+      if (!data) return;
+      const sent = Boolean(data.invite?.sent);
+      setDrawerOpen("userFormDrawer", false, { focus: false });
+      setUsersStatus(
+        sent
+          ? `Usuario ${username} creado. Invitación enviada a ${email}.`
+          : `Usuario ${username} creado, pero no se pudo enviar el correo. Usa "Enlace" para reintentar.`,
+        sent ? "ok" : "error"
+      );
+      await loadUsers({ keepStatus: true });
+    }
+  } catch (err) {
+    setUserFormStatus(err.message, "error");
+  } finally {
+    button.disabled = false;
+    button.textContent = label;
+  }
+}
+
+async function sendUserAccessLink(username) {
+  if (!window.confirm(`¿Enviar un enlace de acceso a ${username}?`)) return;
+  setUsersStatus("Enviando enlace…");
+  try {
+    const data = await withAuth(api.userAccessLink(username));
+    if (!data) return;
+    setUsersStatus(`Enlace de acceso enviado a ${username}.`);
+    await loadUsers({ keepStatus: true });
+  } catch (err) {
+    setUsersStatus(`No se pudo enviar el enlace: ${err.message}`, "error");
+  }
+}
+
+async function revokeUserAccess(username) {
+  if (
+    !window.confirm(
+      `¿Revocar dispositivos y sesiones de ${username}? Tendrá que ingresar de nuevo.`
+    )
+  ) {
+    return;
+  }
+  try {
+    const data = await withAuth(api.userRevoke(username));
+    if (!data) return;
+    if (data.self) {
+      setLoginError("Revocaste tus propios accesos. Vuelve a ingresar.");
+      showLogin();
+      return;
+    }
+    setUsersStatus(`Accesos de ${username} revocados.`);
+    await loadUsers({ keepStatus: true });
+  } catch (err) {
+    setUsersStatus(`No se pudieron revocar los accesos: ${err.message}`, "error");
+  }
+}
+
 // ── Eventos ───────────────────────────────────────────────
 
 function bindEvents() {
@@ -3530,6 +3805,30 @@ function bindEvents() {
   $("#layerSearch")?.addEventListener("input", renderLayers);
   $("#dimensionFilter")?.addEventListener("change", renderLayers);
   $("#auditRefresh")?.addEventListener("click", loadAudit);
+
+  // Usuarios (26-M.5)
+  $("#usersRefresh")?.addEventListener("click", () => loadUsers());
+  $("#usersSearch")?.addEventListener("input", renderUsers);
+  $("#userForm")?.addEventListener("submit", saveUser);
+  $("#userAddToggle")?.addEventListener("click", () => {
+    if ($("#userFormDrawer")?.hidden) prepareUserForm(null);
+  });
+  $("#usersBody")?.addEventListener("click", (event) => {
+    const edit = event.target.closest("[data-user-edit]");
+    if (edit) {
+      openUserForm(edit.dataset.userEdit);
+      return;
+    }
+    const link = event.target.closest("[data-user-link]");
+    if (link) {
+      sendUserAccessLink(link.dataset.userLink);
+      return;
+    }
+    const revoke = event.target.closest("[data-user-revoke]");
+    if (revoke) {
+      revokeUserAccess(revoke.dataset.userRevoke);
+    }
+  });
 
   // Metadatos de capas (47-E)
   $("#layerMetaRefresh")?.addEventListener("click", () => loadLayerMeta());

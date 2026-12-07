@@ -61,8 +61,8 @@ async function startApp(users) {
   return `http://127.0.0.1:${port}`;
 }
 
-function cookieFor(user) {
-  const { token } = createSession({ user, secret: SECRET });
+function cookieFor(user, ver = 1) {
+  const { token } = createSession({ user, secret: SECRET, ver });
   return `${SESSION_COOKIE}=${token}`;
 }
 
@@ -83,6 +83,7 @@ test("el mapa de rutas clasifica owner, editor y deniega por defecto", () => {
   assert.equal(requiredAdminRole("GET", "/api/api/config"), null);
   assert.equal(requiredAdminRole("GET", "/api/admin/audit"), "owner");
   assert.equal(requiredAdminRole("GET", "/api/admin/apis"), "owner");
+  assert.equal(requiredAdminRole("GET", "/api/admin/users"), "owner");
   assert.equal(requiredAdminRole("POST", "/api/admin/prompts"), "owner");
   assert.equal(requiredAdminRole("GET", "/api/admin/rag/jobs"), "editor");
   assert.equal(requiredAdminRole("GET", "/api/admin/taxonomy"), "editor");
@@ -104,6 +105,16 @@ test("roleAllows respeta la jerarquía", () => {
 test("sin cookie responde 401", async () => {
   const base = await startApp({});
   const res = await fetch(`${base}/api/admin/audit`);
+  assert.equal(res.status, 401);
+});
+
+test("una sesión con versión anterior responde 401", async () => {
+  const base = await startApp({
+    owner: { username: "owner", role: "owner", activo: true, session_version: 2 },
+  });
+  const res = await fetch(`${base}/api/admin/audit`, {
+    headers: { cookie: cookieFor("owner", 1) },
+  });
   assert.equal(res.status, 401);
 });
 

@@ -39,6 +39,10 @@ function baseUrl(env) {
   return "http://localhost:3000";
 }
 
+export function adminBaseUrl(env) {
+  return baseUrl(env);
+}
+
 /**
  * POST /api/admin/password/forgot
  */
@@ -92,7 +96,7 @@ export async function handlePasswordForgot(
       secret: ctx.env?.ADMIN_SESSION_SECRET,
       ipHash: hashIp(ctx.ip || ""),
     });
-    const link = `${baseUrl(ctx.env)}/admin.html?reset=${encodeURIComponent(reset.value)}`;
+    const link = `${adminBaseUrl(ctx.env)}/admin.html?reset=${encodeURIComponent(reset.value)}`;
     await sendEmailImpl({
       to: user.email,
       template: "password-reset",
@@ -178,7 +182,9 @@ export async function handlePasswordReset(ctx, { getDB = defaultGetDB } = {}) {
     const passwordHash = hashPassword(password);
     await db.query(
       `UPDATE admin.admin_users
-          SET password_hash = $2, updated_by = 'reset'
+          SET password_hash = $2,
+              session_version = session_version + 1,
+              updated_by = 'reset'
         WHERE username = $1 AND activo = true`,
       [user.username, passwordHash]
     );

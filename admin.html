@@ -9,7 +9,7 @@
 
   <link rel="stylesheet" href="css/fonts.css" />
   <link rel="stylesheet" href="css/base.css" />
-  <link rel="stylesheet" href="css/admin.css?v=20261206" />
+  <link rel="stylesheet" href="css/admin.css?v=20261206a" />
   <link rel="icon" href="assets/img/cropped-logo2-192x192.png" type="image/x-icon" />
 </head>
 
@@ -200,6 +200,10 @@
 
         <div class="nav-group" role="group" aria-labelledby="navGroupSistema">
           <span class="nav-group-title" id="navGroupSistema">Sistema</span>
+          <button class="nav-item" type="button" data-view="users" data-requires="owner">
+            <span class="material-symbols-outlined" aria-hidden="true">group</span>
+            <span>Usuarios</span>
+          </button>
           <button class="nav-item" type="button" data-view="apis" data-requires="owner">
             <span class="material-symbols-outlined" aria-hidden="true">api</span>
             <span>APIs</span>
@@ -1891,6 +1895,120 @@
         </div>
       </section>
 
+      <!-- USUARIOS -->
+      <section id="view-users" class="view" aria-labelledby="viewTitle" hidden>
+        <div class="metrics">
+          <article class="metric">
+            <span class="metric-label">Usuarios</span>
+            <strong class="metric-value" id="usersMetricTotal">—</strong>
+            <small>cuentas del panel</small>
+          </article>
+          <article class="metric">
+            <span class="metric-label">Owners</span>
+            <strong class="metric-value" id="usersMetricOwners">—</strong>
+            <small>control total</small>
+          </article>
+          <article class="metric">
+            <span class="metric-label">Editores</span>
+            <strong class="metric-value" id="usersMetricEditors">—</strong>
+            <small>contenido y operación</small>
+          </article>
+          <article class="metric metric-wide">
+            <span class="metric-label">Inactivos</span>
+            <strong class="metric-value metric-value-sm" id="usersMetricInactive">—</strong>
+            <small>sin acceso al panel</small>
+          </article>
+        </div>
+
+        <div class="view-toolbar">
+          <button id="userAddToggle" class="btn btn-primary" type="button"
+                  data-form-toggle="userFormDrawer" aria-expanded="false"
+                  aria-controls="userFormDrawer">
+            <span class="material-symbols-outlined">person_add</span>
+            Nuevo usuario
+          </button>
+          <button id="usersRefresh" class="btn btn-secondary" type="button">
+            <span class="material-symbols-outlined">refresh</span>
+            Actualizar
+          </button>
+        </div>
+
+        <p id="usersStatus" class="status-line" role="status" aria-live="polite" hidden></p>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Usuarios del panel</h2>
+              <p class="muted">Owner y editores. El acceso se define por rol y 2FA por correo.</p>
+            </div>
+          </div>
+          <div class="field-inline" style="padding: 12px 20px; border-bottom: 1px solid var(--border-subtle);">
+            <label class="sr-only" for="usersSearch">Buscar usuario</label>
+            <input id="usersSearch" type="search" placeholder="Buscar por usuario, correo o rol…" />
+          </div>
+          <p class="table-hint">Desliza horizontalmente para ver todas las columnas y los botones de acción.</p>
+          <div class="table-wrap">
+            <table class="data-table users-table">
+              <thead>
+                <tr>
+                  <th scope="col">Usuario</th>
+                  <th scope="col">Correo</th>
+                  <th scope="col">Rol</th>
+                  <th scope="col">Estado</th>
+                  <th scope="col">2FA</th>
+                  <th scope="col">Último acceso</th>
+                  <th scope="col">Dispositivos</th>
+                  <th scope="col">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="usersBody"></tbody>
+            </table>
+          </div>
+          <p id="usersEmpty" class="empty" hidden>No hay usuarios que coincidan con la búsqueda.</p>
+        </div>
+
+        <div id="userFormDrawer" hidden>
+          <form id="userForm" class="rag-form" novalidate>
+            <h2 id="userFormTitle">Nuevo usuario</h2>
+            <input id="userFormMode" type="hidden" value="create" />
+            <div class="field-grid">
+              <div>
+                <label for="userUsername">Usuario</label>
+                <input id="userUsername" maxlength="80" autocomplete="off" required />
+              </div>
+              <div>
+                <label for="userEmail">Correo</label>
+                <input id="userEmail" type="email" maxlength="160" autocomplete="off" required />
+              </div>
+            </div>
+            <div class="field-grid">
+              <div>
+                <label for="userRole">Rol</label>
+                <select id="userRole">
+                  <option value="editor">Editor</option>
+                  <option value="owner">Owner</option>
+                </select>
+              </div>
+              <div id="userActiveWrap">
+                <label class="checkbox-row" style="margin-top: 22px;">
+                  <input id="userActive" type="checkbox" checked />
+                  <span>Cuenta activa</span>
+                </label>
+              </div>
+            </div>
+            <p class="field-hint">
+              El usuario recibe un enlace de un solo uso para definir su contraseña.
+              No se muestra ni se define desde el panel.
+            </p>
+            <div class="rag-actions">
+              <button id="userSubmit" class="btn btn-primary" type="submit">Guardar usuario</button>
+              <button class="btn btn-secondary" type="button" data-form-close="userFormDrawer">Cancelar</button>
+            </div>
+            <p id="userFormStatus" class="status-line" role="status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+      </section>
+
       <!-- AUDIT -->
       <section id="view-audit" class="view" aria-labelledby="viewTitle" hidden>
         <div class="panel">
@@ -1940,7 +2058,7 @@
     </div>
   </div>
 
-  <script type="module" src="js/admin/main.js?v=20261206"></script>
+  <script type="module" src="js/admin/main.js?v=20261206a"></script>
 </body>
 
 </html>

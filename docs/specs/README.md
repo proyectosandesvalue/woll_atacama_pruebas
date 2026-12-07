@@ -27,6 +27,7 @@
 | [14-15-panel-admin](14-15-panel-admin.md) | 14-15 | Mediano | EN EJECUCIÓN |
 | [17-ingesta-rag](17-ingesta-rag.md) | 17 | Mediano | EN EJECUCIÓN |
 | [26-plataforma](26-plataforma/00-spec-madre.md) | 26 | Grande | EN EJECUCIÓN |
+| [26-M.5-gestion-usuarios-panel](26-M.5-gestion-usuarios-panel.md) | 26-M.5 | Mediano | EN EJECUCIÓN (local ✅) |
 | [28-seguridad-frontend](28-seguridad-frontend.md) | 28 | Mediano | PARCIAL CERRADA (ZAP/capa base pendientes) |
 | [30-aceptacion](30-aceptacion.md) | 30 | Grande | EN EJECUCIÓN |
 | [31-observabilidad](31-observabilidad.md) | 31 | Mediano | PARCIAL (31-A/B/E ✅) |

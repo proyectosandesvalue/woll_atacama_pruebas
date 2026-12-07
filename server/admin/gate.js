@@ -49,7 +49,7 @@ export async function checkAdminAccess({
 
   try {
     const result = await db.query(
-      "select username, role, activo from admin.admin_users where username = $1",
+      "select username, role, activo, session_version from admin.admin_users where username = $1",
       [session.sub]
     );
     // El driver PostgreSQL devuelve filas; el REST de la demo devuelve {rows}.
@@ -57,6 +57,11 @@ export async function checkAdminAccess({
     const user = Array.isArray(rows) ? rows[0] : null;
     const active = user?.activo === true || user?.activo === "true";
     if (!user || !active) {
+      return { status: 401, error: "Sesión inválida o expirada." };
+    }
+    const expectedVersion = Number(user.session_version ?? 1);
+    const sessionVersion = Number(session.ver ?? 1);
+    if (!Number.isInteger(expectedVersion) || expectedVersion !== sessionVersion) {
       return { status: 401, error: "Sesión inválida o expirada." };
     }
     if (!roleAllows(user.role, requiredRole)) {

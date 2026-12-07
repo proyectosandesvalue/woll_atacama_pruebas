@@ -155,7 +155,11 @@ async function issueSession(
   detail = {},
   extraCookies = []
 ) {
-  const session = createSession({ user: user.username, secret });
+  const session = createSession({
+    user: user.username,
+    secret,
+    ver: user.session_version,
+  });
   try {
     await db.query(
       "UPDATE admin.admin_users SET last_login_at = now() WHERE username = $1",
@@ -236,7 +240,7 @@ export async function handleAdminLogin(
   let user;
   try {
     const rows = await db.query(
-      `SELECT username, password_hash, activo, role, email, two_factor
+      `SELECT username, password_hash, activo, role, email, two_factor, session_version
          FROM admin.admin_users
         WHERE username = $1`,
       [username]
@@ -446,7 +450,7 @@ export async function handleAdminLoginVerify(
   let user;
   try {
     const rows = await db.query(
-      "SELECT username, role, activo FROM admin.admin_users WHERE username = $1",
+      "SELECT username, role, activo, session_version FROM admin.admin_users WHERE username = $1",
       [result.username]
     );
     user = Array.isArray(rows) ? rows[0] : rows?.rows?.[0];
@@ -516,13 +520,18 @@ export async function handleAdminSession(ctx) {
   try {
     const db = await ctx.getDB();
     const result = await db.query(
-      "select username, role, activo from admin.admin_users where username = $1",
+      "select username, role, activo, session_version from admin.admin_users where username = $1",
       [auth.session.sub]
     );
     const rows = Array.isArray(result) ? result : result?.rows;
     const user = rows?.[0];
     const active = user?.activo === true || user?.activo === "true";
     if (!user || !active) {
+      return json(401, { error: "Sesión inválida o expirada." });
+    }
+    const expectedVersion = Number(user.session_version ?? 1);
+    const sessionVersion = Number(auth.session.ver ?? 1);
+    if (!Number.isInteger(expectedVersion) || expectedVersion !== sessionVersion) {
       return json(401, { error: "Sesión inválida o expirada." });
     }
     role = user.role === "owner" ? "owner" : "editor";

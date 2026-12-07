@@ -82,6 +82,22 @@ export const api = {
   audit: (limit = 50) => request(`/api/admin/audit?limit=${limit}`),
   feedbackStats: () => request("/api/admin/feedback"),
 
+  usersList: () => request("/api/admin/users"),
+  userCreate: (payload) =>
+    request("/api/admin/users", { method: "POST", body: payload }),
+  userUpdate: (payload) =>
+    request("/api/admin/users", { method: "PUT", body: payload }),
+  userAccessLink: (username) =>
+    request("/api/admin/users/access-link", {
+      method: "POST",
+      body: { username },
+    }),
+  userRevoke: (username) =>
+    request("/api/admin/users/revoke", {
+      method: "POST",
+      body: { username },
+    }),
+
   chatTools: () => request("/api/admin/chat/tools"),
   promptSave: (payload) =>
     request("/api/admin/prompts", { method: "POST", body: payload }),

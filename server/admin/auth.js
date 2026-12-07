@@ -213,7 +213,8 @@ export function getSessionSecret(env = process.env) {
  *   secret: string,
  *   csrf?: string,
  *   ttlSeconds?: number,
- *   now?: number
+ *   now?: number,
+ *   ver?: number
  * }} opts
  * @returns {{token: string, csrf: string, expiresAt: number}}
  */
@@ -224,10 +225,14 @@ export function createSession(opts) {
     csrf = randomBytes(24).toString("base64url"),
     ttlSeconds = SESSION_TTL_SECONDS,
     now = Date.now(),
+    ver = 1,
   } = opts;
   const expiresAt = Math.floor(now / 1000) + ttlSeconds;
+  const numericVersion = Number(ver);
+  const version =
+    Number.isInteger(numericVersion) && numericVersion > 0 ? numericVersion : 1;
   const payload = Buffer.from(
-    JSON.stringify({ sub: user, exp: expiresAt, csrf })
+    JSON.stringify({ sub: user, exp: expiresAt, csrf, ver: version })
   ).toString("base64url");
   return {
     token: `${payload}.${sign(payload, secret)}`,
@@ -240,7 +245,7 @@ export function createSession(opts) {
  * @param {string} token
  * @param {string} secret
  * @param {number} [now]
- * @returns {{sub: string, exp: number, csrf: string}|null}
+ * @returns {{sub: string, exp: number, csrf: string, ver?: number}|null}
  */
 export function verifySession(token, secret, now = Date.now()) {
   if (typeof token !== "string" || !token.includes(".")) return null;
@@ -258,6 +263,12 @@ export function verifySession(token, secret, now = Date.now()) {
     if (!data || typeof data.sub !== "string") return null;
     if (!Number.isInteger(data.exp) || data.exp * 1000 <= now) return null;
     if (typeof data.csrf !== "string" || data.csrf.length < 16) return null;
+    if (
+      data.ver !== undefined &&
+      (!Number.isInteger(data.ver) || data.ver < 1)
+    ) {
+      return null;
+    }
     return data;
   } catch {
     return null;

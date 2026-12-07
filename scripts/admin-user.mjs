@@ -113,7 +113,7 @@ async function main() {
 
     if (opts.disable) {
       await client.query(
-        "UPDATE admin.admin_users SET activo = false, updated_by = 'cli' WHERE username = $1",
+        "UPDATE admin.admin_users SET activo = false, session_version = session_version + 1, updated_by = 'cli' WHERE username = $1",
         [opts.username]
       );
       await client
@@ -137,6 +137,7 @@ async function main() {
              activo = true,
              role = COALESCE($3, admin.admin_users.role),
              email = COALESCE($4, admin.admin_users.email),
+             session_version = admin.admin_users.session_version + 1,
              updated_by = 'cli'`,
       [opts.username, passwordHash, opts.role || null, opts.email || null]
     );
