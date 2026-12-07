@@ -366,6 +366,9 @@ export async function handleChat(body, ctx = {}) {
 
     timing.mark("done");
     timing.setMeta({ status: 200 });
+    const traceTools = Array.isArray(payload?.trace)
+      ? payload.trace.map((item) => item?.tool).filter(Boolean)
+      : [];
     void recordChatEvent({
       ctx,
       responseId,
@@ -374,8 +377,8 @@ export async function handleChat(body, ctx = {}) {
       tier: classification?.tier,
       classification,
       pipeline: null,
-      toolsCount: null,
-      toolNames: [],
+      toolsCount: traceTools.length,
+      toolNames: traceTools,
       latencyMs: Date.now() - startedAt,
       status: 200,
       abstained: Boolean(unansweredId),

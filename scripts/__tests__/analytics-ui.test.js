@@ -56,3 +56,17 @@ test("Métricas exporta CSV solo con agregados", () => {
   assert.match(MAIN, /text\/csv;charset=utf-8/);
   assert.ok(!MAIN.includes("visitor_hash"), "el CSV no debe incluir hashes");
 });
+
+test("las páginas públicas cargan la captura first-party", async () => {
+  for (const page of [
+    "index.html",
+    "geodatos.html",
+    "help.html",
+    "terminos.html",
+    "privacidad.html",
+    "fuentes.html",
+  ]) {
+    const html = await readFile(path.join(ROOT, page), "utf8");
+    assert.match(html, /(?:\.\/)?js\/analytics\.js/, `falta analytics.js en ${page}`);
+  }
+});
