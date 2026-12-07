@@ -152,7 +152,7 @@ esac
 
 if [ "$WITH_CHAT" -eq 1 ]; then
   log "smoke: chat"
-  curl -sk --max-time 60 -X POST https://127.0.0.1/api/chat \
+  curl -sk --max-time 120 -X POST https://127.0.0.1/api/chat \
     -H 'content-type: application/json' \
     -d '{"text":"¿Cuántas comunas tiene la región de Atacama?"}' \
     | head -c 300

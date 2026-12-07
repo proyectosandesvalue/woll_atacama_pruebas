@@ -84,7 +84,7 @@ export async function recordChatEvent({
           tools_count, tool_names, latency_ms, status, abstained,
           country, region, city, visitor_hash, session_hash)
        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17)
-       ON CONFLICT (response_id) DO NOTHING`,
+       ON CONFLICT DO NOTHING`,
       [
         ctx.requestId || null,
         responseId,

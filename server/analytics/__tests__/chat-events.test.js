@@ -49,6 +49,7 @@ test("el evento de chat guarda temas/tools/latencia y no la pregunta", async () 
 
   assert.equal(db.calls.length, 1);
   assert.match(db.calls[0].sql, /INSERT INTO analytics\.chat_events/);
+  assert.match(db.calls[0].sql, /ON CONFLICT DO NOTHING/);
   const params = db.calls[0].params;
   assert.equal(params[0], "req-9");
   assert.equal(params[2], "router");
