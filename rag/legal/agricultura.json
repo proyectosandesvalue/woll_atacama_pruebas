@@ -1,15 +1,17 @@
 {
   "version": 1,
   "dimension": "agricultura",
-  "updated_at": "2026-12-06",
+  "updated_at": "2026-12-07",
   "source": "BCN Ley Chile",
   "policy": "Solo versión vigente. El ingester reemplaza la entrada del manifiesto cuando cambia el texto; no guarda versiones históricas.",
   "license": "BCN Ley Chile: contenidos BCN bajo CC BY-NC-ND 4.0; los textos legales están fuera del ámbito de protección del derecho de autor. Atribución: 'Ley Chile – Biblioteca del Congreso Nacional' con fecha de obtención. Uso no comercial.",
   "notes": [
-    "Listado inicial para la dimensión agricultura, alineado a las capas de js/config/agricultura.js.",
+    "Listado curado para la dimensión agricultura, alineado a las capas de js/config/agricultura.js.",
+    "La exportación hortofrutícola se cubre con el Decreto 602/1977 (calidad), la Resolución 7550/2021 (inocuidad), la Resolución 6590/2009 (certificación fitosanitaria) y la Resolución 892/2020 (límites de residuos de plaguicidas).",
+    "No existe una norma única de transporte de frutas: aplica el Reglamento Sanitario de los Alimentos (D.S. 977/1996) y, en la cadena exportadora, el sistema SAG de certificación y los programas de HACCP/aseguramiento de calidad.",
+    "Los requisitos específicos por país de destino se acuerdan en protocolos o planes de trabajo del SAG; no se cargan todos porque cambian por mercado y producto. El listado cubre el marco general.",
     "La descarga es manual. Los textos legales están fuera del derecho de autor; la edición, metadatos y compilación de BCN están bajo CC BY-NC-ND 4.0. La API de Ley Chile prohíbe la indexación masiva o el almacenamiento persistente de gran escala sin autorización expresa; para el corpus completo, solicitar autorización a la BCN.",
-    "Las normas de plantas de embalaje y cámaras de frío combinan el marco fitosanitario (D.L. 3.557, Ley 18.755) con planes de trabajo SAG por mercado; la Resolución 7.550/2021 y el RSA son la referencia general de trazabilidad e inocuidad.",
-    "Quedan fuera de esta primera lista: seguros agrícolas, crédito y fomento no ligado a las capas, y normativa laboral."
+    "Las normas de plantas de embalaje y cámaras de frío combinan el marco fitosanitario (D.L. 3.557, Ley 18.755) con planes de trabajo SAG por mercado; la Resolución 7.550/2021, la Resolución 6.590/2009 y el RSA son la referencia general de trazabilidad, inocuidad y certificación."
   ],
   "norms": [
     {
@@ -492,7 +494,7 @@
     },
     {
       "slug": "res-7550-2021-trazabilidad-frutas",
-      "title": "Resolución Exenta N° 7.550 de 2021, trazabilidad e inocuidad de frutas y hortalizas de exportación",
+      "title": "Resolución Exenta N° 7.550 de 2021, sistema de control oficial de inocuidad en la cadena agroalimentaria de productos hortofrutícolas primarios de exportación",
       "category": "exportacion_inocuidad",
       "tipo": "Resolución",
       "numero": "7550",
@@ -512,11 +514,10 @@
         "catastro_plantas_embalaje",
         "camaras_frio"
       ],
-      "relevance": "Referencia general de trazabilidad e inocuidad para el proceso exportador de frutas y hortalizas.",
+      "relevance": "Establece el sistema de control oficial de inocuidad de la cadena hortofrutícola primaria de exportación y deroga la Resolución N° 3.410/2002. Es la referencia actual para trazabilidad, inocuidad y control en origen.",
       "status": "vigente",
-      "verified": false,
-      "license_cleared": true,
-      "notes": "Confirmar título y idNorma al abrir la ficha de BCN antes de cargar."
+      "verified": true,
+      "license_cleared": true
     },
     {
       "slug": "ds-977-1996-reglamento-sanitario-alimentos",
@@ -540,6 +541,174 @@
         "camaras_frio"
       ],
       "relevance": "Condiciones sanitarias de alimentos; aplica a plantas de embalaje, cámaras y exportación.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "decreto-602-1977-exportacion-frutas",
+      "title": "Decreto N° 602 de 1977, reglamento de exigencias de calidad y requisitos para la exportación de frutas y hortalizas frescas",
+      "category": "exportacion_inocuidad",
+      "tipo": "Decreto",
+      "numero": "602",
+      "year": 1977,
+      "id_norma": 1112192,
+      "bcn_query": "Decreto 602 1977 exportación frutas hortalizas frescas",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1112192",
+      "published_at": "1977-12-29",
+      "tags": [
+        "agricultura",
+        "exportacion",
+        "frutas",
+        "hortalizas",
+        "calidad",
+        "sag"
+      ],
+      "layers": [
+        "catastro_plantas_embalaje",
+        "camaras_frio",
+        "catastro_variedades_frutales"
+      ],
+      "relevance": "Fija las exigencias de calidad y los requisitos generales para exportar frutas y hortalizas frescas; el SAG controla su cumplimiento en puertos y recintos.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "res-6590-2009-certificacion-fitosanitaria",
+      "title": "Resolución Exenta N° 6.590 de 2009, sistema de certificación fitosanitaria de exportación",
+      "category": "exportacion_inocuidad",
+      "tipo": "Resolución",
+      "numero": "6590",
+      "year": 2009,
+      "id_norma": 1007544,
+      "bcn_query": "Resolución 6590 2009 certificación fitosanitaria exportación",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1007544",
+      "published_at": "2009-11-02",
+      "tags": [
+        "agricultura",
+        "exportacion",
+        "certificacion-fitosanitaria",
+        "sag",
+        "plantas",
+        "centros-de-transferencia"
+      ],
+      "layers": [
+        "catastro_plantas_embalaje",
+        "camaras_frio"
+      ],
+      "relevance": "Oficializa el Sistema de Certificación Fitosanitaria para exportación y fija requisitos de inspección, tratamiento, verificación y certificación de plantas y centros de transferencia. Modificada por Res. 2.928/2010.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "res-292-1997-certificacion-fitosanitaria",
+      "title": "Resolución Exenta N° 292 de 1997, normas para la certificación fitosanitaria de productos de exportación",
+      "category": "exportacion_inocuidad",
+      "tipo": "Resolución",
+      "numero": "292",
+      "year": 1997,
+      "id_norma": 60838,
+      "bcn_query": "Resolución 292 1997 certificación fitosanitaria exportación",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=60838",
+      "published_at": "1997-02-08",
+      "tags": [
+        "agricultura",
+        "exportacion",
+        "certificacion-fitosanitaria",
+        "sag"
+      ],
+      "layers": [
+        "catastro_plantas_embalaje",
+        "camaras_frio"
+      ],
+      "relevance": "Establece las normas generales para la certificación fitosanitaria de productos de exportación; es la base que el sistema de la Res. 6.590/2009 operacionaliza.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "res-892-2020-lmr-plaguicidas",
+      "title": "Resolución Exenta N° 892 de 2020, límites máximos de residuos de plaguicidas en alimentos",
+      "category": "exportacion_inocuidad",
+      "tipo": "Resolución",
+      "numero": "892",
+      "year": 2020,
+      "id_norma": 1152226,
+      "bcn_query": "Resolución 892 2020 límites máximos residuos plaguicidas alimentos",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1152226",
+      "published_at": "2020-11-28",
+      "tags": [
+        "agricultura",
+        "plaguicidas",
+        "residuos",
+        "exportacion",
+        "inocuidad",
+        "lmr"
+      ],
+      "layers": [
+        "capacidad_uso_suelo",
+        "catastro_variedades_frutales",
+        "catastro_especies_frutales"
+      ],
+      "relevance": "Fija los límites máximos de residuos de plaguicidas en alimentos (Norma Técnica N° 209). Es clave para cumplir los requisitos de residuos de los mercados de destino.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "decreto-118-2015-haccp",
+      "title": "Decreto Exento N° 118 de 2015, norma técnica N° 174 sobre HACCP en establecimientos de alimentos",
+      "category": "exportacion_inocuidad",
+      "tipo": "Decreto",
+      "numero": "118",
+      "year": 2015,
+      "id_norma": 1078180,
+      "bcn_query": "Decreto 118 2015 HACCP establecimientos alimentos",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1078180",
+      "published_at": "2015-06-08",
+      "tags": [
+        "agricultura",
+        "inocuidad",
+        "haccp",
+        "almacenamiento",
+        "exportacion",
+        "plantas"
+      ],
+      "layers": [
+        "catastro_plantas_embalaje",
+        "camaras_frio"
+      ],
+      "relevance": "Aprueba la norma técnica de HACCP para establecimientos de alimentos; aplica a plantas de embalaje, cámaras y almacenes que manipulan frutas para venta o exportación.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "res-1636-2014-aseguramiento-calidad",
+      "title": "Resolución Exenta N° 1.636 de 2014, exigencias al sistema de aseguramiento de calidad en la cadena alimentaria",
+      "category": "exportacion_inocuidad",
+      "tipo": "Resolución",
+      "numero": "1636",
+      "year": 2014,
+      "id_norma": 1062781,
+      "bcn_query": "Resolución 1636 2014 aseguramiento calidad cadena alimentaria",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1062781",
+      "published_at": "2014-05-29",
+      "tags": [
+        "agricultura",
+        "inocuidad",
+        "calidad",
+        "almacenamiento",
+        "exportacion",
+        "plantas"
+      ],
+      "layers": [
+        "catastro_plantas_embalaje",
+        "camaras_frio"
+      ],
+      "relevance": "Establece exigencias al sistema de aseguramiento de calidad de los establecimientos de la cadena alimentaria; complementa HACCP en plantas y almacenes.",
       "status": "vigente",
       "verified": true,
       "license_cleared": true

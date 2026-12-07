@@ -33,8 +33,8 @@ test("el listado de agricultura es válido y cubre las capas del visor", async (
 
   assert.deepEqual(result.errors, []);
   assert.equal(result.ok, true);
-  assert.equal(result.stats.total, 20);
-  assert.ok(result.stats.verified >= 16, `verified=${result.stats.verified}`);
+  assert.equal(result.stats.total, 26);
+  assert.ok(result.stats.verified >= 23, `verified=${result.stats.verified}`);
   assert.equal(data.cross_refs.length, 5);
 
   const layers = new Set(data.norms.flatMap((norm) => norm.layers));

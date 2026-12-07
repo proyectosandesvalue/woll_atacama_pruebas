@@ -59,8 +59,18 @@
 
 ### Exportación, embalaje, frío e inocuidad
 
-- [ ] **Resolución Exenta N° 7.550 de 2021, trazabilidad e inocuidad de frutas y hortalizas de exportación** — ID `1169394` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=1169394) — `res-7550-2021-trazabilidad-frutas.pdf` — ⚠️ confirmar título/ID al abrir
-- [ ] **D.S. N° 977 de 1996, Reglamento Sanitario de los Alimentos** — ID `71271` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=71271) — `ds-977-1996-reglamento-sanitario-alimentos.pdf`
+- [ ] **Decreto N° 602 de 1977, exigencias de calidad y requisitos para la exportación de frutas y hortalizas frescas** — ID `1112192` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=1112192) — `decreto-602-1977-exportacion-frutas.pdf`
+- [ ] **Resolución Exenta N° 6.590 de 2009, sistema de certificación fitosanitaria de exportación** — ID `1007544` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=1007544) — `res-6590-2009-certificacion-fitosanitaria.pdf`
+- [ ] **Resolución Exenta N° 292 de 1997, normas para la certificación fitosanitaria de productos de exportación** — ID `60838` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=60838) — `res-292-1997-certificacion-fitosanitaria.pdf`
+- [ ] **Resolución Exenta N° 7.550 de 2021, sistema de control oficial de inocuidad en la cadena hortofrutícola de exportación** — ID `1169394` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=1169394) — `res-7550-2021-trazabilidad-frutas.pdf`
+- [ ] **Resolución Exenta N° 892 de 2020, límites máximos de residuos de plaguicidas en alimentos** — ID `1152226` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=1152226) — `res-892-2020-lmr-plaguicidas.pdf`
+- [ ] **Decreto Exento N° 118 de 2015, norma técnica HACCP para establecimientos de alimentos** — ID `1078180` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=1078180) — `decreto-118-2015-haccp.pdf`
+- [ ] **Resolución Exenta N° 1.636 de 2014, aseguramiento de calidad en la cadena alimentaria** — ID `1062781` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=1062781) — `res-1636-2014-aseguramiento-calidad.pdf`
+- [ ] **D.S. N° 977 de 1996, Reglamento Sanitario de los Alimentos (texto consolidado vigente)** — ID `71271` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=71271) — `ds-977-1996-reglamento-sanitario-alimentos.pdf`
+
+> **Almacenaje y transporte:** no hay una norma única de frutas. Aplica el RSA (D.S. 977/1996) para higiene, almacenamiento y transporte de alimentos; para plantas de embalaje y cámaras, HACCP (Decreto 118/2015) y aseguramiento de calidad (Res. 1.636/2014). En exportación, el sistema SAG de certificación (Res. 6.590/2009) exige condiciones a plantas y centros de transferencia.
+>
+> **Mercados de destino:** además del marco general, cada país exige protocolos o planes de trabajo específicos (China, EE.UU., Unión Europea, etc.). Esos documentos son muchos y cambian por mercado; se consultan en el sistema de exportaciones del SAG y no se cargan todos en el RAG.
 
 ### Transversales (ya incluidas en la lista de agua)
 
@@ -118,7 +128,9 @@ deploy/vps/compose.sh run --rm -T --entrypoint node rag-worker \
 - **Viveros:** la Resolución 981 y el Decreto 195 son la referencia directa para `viveros_sag`.
 - **Suelo:** Ley 20.412 y D.S. 51 cubren `capacidad_uso_suelo`.
 - **Riego:** Ley 18.450 y el Código de Aguas/Ley 21.435 cubren `red_canales` e `hidrografia`.
-- **Plantas de embalaje y cámaras de frío:** además del marco fitosanitario, el SAG exige planes de trabajo por mercado; la Resolución 7.550/2021 y el RSA son la referencia general de trazabilidad e inocuidad. Si el mandante necesita un mercado específico (China, EE.UU., Europa), se agrega el plan SAG correspondiente.
-- **Cuatro normas por confirmar:** al abrir la ficha de BCN, verificar que el título y el `idNorma` coincidan antes de cargar.
+- **Plantas de embalaje y cámaras de frío:** además del marco fitosanitario, el SAG exige planes de trabajo por mercado; la Resolución 7.550/2021, la Resolución 6.590/2009 y el RSA son la referencia general de trazabilidad, inocuidad y certificación. Si el mandante necesita un mercado específico (China, EE.UU., Europa), se agrega el plan SAG correspondiente.
+- **Exportación:** el Decreto 602/1977 fija la calidad; la Resolución 7.550/2021 controla la inocuidad; la Resolución 6.590/2009 certifica fitosanitariamente; la Resolución 892/2020 fija los límites de residuos de plaguicidas.
+- **Almacenaje y transporte:** no hay una norma única de frutas; aplica el RSA y, en plantas, HACCP y aseguramiento de calidad.
+- **Tres normas por confirmar:** al abrir la ficha de BCN, verificar que el título y el `idNorma` coincidan antes de cargar (D.S. 61/2023, Ley 20.089 y D.S. 3/2016).
 - No duplicar las cinco normas transversales: ya están en la lista de agua.
-- La autorización de uso de BCN sigue pendiente: no publicar el corpus en el chat hasta confirmarla.
+- **Licencia BCN:** los textos legales están fuera del derecho de autor; la edición, metadatos y compilación de BCN están bajo CC BY-NC-ND 4.0. Para el corpus completo o uso comercial, solicita autorización a la BCN.
