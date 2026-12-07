@@ -47,10 +47,15 @@ fechas. Faltaba exponerla para un punto y conectarla al panel de clic.
    `GetFeatureInfo`. `GetFeatureInfo` queda solo para fecha, nubosidad e ID de
    escena.
 2. **Se usa un buffer pequeño, no un píxel único.** El endpoint recibe
-   `buffer_m` (5–100 m; default 10 m) y calcula la media del AOI con
-   `resx = resy = 10 m` e intervalo `P1D`. Un buffer de 10 m cubre
-   aproximadamente 20 × 20 m, es decir, unos 4 píxeles Sentinel-2. El panel
-   declara que es una media del buffer.
+   `buffer_m` (5–100 m; default 10 m) y calcula la media del AOI con una
+   resolución equivalente a 10 m —convertida a grados para EPSG:4326— e
+   intervalo `P1D`. Un buffer de 10 m cubre aproximadamente 20 × 20 m, es
+   decir, unos 4 píxeles Sentinel-2. El panel declara que es una media del
+   buffer. El rango de un solo día se envía como `[00:00, 00:00 del día
+   siguiente)`: Statistical API descarta el último intervalo si no cubre el
+   día completo. El histograma deja que la API derive los bordes de los datos;
+   fijar bordes enteros hace que la API los interprete como histograma entero
+   y rechace la salida `FLOAT32`.
 3. **El contrato es un endpoint tipado y cerrado**:
    `GET /api/wms-pixel-value?layer_id=&lat=&lon=&date=&buffer_m=`.
    No acepta URLs, evalscripts ni SQL del cliente. La capa se valida contra el

@@ -196,22 +196,6 @@ export function getIndexSpec(layerId) {
 }
 
 /**
- * Rango fijo para histogramas. Los índices normalizados usan [-1,1]; los
- * cocientes y índices no normalizados usan rangos propios.
- */
-const HISTOGRAM_RANGES = Object.freeze({
-  copernicus_evi: [-1, 1.5],
-  copernicus_evi2: [-1, 1.5],
-  copernicus_msi: [0, 10],
-  copernicus_mcari: [-1, 2],
-  copernicus_ari_1: [-1, 1],
-});
-
-function histogramRange(layerId) {
-  return HISTOGRAM_RANGES[layerId] || [-1, 1];
-}
-
-/**
  * Cuenta cuántos píxeles quedan sobre/bajo un umbral, interpolando el bin
  * que contiene el umbral. Es una estimación a partir del histograma.
  *
@@ -285,7 +269,10 @@ function isoStart(date) {
 }
 
 function isoEnd(date) {
-  return `${date}T23:59:59Z`;
+  const end = new Date(`${date}T00:00:00Z`);
+  if (Number.isNaN(end.getTime())) return `${date}T23:59:59Z`;
+  end.setUTCDate(end.getUTCDate() + 1);
+  return `${end.toISOString().slice(0, 10)}T00:00:00Z`;
 }
 
 /**
@@ -306,6 +293,7 @@ export function buildStatisticsBody({
   to,
   maxcc = 30,
   interval = "P1M",
+  resolutionM = null,
 }) {
   const spec = getIndexSpec(layerId);
   if (!spec) {
@@ -315,7 +303,8 @@ export function buildStatisticsBody({
     throw new Error("Se requiere una geometría GeoJSON de la comuna.");
   }
 
-  const [lowEdge, highEdge] = histogramRange(layerId);
+  const resolution = Number(resolutionM);
+  const hasResolution = Number.isFinite(resolution) && resolution > 0;
 
   return {
     input: {
@@ -338,8 +327,14 @@ export function buildStatisticsBody({
     aggregation: {
       timeRange: { from: isoStart(from), to: isoEnd(to) },
       aggregationInterval: { of: interval },
-      resx: 10,
-      resy: 10,
+      ...(hasResolution
+        ? {
+            // Statistical API recibe la resolución en unidades del CRS
+            // (grados para EPSG:4326); 1° ≈ 111.320 m.
+            resx: resolution / 111320,
+            resy: resolution / 111320,
+          }
+        : {}),
       evalscript: scriptFor(spec),
     },
     calculations: {
@@ -352,8 +347,6 @@ export function buildStatisticsBody({
         histograms: {
           default: {
             nBins: 20,
-            lowEdge,
-            highEdge,
           },
         },
       },
@@ -471,6 +464,7 @@ export async function getStatistics({
   to,
   maxcc = 30,
   interval = "P1M",
+  resolutionM = null,
   thresholds = [],
   env = process.env,
   fetchImpl = fetch,
@@ -483,6 +477,7 @@ export async function getStatistics({
     to,
     maxcc,
     interval,
+    resolutionM,
   });
   const token = await getAccessToken({ env, fetchImpl, now });
 

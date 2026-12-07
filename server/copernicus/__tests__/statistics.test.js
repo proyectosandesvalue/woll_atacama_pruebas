@@ -42,13 +42,43 @@ test("buildStatisticsBody arma un request NDVI válido", () => {
   assert.equal(body.input.data[0].type, "sentinel-2-l2a");
   assert.equal(body.input.data[0].dataFilter.maxCloudCoverage, 20);
   assert.equal(body.aggregation.aggregationInterval.of, "P1M");
-  assert.equal(body.aggregation.resx, 10);
-  assert.equal(body.aggregation.resy, 10);
+  assert.equal(body.aggregation.resx, undefined);
+  assert.equal(body.aggregation.resy, undefined);
   assert.equal(body.calculations.default.histograms.default.nBins, 20);
-  assert.equal(body.calculations.default.histograms.default.lowEdge, -1);
-  assert.equal(body.calculations.default.histograms.default.highEdge, 1);
+  assert.equal(
+    body.calculations.default.histograms.default.lowEdge,
+    undefined
+  );
   assert.match(body.aggregation.evalscript, /B08 - s\.B04/);
   assert.equal(body.input.bounds.properties.crs.includes("EPSG/0/4326"), true);
+});
+
+test("buildStatisticsBody convierte la resolución de metros a grados", () => {
+  const body = buildStatisticsBody({
+    layerId: "copernicus_ndvi",
+    geometry: GEOMETRY,
+    from: "2025-01-01",
+    to: "2025-01-31",
+    resolutionM: 10,
+  });
+  assert.ok(Math.abs(body.aggregation.resx - 10 / 111320) < 1e-12);
+  assert.equal(body.aggregation.resx, body.aggregation.resy);
+});
+
+test("buildStatisticsBody incluye el día completo en el rango", () => {
+  const body = buildStatisticsBody({
+    layerId: "copernicus_ndvi",
+    geometry: GEOMETRY,
+    from: "2025-03-28",
+    to: "2025-03-28",
+    interval: "P1D",
+  });
+  assert.equal(body.aggregation.timeRange.from, "2025-03-28T00:00:00Z");
+  assert.equal(body.aggregation.timeRange.to, "2025-03-29T00:00:00Z");
+  assert.equal(
+    body.input.data[0].dataFilter.timeRange.to,
+    "2025-03-29T00:00:00Z"
+  );
 });
 
 test("buildStatisticsBody rechaza índices sin fórmula", () => {

@@ -147,6 +147,7 @@ export async function handleWmsPixelValue(query = {}, opts = {}) {
       to: range.to,
       maxcc: layer.wmsMaxcc ?? 30,
       interval,
+      resolutionM: 10,
       env,
       fetchImpl,
     });
