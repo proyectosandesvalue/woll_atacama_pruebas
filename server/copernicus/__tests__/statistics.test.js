@@ -23,10 +23,11 @@ const GEOMETRY = {
 };
 
 test("el catálogo de estadísticas cubre los índices con fórmula", () => {
-  assert.ok(Object.keys(INDEX_SPECS).length >= 15);
+  assert.equal(Object.keys(INDEX_SPECS).length, 16);
   assert.ok(INDEX_SPECS.copernicus_ndvi);
   assert.ok(INDEX_SPECS.copernicus_ndwi);
   assert.ok(INDEX_SPECS.copernicus_moisture_index);
+  assert.ok(INDEX_SPECS.copernicus_mdmi);
 });
 
 test("buildStatisticsBody arma un request NDVI válido", () => {
@@ -40,6 +41,8 @@ test("buildStatisticsBody arma un request NDVI válido", () => {
   assert.equal(body.input.data[0].type, "sentinel-2-l2a");
   assert.equal(body.input.data[0].dataFilter.maxCloudCoverage, 20);
   assert.equal(body.aggregation.aggregationInterval.of, "P1M");
+  assert.equal(body.aggregation.resx, 10);
+  assert.equal(body.aggregation.resy, 10);
   assert.equal(body.calculations.default.histograms.default.nBins, 20);
   assert.equal(body.calculations.default.histograms.default.lowEdge, -1);
   assert.equal(body.calculations.default.histograms.default.highEdge, 1);
@@ -58,6 +61,24 @@ test("buildStatisticsBody rechaza índices sin fórmula", () => {
       }),
     /sin estadística numérica/
   );
+});
+
+test("NDMI usa B8A y MDMI usa B08", () => {
+  const ndmi = buildStatisticsBody({
+    layerId: "copernicus_moisture_index",
+    geometry: GEOMETRY,
+    from: "2025-01-01",
+    to: "2025-01-31",
+  });
+  assert.match(ndmi.aggregation.evalscript, /s\.B8A - s\.B11/);
+
+  const mdmi = buildStatisticsBody({
+    layerId: "copernicus_mdmi",
+    geometry: GEOMETRY,
+    from: "2025-01-01",
+    to: "2025-01-31",
+  });
+  assert.match(mdmi.aggregation.evalscript, /s\.B08 - s\.B11/);
 });
 
 test("normalizeStatisticsResponse calcula media ponderada y extremos", () => {
@@ -151,6 +172,55 @@ test("normalizeStatisticsResponse calcula umbrales desde histograma", () => {
   assert.equal(out.thresholds[0].above_pct, 46.67);
   assert.equal(out.thresholds[0].below_pct, 53.33);
   assert.equal(out.histogram.length, 2);
+});
+
+test("normalizeStatisticsResponse descarta intervalos sin píxeles", () => {
+  const out = normalizeStatisticsResponse({
+    data: [
+      {
+        interval: { from: "2025-01-01", to: "2025-01-31" },
+        outputs: {
+          index: {
+            bands: {
+              B0: {
+                stats: {
+                  mean: 0,
+                  min: 0,
+                  max: 0,
+                  stDev: 0,
+                  sampleCount: 0,
+                  noDataCount: 100,
+                },
+              },
+            },
+          },
+        },
+      },
+      {
+        interval: { from: "2025-02-01", to: "2025-02-28" },
+        outputs: {
+          index: {
+            bands: {
+              B0: {
+                stats: {
+                  mean: 0.5,
+                  min: 0.4,
+                  max: 0.6,
+                  stDev: 0.1,
+                  sampleCount: 20,
+                  noDataCount: 0,
+                },
+              },
+            },
+          },
+        },
+      },
+    ],
+  });
+
+  assert.equal(out.series.length, 1);
+  assert.equal(out.mean, 0.5);
+  assert.equal(out.sampleCount, 20);
 });
 
 test("getStatistics pide token y consulta Statistical API", async () => {

@@ -177,6 +177,11 @@ export const INDEX_SPECS = Object.freeze({
   },
   copernicus_moisture_index: {
     label: "NDMI",
+    bands: ["B8A", "B11"],
+    body: "const d = s.B8A + s.B11; const value = d === 0 ? 0 : (s.B8A - s.B11) / d;",
+  },
+  copernicus_mdmi: {
+    label: "MDMI",
     bands: ["B08", "B11"],
     body: "const d = s.B08 + s.B11; const value = d === 0 ? 0 : (s.B08 - s.B11) / d;",
   },
@@ -333,6 +338,8 @@ export function buildStatisticsBody({
     aggregation: {
       timeRange: { from: isoStart(from), to: isoEnd(to) },
       aggregationInterval: { of: interval },
+      resx: 10,
+      resy: 10,
       evalscript: scriptFor(spec),
     },
     calculations: {
@@ -403,7 +410,7 @@ export function normalizeStatisticsResponse(json, thresholds = []) {
           .filter(Boolean),
       };
     })
-    .filter((row) => row && Number.isFinite(row.mean));
+    .filter((row) => row && Number.isFinite(row.mean) && row.sampleCount > 0);
 
   if (series.length === 0) {
     return {
