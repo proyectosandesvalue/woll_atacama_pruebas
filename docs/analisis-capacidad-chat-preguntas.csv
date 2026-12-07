@@ -1,0 +1,684 @@
+bank,id,profile,question,type,state,route,gap,verdict,reason
+general,A1-01,A1,"¿Cuántas estaciones DGA hay por comuna y por tipo (fluviométrica, sedimentos, nivel, calidad)?",conteo,D,AGG,,A,Tool y dato disponibles
+general,A1-02,A1,¿Cuáles son las estaciones DGA dentro de la cuenca del río Copiapó?,listado,D,QRY,,B,Intersección/área no soportada
+general,A1-03,A1,¿Qué estaciones tienen serie de caudal diario y en qué rango de años?,clasificación,P,STAT,,B,"Parcial: tool, metadato o cobertura"
+general,A1-04,A1,¿Cuál es el caudal medio histórico de la estación X?,serie,D,HIST,,B,Serie completa/tendencia no soportada
+general,A1-05,A1,¿Cómo varió el caudal mensual de la estación X entre 2010 y 2024?,serie,P,HIST +TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,A1-06,A1,¿Cuál es el nivel estático de pozo más reciente en la comuna de Vallenar?,serie,D,HIST,,B,"Ranking, superficie o intersección no soportada con precisión"
+general,A1-07,A1,¿Cuántos derechos de agua hay por comuna y por tipo (consuntivo/no consuntivo)?,conteo,D,AGG,,A,Tool y dato disponibles
+general,A1-08,A1,¿Qué derechos de agua se superponen con la cuenca del río Huasco?,cruce,P,NEAR +TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,A1-09,A1,¿Cuántos derechos superficiales y subterráneos hay en la cuenca?,conteo,D,AGG,,B,"Ranking, superficie o intersección no soportada con precisión"
+general,A1-10,A1,¿Qué derechos tienen un caudal mayor a 50 L/s?,listado,P,QRY,,B,"Parcial: tool, metadato o cobertura"
+general,A1-11,A1,¿Qué comunas están bajo decreto de escasez y en qué año?,clasificación,D,QRY,,A,Tool y dato disponibles
+general,A1-12,A1,¿Dónde están los glaciares y acuíferos respecto de los derechos de agua?,proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,A1-13,A1,¿Cómo cambió el arsénico en la estación X entre 2015 y 2024?,serie,D,HIST,,B,Filtro numérico/ranking no soportado
+general,A1-14,A1,¿Cuál es el balance hídrico de la cuenca?,cruce,N,+DATA +TOOL,,D,Dato no disponible
+general,A1-15,A1,¿Cuál será el caudal en 2050?,predictiva,N,+DATA,,D,Dato no disponible
+general,A1-16,A1,¿Puedo usar estos derechos para mi proyecto?,legal,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,A2-01,A2,¿Cuántas estaciones de calidad hay por comuna?,conteo,D,AGG,,A,Tool y dato disponibles
+general,A2-02,A2,¿Qué parámetros de calidad están disponibles en la capa?,listado,D,STAT,,A,Tool y dato disponibles
+general,A2-03,A2,"¿Qué estaciones miden arsénico, boro y litio?",clasificación,D,QRY,,A,Tool y dato disponibles
+general,A2-04,A2,¿Cómo evolucionó el pH en la estación X?,serie,D,HIST,,A,Tool y dato disponibles
+general,A2-05,A2,¿Qué estación tiene la conductividad más alta?,comparación,P,STAT,,B,"Parcial: tool, metadato o cobertura"
+general,A2-06,A2,¿Dónde están las plantas de tratamiento y sus puntos de descarga?,listado,D,QRY,,A,Tool y dato disponibles
+general,A2-07,A2,¿Qué descargas están a menos de 2 km de un río o humedal?,proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,A2-08,A2,¿Qué plantas descargan en la cuenca del Huasco?,cruce,P,NEAR +TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,A2-09,A2,¿Cuántos derechos de agua se usan para consumo humano?,conteo,D,AGG,,A,Tool y dato disponibles
+general,A2-10,A2,¿Qué normativa aplica a la calidad del agua?,legal,P,RAG +DOC,,B,"Parcial: tool, metadato o cobertura"
+general,A2-11,A2,¿Hay alertas de calidad en tiempo real?,serie,N,+DATA,,D,Dato no disponible
+general,A2-12,A2,¿Qué planta tiene mayor capacidad de tratamiento?,comparación,P,STAT,,B,"Parcial: tool, metadato o cobertura"
+general,A2-13,A2,¿Qué comunas tienen más parámetros fuera de rango?,cruce,N,+DATA,,D,Dato no disponible
+general,A2-14,A2,¿Puedo afirmar que el agua es apta para consumo?,legal,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,A3-01,A3,¿Cuántos índices ARClim hay y qué mide cada uno?,listado,D,STAT,,A,Tool y dato disponibles
+general,A3-02,A3,¿Qué comuna tiene más días sobre 30 °C en el escenario SSP5-8.5?,comparación,D,ARCLIM,,B,"Ranking, superficie o intersección no soportada con precisión"
+general,A3-03,A3,¿Cómo cambian los días sobre 30 °C entre el histórico y 2035-2065 en Copiapó?,comparación,D,ARCLIM,,B,Filtro numérico/ranking no soportado
+general,A3-04,A3,¿Qué comuna tiene más días de helada?,comparación,D,ARCLIM,,B,"Ranking, superficie o intersección no soportada con precisión"
+general,A3-05,A3,¿Cómo cambia la precipitación en Vallenar con SSP2-4.5?,predictiva,D,ARCLIM,,A,Tool y dato disponibles
+general,A3-06,A3,¿Qué comuna tiene más noches tropicales?,comparación,D,ARCLIM,,B,"Ranking, superficie o intersección no soportada con precisión"
+general,A3-07,A3,¿Cuál es la temperatura actual en Copiapó?,serie,D,WX,,A,Tool y dato disponibles
+general,A3-08,A3,¿Cuánto llovió en Vallenar en 1997?,serie,D,HIST,,A,Tool y dato disponibles
+general,A3-09,A3,¿Qué estación tiene la serie más larga?,clasificación,P,STAT,,B,"Parcial: tool, metadato o cobertura"
+general,A3-10,A3,¿Qué estaciones miden radiación UV?,listado,D,QRY,,A,Tool y dato disponibles
+general,A3-11,A3,¿Cómo cambia la sequía con el escenario más extremo?,predictiva,D,ARCLIM,,B,"Ranking, superficie o intersección no soportada con precisión"
+general,A3-12,A3,¿Qué comuna es más vulnerable al calor?,cruce,P,+TOOL +DATA,,B,"Parcial: tool, metadato o cobertura"
+general,A3-13,A3,¿Qué medida de adaptación conviene?,decisión,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,A3-14,A3,¿Cuál será la temperatura exacta en 2050?,predictiva,P,ARCLIM,,B,"Parcial: tool, metadato o cobertura"
+general,A3-15,A3,¿Puedo usar esto como pronóstico diario?,legal,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,A4-01,A4,¿Cuántas hectáreas de cada especie frutal hay por comuna?,conteo,P,AGG,,B,"Parcial: tool, metadato o cobertura"
+general,A4-02,A4,¿Qué variedades se plantaron después de 2020?,listado,P,QRY,,B,"Parcial: tool, metadato o cobertura"
+general,A4-03,A4,¿Qué método de riego predomina en la comuna?,clasificación,D,AGG,,B,"Ranking, superficie o intersección no soportada con precisión"
+general,A4-04,A4,¿Qué comunas concentran la mayor superficie frutal?,comparación,P,AGG,,B,"Parcial: tool, metadato o cobertura"
+general,A4-05,A4,¿Dónde están las plantas de embalaje y cámaras de frío?,listado,D,QRY,,A,Tool y dato disponibles
+general,A4-06,A4,¿Qué distancia hay entre los huertos y la planta de embalaje más cercana?,proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,A4-07,A4,¿Qué capacidad de uso de suelo tiene el sector X?,clasificación,D,QRY,,A,Tool y dato disponibles
+general,A4-08,A4,¿Hay canales o agua superficial cerca del predio?,proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,A4-09,A4,¿Qué riesgo de helada tiene la comuna en el escenario futuro?,predictiva,D,ARCLIM,,A,Tool y dato disponibles
+general,A4-10,A4,¿Cómo está la vegetación este año en la comuna?,serie,P,MAP,,B,"Parcial: tool, metadato o cobertura"
+general,A4-11,A4,¿Qué cultivo conviene plantar en el sector X?,decisión,N,+DATA +TOOL,,D,Dato no disponible
+general,A4-12,A4,¿Cuál es el rendimiento esperado por hectárea?,financiera,N,+DATA,,D,Dato no disponible
+general,A4-13,A4,¿Qué plagas o enfermedades afectan al cultivo?,cualitativa,N,+DATA,,D,Dato no disponible
+general,A4-14,A4,¿Cuánta agua necesito para regar?,decisión,P,+DATA +TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,A4-15,A4,¿Puedo obtener una recomendación agronómica vinculante?,legal,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,A5-01,A5,"¿Cuántas capas hay por dimensión, tipo y fuente?",conteo,D,STAT,,B,Metadato/procedencia no disponible
+general,A5-02,A5,¿Qué capas son WMS y cuáles son vectoriales?,clasificación,D,STAT,,A,Tool y dato disponibles
+general,A5-03,A5,¿Qué capas no tienen metadatos de fecha o fuente?,clasificación,P,+UI,,B,"Parcial: tool, metadato o cobertura"
+general,A5-04,A5,¿Cuál es el esquema de la capa de derechos de agua?,listado,D,STAT,,A,Tool y dato disponibles
+general,A5-05,A5,¿Cuántos registros tiene la capa X?,conteo,D,STAT,,A,Tool y dato disponibles
+general,A5-06,A5,¿Cuál es la extensión geográfica de la capa X?,listado,P,STAT,,B,"Parcial: tool, metadato o cobertura"
+general,A5-07,A5,¿Qué capas tienen más de 15 atributos?,clasificación,D,STAT,,B,Filtro numérico/ranking no soportado
+general,A5-08,A5,¿Puedo descargar la capa X en GeoJSON?,listado,D,EXPORT,,A,Tool y dato disponibles
+general,A5-09,A5,¿Cuál es el CRS y la fuente de la capa X?,clasificación,P,+UI,,B,"Parcial: tool, metadato o cobertura"
+general,A5-10,A5,¿Puedo superponer dos capas y calcular la intersección?,cruce,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,A5-11,A5,¿Puedo hacer un buffer de 5 km y contar features?,proximidad,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,A5-12,A5,¿Qué capas tienen geometrías inválidas?,cualitativa,N,+TOOL,,D,Dato no disponible
+general,A5-13,A5,¿Existe una API pública documentada?,listado,P,+DOC,,B,"Parcial: tool, metadato o cobertura"
+general,A5-14,A5,¿Puedo programar consultas automatizadas?,decisión,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,A6-01,A6,¿Qué unidades geomorfológicas hay por comuna?,clasificación,D,AGG,,A,Tool y dato disponibles
+general,A6-02,A6,¿Cuántos volcanes activos hay y en qué categoría de riesgo?,conteo,D,AGG,,A,Tool y dato disponibles
+general,A6-03,A6,¿Dónde ocurrieron sismos sobre magnitud 6?,listado,D,QRY,,A,Tool y dato disponibles
+general,A6-04,A6,¿Cuántas remociones en masa hay por tipo y detonante?,conteo,D,AGG,,A,Tool y dato disponibles
+general,A6-05,A6,¿Qué remociones ocurrieron en la comuna X?,listado,D,QRY,,A,Tool y dato disponibles
+general,A6-06,A6,¿Cuántos relaves hay por comuna y estado?,conteo,D,AGG,,A,Tool y dato disponibles
+general,A6-07,A6,¿Qué yacimientos hay por tipo de recurso?,conteo,D,AGG,,A,Tool y dato disponibles
+general,A6-08,A6,¿Qué relaves están cerca de ríos o humedales?,proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,A6-09,A6,¿Qué unidad geomorfológica hay en el sitio X?,clasificación,D,QRY,,A,Tool y dato disponibles
+general,A6-10,A6,¿Qué amenaza geológica afecta al sitio X?,cruce,P,NEAR +TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,A6-11,A6,¿Cuál es la profundidad o el espesor del suelo?,cualitativa,N,+DATA,,D,Dato no disponible
+general,A6-12,A6,¿Hay datos de fallas geológicas?,listado,N,+DATA,,D,Dato no disponible
+general,A6-13,A6,¿Puedo hacer un estudio geotécnico con el portal?,legal,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,A7-01,A7,¿Cuántas áreas protegidas hay por comuna y categoría?,conteo,D,AGG,,A,Tool y dato disponibles
+general,A7-02,A7,"¿Qué humedales, glaciares y salares hay en la comuna X?",listado,D,QRY,,A,Tool y dato disponibles
+general,A7-03,A7,¿Qué relaves están a menos de 5 km de un área protegida?,proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,A7-04,A7,¿Qué descargas están cerca de humedales?,proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,A7-05,A7,¿Qué derechos de agua se superponen con áreas protegidas?,cruce,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,A7-06,A7,¿Qué plantas desaladoras están cerca de áreas sensibles?,proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,A7-07,A7,¿Qué proyectos mineros están cerca de glaciares?,proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,A7-08,A7,¿Qué incendios afectaron áreas protegidas?,cruce,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,A7-09,A7,¿Qué documentos ambientales hay en el corpus?,documental,P,RAG,,B,"Parcial: tool, metadato o cobertura"
+general,A7-10,A7,¿Qué normas aplican al proyecto?,legal,P,RAG +DOC,,B,"Parcial: tool, metadato o cobertura"
+general,A7-11,A7,¿Cuál es el impacto acumulativo de todos los proyectos?,cruce,N,+DATA +TOOL,,D,Dato no disponible
+general,A7-12,A7,¿Cuál es la capacidad de carga del ecosistema?,cualitativa,N,+DATA,,D,Dato no disponible
+general,A7-13,A7,¿Puedo obtener una línea base oficial?,legal,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,A8-01,A8,¿Cuántas zonas tiene cada PRC y cuáles son sus usos?,conteo,D,AGG,,A,Tool y dato disponibles
+general,A8-02,A8,¿Qué zona aplica al punto X?,clasificación,P,QRY,,B,"Parcial: tool, metadato o cobertura"
+general,A8-03,A8,¿Qué usos permite la zona X (UPERM/UPROH)?,listado,D,QRY,,A,Tool y dato disponibles
+general,A8-04,A8,¿Qué comunas tienen PRC actualizado?,clasificación,P,+UI,,B,"Parcial: tool, metadato o cobertura"
+general,A8-05,A8,¿Dónde está el límite urbano de la comuna X?,listado,D,MAP,,A,Tool y dato disponibles
+general,A8-06,A8,¿Qué superficie disponible hay dentro del límite urbano?,conteo,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,A8-07,A8,¿Qué zonas del PRC están en áreas de riesgo?,cruce,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,A8-08,A8,¿Qué planes costeros aplican a la comuna X?,clasificación,D,QRY,,A,Tool y dato disponibles
+general,A8-09,A8,¿Qué macrozonificación tiene el borde costero?,listado,D,QRY,,A,Tool y dato disponibles
+general,A8-10,A8,¿Cuántos proyectos mineros o energéticos hay cerca del sitio?,proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,A8-11,A8,¿Cuál es el precio del suelo?,financiera,N,+DATA,,D,Dato no disponible
+general,A8-12,A8,¿Cuánta población vive en la comuna?,conteo,N,+DATA,,D,Dato no disponible
+general,A8-13,A8,¿Puedo aprobar un permiso con esta información?,legal,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,A9-01,A9,"¿Cuántas plantas solares, eólicas, hidro y termoeléctricas hay por comuna?",conteo,D,AGG,,A,Tool y dato disponibles
+general,A9-02,A9,¿Cuál es la capacidad instalada por tecnología y comuna?,comparación,P,AGG,,B,"Parcial: tool, metadato o cobertura"
+general,A9-03,A9,¿Qué líneas de transmisión cruzan la comuna X?,listado,D,QRY,,A,Tool y dato disponibles
+general,A9-04,A9,¿Qué subestaciones hay por tipo y tensión?,conteo,D,AGG,,A,Tool y dato disponibles
+general,A9-05,A9,"¿Cuánto potencial fotovoltaico, eólico, CSP e hidrobombeo hay por comuna?",comparación,P,AGG,,B,"Parcial: tool, metadato o cobertura"
+general,A9-06,A9,¿Qué potencial está cerca de una línea de transmisión?,proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,A9-07,A9,¿Qué potencial se superpone con áreas protegidas?,cruce,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,A9-08,A9,¿Qué radiación solar media hay en la comuna X?,serie,D,ARCLIM,,A,Tool y dato disponibles
+general,A9-09,A9,¿Qué viento medio hay en la comuna X?,serie,D,ARCLIM,,A,Tool y dato disponibles
+general,A9-10,A9,¿Cuál es la demanda eléctrica de la comuna?,conteo,N,+DATA,,D,Dato no disponible
+general,A9-11,A9,¿Hay capacidad disponible en la red?,cualitativa,N,+DATA,,D,Dato no disponible
+general,A9-12,A9,¿Cuánta generación se recorta por curtailment?,serie,N,+DATA,,D,Dato no disponible
+general,A9-13,A9,¿Cuál es el mejor sitio para un proyecto solar?,decisión,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,A9-14,A9,¿Puedo conectar el proyecto a la red con este dato?,legal,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,A10-01,A10,"¿Cuántos volcanes, sismos, incendios y remociones hay por comuna?",conteo,D,AGG,,A,Tool y dato disponibles
+general,A10-02,A10,¿Qué incendios ocurrieron entre 2015 y 2024 en la comuna X?,listado,D,QRY,,B,Filtro numérico/ranking no soportado
+general,A10-03,A10,¿Cuál fue la superficie quemada por comuna y año?,comparación,P,AGG,,B,"Parcial: tool, metadato o cobertura"
+general,A10-04,A10,¿Qué puntos críticos de invierno hay en la comuna X?,listado,D,QRY,,A,Tool y dato disponibles
+general,A10-05,A10,¿Qué infraestructura está a menos de 2 km de una amenaza?,proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,A10-06,A10,¿Qué líneas de transmisión cruzan zonas de incendio?,cruce,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,A10-07,A10,¿Qué comunas tienen más días sobre 30 °C?,comparación,D,ARCLIM,,B,"Ranking, superficie o intersección no soportada con precisión"
+general,A10-08,A10,¿Qué comunas tienen más días de lluvia intensa?,comparación,D,ARCLIM,,B,"Ranking, superficie o intersección no soportada con precisión"
+general,A10-09,A10,¿Qué eventos extremos se proyectan?,predictiva,D,ARCLIM,,A,Tool y dato disponibles
+general,A10-10,A10,¿Cuánta población está expuesta?,conteo,N,+DATA,,D,Dato no disponible
+general,A10-11,A10,¿Dónde están los albergues y vías de evacuación?,listado,N,+DATA,,D,Dato no disponible
+general,A10-12,A10,¿Hay alertas en tiempo real?,serie,N,+DATA,,D,Dato no disponible
+general,A10-13,A10,¿Cuál es el riesgo total de la comuna?,cruce,N,+TOOL +DATA,,D,Dato no disponible
+general,A10-14,A10,¿Puedo usar esto para una emergencia en curso?,legal,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,A11-01,A11,¿Qué datos hay para estudiar la cuenca del Huasco?,listado,D,QRY,,B,"Ranking, superficie o intersección no soportada con precisión"
+general,A11-02,A11,¿Qué capas tienen serie histórica?,clasificación,P,STAT,,B,"Parcial: tool, metadato o cobertura"
+general,A11-03,A11,¿Cómo cito la capa X?,documental,P,+DOC,,B,"Parcial: tool, metadato o cobertura"
+general,A11-04,A11,¿Puedo descargar todos los registros de una capa?,listado,D,EXPORT,,A,Tool y dato disponibles
+general,A11-05,A11,¿Cuál es la fuente y la fecha de la capa X?,clasificación,P,+UI,,B,"Parcial: tool, metadato o cobertura"
+general,A11-06,A11,¿Puedo comparar dos comunas con un indicador?,comparación,D,AGG,,A,Tool y dato disponibles
+general,A11-07,A11,¿Qué metodología usa ARClim?,documental,P,RAG +DOC,,B,"Parcial: tool, metadato o cobertura"
+general,A11-08,A11,¿Hay una API para usar en R o Python?,listado,P,+DOC,,B,"Parcial: tool, metadato o cobertura"
+general,A11-09,A11,¿Qué licencia tienen los datos?,legal,P,+DOC,,B,"Parcial: tool, metadato o cobertura"
+general,A11-10,A11,¿Puedo usar el portal en clases?,decisión,D,+UI,,B,Requiere metadato/interfaz
+general,A11-11,A11,¿Hay datos de población para cruzar?,conteo,N,+DATA,,D,Dato no disponible
+general,A11-12,A11,¿Puedo publicar un paper con estos datos?,legal,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,A12-01,A12,¿Cuántas preguntas se respondieron y cuántas se abstuvieron?,conteo,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,A12-02,A12,¿Qué tools se usan más?,conteo,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,A12-03,A12,¿Qué preguntas fallan con más frecuencia?,listado,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,A12-04,A12,¿Cuál es el acierto del golden set por ruta?,comparación,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,A12-05,A12,¿Cuál es la latencia promedio y el p95?,serie,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,A12-06,A12,¿Qué documentos no se recuperan?,listado,P,RAG +TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,A12-07,A12,¿Qué versión del prompt está activa?,clasificación,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,A12-08,A12,¿Puedo probar una pregunta nueva y ver la tool usada?,decisión,P,+UI,,B,"Parcial: tool, metadato o cobertura"
+general,A12-09,A12,¿Qué preguntas son out-of-scope?,clasificación,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,A12-10,A12,¿Cómo cambia la precisión entre versiones?,comparación,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,A12-11,A12,¿Hay sesgos en las respuestas?,cualitativa,N,+TOOL,,D,Dato no disponible
+general,A12-12,A12,¿Puedo reentrenar el modelo con estos datos?,legal,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,B1-01,B1,"¿Cómo se compara la comuna X con las otras ocho en agua, clima y riesgos?",comparación,D,AGG,,A,Tool y dato disponibles
+general,B1-02,B1,¿Qué comuna tiene más superficie frutal?,comparación,P,AGG,,B,"Parcial: tool, metadato o cobertura"
+general,B1-03,B1,¿Qué comuna concentra más plantas desaladoras o proyectos de agua?,comparación,D,AGG,,B,"Ranking, superficie o intersección no soportada con precisión"
+general,B1-04,B1,¿Qué comunas tienen más áreas protegidas?,comparación,D,AGG,,B,"Ranking, superficie o intersección no soportada con precisión"
+general,B1-05,B1,¿Qué comunas tienen más derechos de agua?,comparación,D,AGG,,B,"Ranking, superficie o intersección no soportada con precisión"
+general,B1-06,B1,¿Qué comunas tienen más días sobre 30 °C proyectados?,comparación,D,ARCLIM,,B,"Ranking, superficie o intersección no soportada con precisión"
+general,B1-07,B1,¿Qué comunas tienen más incendios históricos?,comparación,D,AGG,,B,"Ranking, superficie o intersección no soportada con precisión"
+general,B1-08,B1,¿Qué comunas tienen más potencial solar o eólico?,comparación,P,AGG,,B,"Parcial: tool, metadato o cobertura"
+general,B1-09,B1,¿Dónde están las brechas de infraestructura?,cruce,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,B1-10,B1,¿Qué proyectos mineros o energéticos hay en la región?,listado,D,QRY,,A,Tool y dato disponibles
+general,B1-11,B1,¿Cuánta población se beneficia de cada proyecto?,conteo,N,+DATA,,D,Dato no disponible
+general,B1-12,B1,¿Cuál es el presupuesto disponible para invertir?,financiera,N,+DATA,,D,Dato no disponible
+general,B1-13,B1,¿Qué comuna debería priorizar?,decisión,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,B1-14,B1,¿Puedo usar esto para aprobar un proyecto?,legal,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,B2-01,B2,¿Qué capas tienen datos de mi comuna?,listado,D,QRY,,A,Tool y dato disponibles
+general,B2-02,B2,"¿Cuántas áreas protegidas, humedales y glaciares hay en la comuna?",conteo,D,AGG,,A,Tool y dato disponibles
+general,B2-03,B2,¿Qué riesgos afectan a la comuna?,listado,D,QRY,,A,Tool y dato disponibles
+general,B2-04,B2,¿Cuántos APR y plantas de tratamiento hay?,conteo,D,AGG,,A,Tool y dato disponibles
+general,B2-05,B2,¿Qué proyectos mineros o energéticos están en la comuna?,listado,D,QRY,,A,Tool y dato disponibles
+general,B2-06,B2,¿Cómo se compara mi comuna con las vecinas?,comparación,D,AGG,,A,Tool y dato disponibles
+general,B2-07,B2,¿Qué riesgo climático tiene la comuna al futuro?,predictiva,D,ARCLIM,,A,Tool y dato disponibles
+general,B2-08,B2,¿Qué zonas del PRC están disponibles?,listado,D,QRY,,A,Tool y dato disponibles
+general,B2-09,B2,¿Qué superficie de la comuna está protegida?,comparación,P,AGG,,B,"Parcial: tool, metadato o cobertura"
+general,B2-10,B2,¿Cuánta población vive en la comuna?,conteo,N,+DATA,,D,Dato no disponible
+general,B2-11,B2,¿Qué proyectos puedo postular con estos datos?,decisión,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,B2-12,B2,¿Puedo Certificar la información?,legal,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,B3-01,B3,¿Qué zona del PRC aplica al punto X?,clasificación,P,QRY,,B,"Parcial: tool, metadato o cobertura"
+general,B3-02,B3,¿Qué uso permite la zona X?,listado,D,QRY,,A,Tool y dato disponibles
+general,B3-03,B3,¿Cuál es la UPERM y UPROH de la zona?,listado,D,QRY,,A,Tool y dato disponibles
+general,B3-04,B3,¿El predio está dentro del límite urbano?,clasificación,P,QRY,,B,"Parcial: tool, metadato o cobertura"
+general,B3-05,B3,¿Qué riesgos hay en el predio?,listado,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,B3-06,B3,¿Qué unidad geomorfológica hay en el predio?,clasificación,D,QRY,,A,Tool y dato disponibles
+general,B3-07,B3,¿Hay áreas protegidas o quebradas cerca?,proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,B3-08,B3,¿Qué PRC o seccional aplica?,clasificación,D,QRY,,A,Tool y dato disponibles
+general,B3-09,B3,¿Cuál es la altura o densidad máxima?,listado,P,QRY,,B,"Parcial: tool, metadato o cobertura"
+general,B3-10,B3,¿Cuántos permisos se han aprobado en la zona?,conteo,N,+DATA,,D,Dato no disponible
+general,B3-11,B3,¿Cuál es el valor del suelo?,financiera,N,+DATA,,D,Dato no disponible
+general,B3-12,B3,¿Puedo emitir el certificado con esta información?,legal,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,B4-01,B4,¿Cuántas instalaciones de mi sector hay por comuna?,conteo,D,AGG,,A,Tool y dato disponibles
+general,B4-02,B4,¿Qué comunas concentran más casos o instalaciones?,comparación,D,AGG,,B,"Ranking, superficie o intersección no soportada con precisión"
+general,B4-03,B4,¿Qué instalaciones están cerca de áreas sensibles?,proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,B4-04,B4,¿Qué derechos de agua hay en la comuna?,listado,D,QRY,,A,Tool y dato disponibles
+general,B4-05,B4,¿Qué estaciones DGA o meteorológicas hay en la comuna?,listado,D,QRY,,A,Tool y dato disponibles
+general,B4-06,B4,¿Cómo evolucionó el indicador X en los últimos años?,serie,P,HIST,,B,"Parcial: tool, metadato o cobertura"
+general,B4-07,B4,¿Qué proyectos nuevos hay en la comuna?,listado,D,QRY,,A,Tool y dato disponibles
+general,B4-08,B4,¿Qué brechas de datos hay en mi sector?,cualitativa,P,+UI,,B,"Parcial: tool, metadato o cobertura"
+general,B4-09,B4,¿Qué normativa respalda una fiscalización?,legal,P,RAG +DOC,,B,"Parcial: tool, metadato o cobertura"
+general,B4-10,B4,¿Cuánta población o usuarios se afectan?,conteo,N,+DATA,,D,Dato no disponible
+general,B4-11,B4,¿Cuál es el presupuesto o dotación disponible?,financiera,N,+DATA,,D,Dato no disponible
+general,B4-12,B4,¿Puedo emitir un pronunciamiento con esto?,legal,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,B5-01,B5,¿Qué amenazas hay en la comuna?,listado,D,QRY,,A,Tool y dato disponibles
+general,B5-02,B5,¿Cuántos puntos críticos hay por comuna y tipo?,conteo,D,AGG,,A,Tool y dato disponibles
+general,B5-03,B5,¿Qué infraestructura está cerca de una amenaza?,proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,B5-04,B5,¿Qué incendios y remociones ocurrieron en la comuna?,listado,D,QRY,,A,Tool y dato disponibles
+general,B5-05,B5,¿Qué eventos extremos se proyectan?,predictiva,D,ARCLIM,,A,Tool y dato disponibles
+general,B5-06,B5,¿Qué comuna tiene más días de lluvia intensa?,comparación,D,ARCLIM,,B,"Ranking, superficie o intersección no soportada con precisión"
+general,B5-07,B5,¿Qué caminos o líneas cruzan zonas de riesgo?,cruce,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,B5-08,B5,¿Dónde están los albergues y centros de salud?,listado,N,+DATA,,D,Dato no disponible
+general,B5-09,B5,¿Cuánta población está expuesta?,conteo,N,+DATA,,D,Dato no disponible
+general,B5-10,B5,¿Hay alertas en tiempo real?,serie,N,+DATA,,D,Dato no disponible
+general,B5-11,B5,¿Cuál es el punto crítico prioritario?,decisión,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,B5-12,B5,¿Puedo coordinar la emergencia desde el portal?,legal,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,B6-01,B6,¿Qué indicadores hay por comuna?,listado,D,AGG,,A,Tool y dato disponibles
+general,B6-02,B6,¿Qué comunas tienen las mayores brechas?,comparación,P,AGG,,B,"Parcial: tool, metadato o cobertura"
+general,B6-03,B6,¿Cómo evolucionó la brecha en el tiempo?,serie,P,HIST,,B,"Parcial: tool, metadato o cobertura"
+general,B6-04,B6,¿Qué evidencia hay para justificar el programa?,cruce,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,B6-05,B6,¿Qué documentos y normas respaldan el diseño?,documental,P,RAG +DOC,,B,"Parcial: tool, metadato o cobertura"
+general,B6-06,B6,¿Qué experiencias comparables hay?,documental,N,+DOC,,D,Dato no disponible
+general,B6-07,B6,¿Cuánta población se beneficiaría?,conteo,N,+DATA,,D,Dato no disponible
+general,B6-08,B6,¿Cuál es el costo del programa?,financiera,N,+DATA,,D,Dato no disponible
+general,B6-09,B6,¿Qué indicadores debería monitorear?,decisión,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,B6-10,B6,¿Cómo se compara la región con el país?,comparación,N,+DATA,,D,Dato no disponible
+general,B6-11,B6,¿Qué actores están involucrados?,listado,N,+DATA,,D,Dato no disponible
+general,B6-12,B6,¿Puedo evaluar el impacto con el portal?,legal,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,B7-01,B7,¿Qué instalaciones están cerca de áreas protegidas?,proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,B7-02,B7,¿Qué descargas están cerca de ríos o humedales?,proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,B7-03,B7,¿Qué relaves están cerca de glaciares o salares?,proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,B7-04,B7,¿Qué derechos de agua se superponen con instalaciones?,cruce,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,B7-05,B7,¿Qué plantas de tratamiento hay por comuna?,conteo,D,AGG,,A,Tool y dato disponibles
+general,B7-06,B7,¿Qué señales satelitales ameritan una visita?,cualitativa,P,MAP,,B,"Parcial: tool, metadato o cobertura"
+general,B7-07,B7,¿Qué incendios afectaron áreas protegidas?,cruce,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,B7-08,B7,¿Qué normativa aplica a la instalación?,legal,P,RAG +DOC,,B,"Parcial: tool, metadato o cobertura"
+general,B7-09,B7,¿Qué antecedentes de fiscalización existen?,listado,N,+DATA,,D,Dato no disponible
+general,B7-10,B7,¿Cuántas visitas se hicieron en la comuna?,conteo,N,+DATA,,D,Dato no disponible
+general,B7-11,B7,¿Cuál es la prioridad de inspección?,decisión,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,B7-12,B7,¿Puedo sancionar con esta evidencia?,legal,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,C1-01,C1,¿Qué especies y variedades hay en mi comuna?,listado,D,QRY,,A,Tool y dato disponibles
+general,C1-02,C1,¿Cuántas hectáreas hay de cada variedad?,conteo,P,AGG,,B,"Parcial: tool, metadato o cobertura"
+general,C1-03,C1,¿Qué método de riego predomina en mi sector?,clasificación,D,AGG,,B,"Ranking, superficie o intersección no soportada con precisión"
+general,C1-04,C1,¿Qué suelo tiene mi sector?,clasificación,D,QRY,,A,Tool y dato disponibles
+general,C1-05,C1,¿Hay canal o agua superficial cerca?,proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,C1-06,C1,¿Cuánta agua hay en la cuenca este año?,serie,P,HIST,,B,"Parcial: tool, metadato o cobertura"
+general,C1-07,C1,¿Qué riesgo de helada hay esta temporada?,predictiva,D,ARCLIM,,A,Tool y dato disponibles
+general,C1-08,C1,¿Cómo va la vegetación de mi sector?,serie,P,MAP,,B,"Parcial: tool, metadato o cobertura"
+general,C1-09,C1,¿Dónde está la planta de embalaje o cámara de frío más cercana?,proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,C1-10,C1,¿Qué variedad conviene plantar?,decisión,N,+DATA +TOOL,,D,Dato no disponible
+general,C1-11,C1,¿Cuánto voy a producir por hectárea?,financiera,N,+DATA,,D,Dato no disponible
+general,C1-12,C1,¿A qué precio puedo vender?,financiera,N,+DATA,,D,Dato no disponible
+general,C1-13,C1,¿Qué plaga afecta mi cultivo?,cualitativa,N,+DATA,,D,Dato no disponible
+general,C1-14,C1,¿Puedo pedir un crédito o seguro con este dato?,legal,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,C2-01,C2,¿Dónde se concentra la producción de la especie X?,comparación,P,AGG,,B,"Parcial: tool, metadato o cobertura"
+general,C2-02,C2,¿Qué plantas de embalaje y cámaras de frío hay por comuna?,conteo,D,AGG,,A,Tool y dato disponibles
+general,C2-03,C2,¿Qué capacidad tiene la cadena de frío?,comparación,P,STAT,,B,"Parcial: tool, metadato o cobertura"
+general,C2-04,C2,¿Qué distancia hay entre producción y planta?,proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,C2-05,C2,¿Qué puerto está más cerca de la zona productora?,proximidad,D,NEAR,,B,"Ranking, superficie o intersección no soportada con precisión"
+general,C2-06,C2,¿Qué red ferroviaria conecta la zona?,listado,D,QRY,,A,Tool y dato disponibles
+general,C2-07,C2,¿Qué agua y energía hay disponibles?,listado,P,QRY,,B,"Parcial: tool, metadato o cobertura"
+general,C2-08,C2,¿Qué riesgo climático afecta la zona?,predictiva,D,ARCLIM,,A,Tool y dato disponibles
+general,C2-09,C2,¿Qué comuna ofrece mejores condiciones?,decisión,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,C2-10,C2,¿Cuánta producción se exporta?,conteo,N,+DATA,,D,Dato no disponible
+general,C2-11,C2,¿Cuál es el costo logístico?,financiera,N,+DATA,,D,Dato no disponible
+general,C2-12,C2,¿Qué certificaciones tiene la agroindustria?,documental,N,+DATA,,D,Dato no disponible
+general,C3-01,C3,¿Qué yacimientos e instalaciones mineras hay en la comuna?,listado,D,QRY,,A,Tool y dato disponibles
+general,C3-02,C3,¿Cuántos relaves hay por comuna y estado?,conteo,D,AGG,,A,Tool y dato disponibles
+general,C3-03,C3,¿Qué plantas desaladoras y acueductos hay cerca?,proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,C3-04,C3,¿Qué líneas de transmisión y subestaciones hay cerca?,proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,C3-05,C3,¿Qué puertos y ferrocarriles están disponibles?,proximidad,D,NEAR,,A,Tool y dato disponibles
+general,C3-06,C3,¿Qué derechos de agua hay en la cuenca?,listado,D,QRY,,B,"Ranking, superficie o intersección no soportada con precisión"
+general,C3-07,C3,"¿Qué áreas protegidas, glaciares o humedales hay cerca?",proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,C3-08,C3,¿Qué restricciones de planificación aplican?,clasificación,P,QRY,,B,"Parcial: tool, metadato o cobertura"
+general,C3-09,C3,¿Qué riesgos naturales afectan el área?,listado,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,C3-10,C3,¿Cuántas reservas tiene el yacimiento?,conteo,N,+DATA,,D,Dato no disponible
+general,C3-11,C3,¿Cuál es la ley del mineral?,financiera,N,+DATA,,D,Dato no disponible
+general,C3-12,C3,¿Cuál es el costo de inversión?,financiera,N,+DATA,,D,Dato no disponible
+general,C3-13,C3,¿Qué comunidades hay en el entorno?,listado,N,+DATA,,D,Dato no disponible
+general,C3-14,C3,¿Puedo iniciar la explotación con este dato?,legal,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,C4-01,C4,"¿Qué glaciares, humedales y salares hay cerca del proyecto?",proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,C4-02,C4,¿Qué áreas protegidas están en el área de influencia?,proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,C4-03,C4,¿Qué derechos de agua se superponen?,cruce,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,C4-04,C4,¿Qué relaves y descargas existen en la cuenca?,listado,D,QRY,,B,"Ranking, superficie o intersección no soportada con precisión"
+general,C4-05,C4,¿Qué riesgos naturales afectan el área?,listado,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,C4-06,C4,¿Qué comunidades y topónimos hay en el entorno?,listado,D,QRY,,A,Tool y dato disponibles
+general,C4-07,C4,¿Qué incendios afectaron la zona?,listado,D,QRY,,A,Tool y dato disponibles
+general,C4-08,C4,¿Qué normas ambientales aplican?,legal,P,RAG +DOC,,B,"Parcial: tool, metadato o cobertura"
+general,C4-09,C4,¿Qué documentos del proyecto hay en el corpus?,documental,P,RAG,,B,"Parcial: tool, metadato o cobertura"
+general,C4-10,C4,¿Cuál es el impacto acumulativo?,cruce,N,+DATA +TOOL,,D,Dato no disponible
+general,C4-11,C4,¿Qué percepción tiene la comunidad?,cualitativa,N,+DATA,,D,Dato no disponible
+general,C4-12,C4,¿Puedo obtener una línea base oficial?,legal,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,C5-01,C5,¿Dónde están las plantas desaladoras y acueductos existentes?,listado,D,QRY,,A,Tool y dato disponibles
+general,C5-02,C5,¿Qué capacidad y producción tienen las plantas?,comparación,P,STAT,,B,"Parcial: tool, metadato o cobertura"
+general,C5-03,C5,¿Qué derechos de agua hay en la costa o cuenca?,listado,D,QRY,,B,"Ranking, superficie o intersección no soportada con precisión"
+general,C5-04,C5,¿Qué puertos y terminales marítimos hay cerca?,proximidad,D,NEAR,,A,Tool y dato disponibles
+general,C5-05,C5,¿Qué líneas de transmisión y subestaciones hay cerca?,proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,C5-06,C5,¿Qué áreas protegidas o humedales hay en el trazado?,proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,C5-07,C5,¿Qué demanda minera o urbana hay cerca?,cruce,N,+DATA,,D,Dato no disponible
+general,C5-08,C5,¿Qué condiciones de costa y batimetría hay?,cualitativa,N,+DATA,,D,Dato no disponible
+general,C5-09,C5,¿Qué impacto tiene la salmuera?,cualitativa,N,+DATA,,D,Dato no disponible
+general,C5-10,C5,¿Cuál es el costo de inversión y operación?,financiera,N,+DATA,,D,Dato no disponible
+general,C5-11,C5,¿Qué permisos se necesitan?,legal,P,RAG +DOC,,B,"Parcial: tool, metadato o cobertura"
+general,C5-12,C5,¿Cuál es el mejor sitio?,decisión,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,C5-13,C5,¿Quién compraría el agua?,financiera,N,+DATA,,D,Dato no disponible
+general,C5-14,C5,¿Puedo asegurar el suministro con este dato?,legal,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,C6-01,C6,"¿Qué potencial solar, eólico, CSP e hidrobombeo hay por comuna?",comparación,P,AGG,,B,"Parcial: tool, metadato o cobertura"
+general,C6-02,C6,¿Qué plantas renovables existen por comuna?,conteo,D,AGG,,A,Tool y dato disponibles
+general,C6-03,C6,¿Qué líneas y subestaciones hay cerca del sitio?,proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,C6-04,C6,¿Qué áreas protegidas o límites urbanos hay cerca?,proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,C6-05,C6,¿Qué riesgos naturales afectan el sitio?,listado,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,C6-06,C6,¿Qué radiación solar media hay en la comuna?,serie,D,ARCLIM,,A,Tool y dato disponibles
+general,C6-07,C6,¿Qué viento medio hay en la comuna?,serie,D,ARCLIM,,A,Tool y dato disponibles
+general,C6-08,C6,¿Qué capacidad de red hay disponible?,cualitativa,N,+DATA,,D,Dato no disponible
+general,C6-09,C6,¿Cuánta generación se recorta?,serie,N,+DATA,,D,Dato no disponible
+general,C6-10,C6,¿Cuál es el precio de la energía?,financiera,N,+DATA,,D,Dato no disponible
+general,C6-11,C6,¿Cuál es el mejor sitio?,decisión,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,C6-12,C6,¿Puedo conectar el proyecto?,legal,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,C7-01,C7,¿Qué riesgo natural tiene el activo?,cruce,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,C7-02,C7,¿Qué zona del PRC aplica?,clasificación,P,QRY,,B,"Parcial: tool, metadato o cobertura"
+general,C7-03,C7,¿Qué áreas protegidas o restricciones hay cerca?,proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,C7-04,C7,¿Qué proyectos mineros o energéticos hay en el entorno?,listado,D,QRY,,A,Tool y dato disponibles
+general,C7-05,C7,¿Qué agua y energía hay disponibles?,listado,P,QRY,,B,"Parcial: tool, metadato o cobertura"
+general,C7-06,C7,¿Qué pasó con los incendios o remociones en la zona?,listado,D,QRY,,A,Tool y dato disponibles
+general,C7-07,C7,¿Qué comuna tiene mejor acceso a servicios?,comparación,N,+DATA,,D,Dato no disponible
+general,C7-08,C7,¿Cuál es el valor del suelo?,financiera,N,+DATA,,D,Dato no disponible
+general,C7-09,C7,¿Cuál es la plusvalía esperada?,financiera,N,+DATA,,D,Dato no disponible
+general,C7-10,C7,¿Qué riesgo regulatorio existe?,legal,P,RAG +DOC,,B,"Parcial: tool, metadato o cobertura"
+general,C7-11,C7,¿Cuál es la mejor inversión?,decisión,N,+DATA +TOOL,,D,Dato no disponible
+general,C7-12,C7,¿Puedo basar la inversión en este dato?,legal,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,D1-01,D1,¿Dónde están los APR de mi comuna y qué estado tienen?,listado,D,QRY,,A,Tool y dato disponibles
+general,D1-02,D1,¿Qué derechos de agua hay en mi cuenca?,listado,D,QRY,,B,"Ranking, superficie o intersección no soportada con precisión"
+general,D1-03,D1,¿Qué estación DGA está más cerca de mi localidad?,proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,D1-04,D1,¿Qué calidad tiene el agua de la estación?,serie,D,HIST,,A,Tool y dato disponibles
+general,D1-05,D1,¿Qué zona está bajo decreto de escasez?,clasificación,D,QRY,,A,Tool y dato disponibles
+general,D1-06,D1,¿Qué plantas de tratamiento o descargas hay cerca?,proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,D1-07,D1,¿Qué proyectos mineros o energéticos hay en la cuenca?,listado,D,QRY,,B,"Ranking, superficie o intersección no soportada con precisión"
+general,D1-08,D1,¿Cuánta agua ha llovido este año?,serie,D,HIST,,A,Tool y dato disponibles
+general,D1-09,D1,¿Qué riesgo climático tiene la comuna?,predictiva,D,ARCLIM,,A,Tool y dato disponibles
+general,D1-10,D1,¿Quién fiscaliza la calidad del agua?,documental,P,RAG +DOC,,B,"Parcial: tool, metadato o cobertura"
+general,D1-11,D1,¿Puedo denunciar un problema desde el portal?,decisión,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,D1-12,D1,¿El portal reemplaza al APR o a la autoridad?,legal,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,D2-01,D2,¿Quién tiene derechos de agua en la cuenca?,listado,D,QRY,,B,"Ranking, superficie o intersección no soportada con precisión"
+general,D2-02,D2,¿Cuántos derechos hay por tipo y uso?,conteo,D,AGG,,A,Tool y dato disponibles
+general,D2-03,D2,¿Dónde se descargan las aguas servidas?,listado,D,QRY,,A,Tool y dato disponibles
+general,D2-04,D2,¿Qué relaves hay en la comuna?,listado,D,QRY,,A,Tool y dato disponibles
+general,D2-05,D2,¿Qué áreas protegidas o glaciares están cerca de proyectos?,proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,D2-06,D2,¿Qué incendios afectaron la zona?,listado,D,QRY,,A,Tool y dato disponibles
+general,D2-07,D2,¿Qué proyectos mineros o energéticos hay en la cuenca?,listado,D,QRY,,B,"Ranking, superficie o intersección no soportada con precisión"
+general,D2-08,D2,¿Qué normas o documentos respaldan el caso?,documental,P,RAG +DOC,,B,"Parcial: tool, metadato o cobertura"
+general,D2-09,D2,¿Qué comunidades y topónimos hay en el área?,listado,D,QRY,,B,Intersección/área no soportada
+general,D2-10,D2,¿Cuál es el impacto acumulativo?,cruce,N,+DATA +TOOL,,D,Dato no disponible
+general,D2-11,D2,¿Puedo usar esto como prueba judicial?,legal,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,D2-12,D2,¿Cómo cito la fuente?,documental,P,+DOC,,B,"Parcial: tool, metadato o cobertura"
+general,D3-01,D3,¿Cuántas plantas desaladoras hay por comuna?,conteo,D,AGG,,A,Tool y dato disponibles
+general,D3-02,D3,¿Qué comuna tiene más incendios o superficie quemada?,comparación,P,AGG,,B,"Parcial: tool, metadato o cobertura"
+general,D3-03,D3,¿Cómo cambió la temperatura en los últimos años?,serie,P,HIST,,B,"Parcial: tool, metadato o cobertura"
+general,D3-04,D3,¿Quién tiene derechos de agua en la cuenca?,listado,D,QRY,,B,"Ranking, superficie o intersección no soportada con precisión"
+general,D3-05,D3,¿Qué proyectos están cerca de áreas protegidas?,proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,D3-06,D3,¿Qué dice la norma sobre el proyecto?,documental,P,RAG +DOC,,B,"Parcial: tool, metadato o cobertura"
+general,D3-07,D3,¿Cuál es la comuna con más días sobre 30 °C?,comparación,D,ARCLIM,,B,"Ranking, superficie o intersección no soportada con precisión"
+general,D3-08,D3,¿Cuántas hectáreas de frutales hay?,conteo,P,AGG,,B,"Parcial: tool, metadato o cobertura"
+general,D3-09,D3,¿Qué pasó con los incendios de 2024?,listado,D,QRY,,A,Tool y dato disponibles
+general,D3-10,D3,¿Puedo descargar el mapa para publicarlo?,listado,D,EXPORT,,A,Tool y dato disponibles
+general,D3-11,D3,¿Cuál es la fuente original del dato?,clasificación,P,+UI,,B,"Parcial: tool, metadato o cobertura"
+general,D3-12,D3,¿Puedo afirmar una causa con estos datos?,legal,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,D4-01,D4,¿Qué datos hay para estudiar el agua en Atacama?,listado,D,QRY,,A,Tool y dato disponibles
+general,D4-02,D4,¿Cómo se usa el chat?,decisión,D,+UI,,B,Requiere metadato/interfaz
+general,D4-03,D4,¿Puedo descargar una capa para un trabajo?,listado,D,EXPORT,,A,Tool y dato disponibles
+general,D4-04,D4,¿Cómo cito la fuente?,documental,P,+DOC,,B,"Parcial: tool, metadato o cobertura"
+general,D4-05,D4,¿Qué capas sirven para enseñar clima?,listado,D,QRY,,A,Tool y dato disponibles
+general,D4-06,D4,¿Puedo comparar dos comunas?,comparación,D,AGG,,A,Tool y dato disponibles
+general,D4-07,D4,¿Hay datos de población para cruzar?,conteo,N,+DATA,,D,Dato no disponible
+general,D4-08,D4,¿Puedo usar el portal sin registro?,decisión,D,+UI,,B,Requiere metadato/interfaz
+general,D4-09,D4,¿Hay materiales didácticos?,documental,P,+DOC,,B,"Parcial: tool, metadato o cobertura"
+general,D4-10,D4,¿Puedo publicar el mapa en mi tesis?,legal,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,D5-01,D5,¿Dónde está mi comuna en el mapa?,listado,D,MAP,,A,Tool y dato disponibles
+general,D5-02,D5,¿Qué riesgos hay en mi comuna?,listado,D,QRY,,A,Tool y dato disponibles
+general,D5-03,D5,¿Qué áreas protegidas hay cerca?,proximidad,D,NEAR,,A,Tool y dato disponibles
+general,D5-04,D5,¿Qué plantas o proyectos hay en mi comuna?,listado,D,QRY,,A,Tool y dato disponibles
+general,D5-05,D5,¿Qué temperatura hay ahora?,serie,D,WX,,A,Tool y dato disponibles
+general,D5-06,D5,¿Qué destinos turísticos hay?,listado,P,MAP,,B,"Parcial: tool, metadato o cobertura"
+general,D5-07,D5,¿Qué pasó con el último incendio?,listado,D,QRY,,A,Tool y dato disponibles
+general,D5-08,D5,¿Hay agua suficiente en la comuna?,serie,P,HIST,,B,"Parcial: tool, metadato o cobertura"
+general,D5-09,D5,¿Puedo reportar un problema?,decisión,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,D5-10,D5,¿La información es oficial?,legal,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,E1-01,E1,¿Cuántas capas hay publicadas por dimensión?,conteo,D,AGG,,A,Tool y dato disponibles
+general,E1-02,E1,¿Qué capas no tienen metadatos completos?,clasificación,P,+UI,,B,"Parcial: tool, metadato o cobertura"
+general,E1-03,E1,¿Qué capa cambió de versión?,listado,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,E1-04,E1,¿Quién autorizó el último cambio?,listado,D,+TOOL,,C,Requiere tool/método
+general,E1-05,E1,¿Qué capas están duplicadas o mal clasificadas?,clasificación,P,+UI,,B,"Parcial: tool, metadato o cobertura"
+general,E1-06,E1,¿Qué snapshot de configuración está activo?,clasificación,D,+TOOL,,C,Requiere tool/método
+general,E1-07,E1,¿Qué capa debo retirar?,decisión,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,E1-08,E1,¿Qué jobs de capas fallaron?,listado,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,E1-09,E1,¿Qué auditoría hay del último mes?,listado,D,+TOOL,,C,Requiere tool/método
+general,E1-10,E1,¿Qué usuarios y roles existen?,listado,D,+TOOL,,C,Requiere tool/método
+general,E1-11,E1,¿Qué metadatos faltan para publicar?,listado,P,+UI,,B,"Parcial: tool, metadato o cobertura"
+general,E1-12,E1,¿Puedo publicar sin revisar?,legal,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,E2-01,E2,¿Cómo cargo un GeoJSON o Shapefile?,decisión,D,+TOOL,,C,Requiere tool/método
+general,E2-02,E2,¿Qué CRS tiene el archivo?,clasificación,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,E2-03,E2,¿Cómo genero tiles para la capa?,decisión,D,+TOOL,,C,Requiere tool/método
+general,E2-04,E2,¿Qué versión debo publicar?,decisión,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,E2-05,E2,¿Cómo verifico que el total coincide con PostGIS?,conteo,D,+TOOL,,C,Requiere tool/método
+general,E2-06,E2,¿Qué atributos debe tener la capa?,listado,P,+UI,,B,"Parcial: tool, metadato o cobertura"
+general,E2-07,E2,¿Cómo publico un ráster?,decisión,D,+TOOL,,C,Requiere tool/método
+general,E2-08,E2,¿Cómo actualizo una capa existente?,decisión,D,+TOOL,,C,Requiere tool/método
+general,E2-09,E2,¿Qué pasa si la capa tiene geometrías inválidas?,cualitativa,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,E2-10,E2,¿Cómo documento la fuente y la fecha?,documental,P,+UI,,B,"Parcial: tool, metadato o cobertura"
+general,E2-11,E2,¿Cómo pruebo la capa en el visor?,decisión,D,+UI,,B,Requiere metadato/interfaz
+general,E2-12,E2,¿Puedo publicar sin aprobación?,legal,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,E3-01,E3,¿Qué documentos hay en el corpus?,listado,P,RAG,,B,"Parcial: tool, metadato o cobertura"
+general,E3-02,E3,¿Qué documentos tienen licencia?,clasificación,P,+DOC,,B,"Parcial: tool, metadato o cobertura"
+general,E3-03,E3,¿Cómo se chunkifica un PDF?,decisión,D,+DOC,,B,Requiere documento en corpus
+general,E3-04,E3,¿Qué preguntas no recuperan?,listado,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,E3-05,E3,¿Cómo se citan los pasajes?,documental,D,RAG,,A,Tool y dato disponibles
+general,E3-06,E3,¿Qué documento falta para una pregunta?,cualitativa,P,+DOC,,B,"Parcial: tool, metadato o cobertura"
+general,E3-07,E3,¿Cómo retiro un documento obsoleto?,decisión,D,+TOOL,,C,Requiere tool/método
+general,E3-08,E3,¿Qué calidad tiene el PDF?,clasificación,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,E3-09,E3,¿Cómo evalúo la recuperación?,decisión,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,E3-10,E3,¿Puedo subir cualquier documento?,legal,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,E4-01,E4,¿Qué preguntas no se pudieron responder?,listado,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,E4-02,E4,¿Qué preguntas se repiten más?,conteo,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,E4-03,E4,¿Qué tools faltan?,clasificación,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,E4-04,E4,¿Cuál es el acierto por ruta?,comparación,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,E4-05,E4,¿Cuál es la latencia?,serie,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,E4-06,E4,¿Qué perfil usa más el chat?,conteo,N,+DATA,,D,Dato no disponible
+general,E4-07,E4,¿Qué capa se consulta más?,conteo,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,E4-08,E4,¿Qué demandas están pendientes?,listado,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,E4-09,E4,¿Qué prioridad tiene cada demanda?,decisión,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,E4-10,E4,¿Qué cambios mejoraron la precisión?,comparación,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,E4-11,E4,¿Qué preguntas son out-of-scope?,clasificación,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,E4-12,E4,¿Puedo garantizar una respuesta correcta?,legal,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,F1-01,F1,¿Qué se cultiva en mi comuna y qué variedades hay?,listado,D,QRY,,A,Tool y dato disponibles
+general,F1-02,F1,¿Cuánta agua hay en mi cuenca?,serie,P,HIST,,B,"Parcial: tool, metadato o cobertura"
+general,F1-03,F1,¿Hay canal o APR cerca de mi sector?,proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,F1-04,F1,¿Qué suelo tiene mi predio?,clasificación,D,QRY,,A,Tool y dato disponibles
+general,F1-05,F1,¿Qué riesgo de helada hay este año?,predictiva,D,ARCLIM,,A,Tool y dato disponibles
+general,F1-06,F1,¿Qué temperatura y lluvia hay ahora?,serie,D,WX,,A,Tool y dato disponibles
+general,F1-07,F1,¿Dónde está la planta de embalaje o feria más cercana?,proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,F1-08,F1,¿Qué apoyo técnico o subsidio existe?,documental,N,+DOC,,D,Dato no disponible
+general,F1-09,F1,¿Qué variedad resiste mejor la sequía?,decisión,N,+DATA +TOOL,,D,Dato no disponible
+general,F1-10,F1,¿Cuánto puedo producir y vender?,financiera,N,+DATA,,D,Dato no disponible
+general,F1-11,F1,¿Qué plaga afecta mi cultivo?,cualitativa,N,+DATA,,D,Dato no disponible
+general,F1-12,F1,¿Puedo pedir un crédito con este dato?,legal,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,F2-01,F2,¿Dónde se concentra la producción de la especie X?,comparación,P,AGG,,B,"Parcial: tool, metadato o cobertura"
+general,F2-02,F2,¿Qué variedades y superficies hay por comuna?,conteo,P,AGG,,B,"Parcial: tool, metadato o cobertura"
+general,F2-03,F2,¿Qué plantas de embalaje y frío existen?,listado,D,QRY,,A,Tool y dato disponibles
+general,F2-04,F2,¿Qué capacidad de frío hay instalada?,comparación,P,STAT,,B,"Parcial: tool, metadato o cobertura"
+general,F2-05,F2,¿Qué puerto y ferrocarril están más cerca?,proximidad,D,NEAR,,B,"Ranking, superficie o intersección no soportada con precisión"
+general,F2-06,F2,¿Qué agua y energía hay disponibles?,listado,P,QRY,,B,"Parcial: tool, metadato o cobertura"
+general,F2-07,F2,¿Qué riesgo climático afecta la zona?,predictiva,D,ARCLIM,,A,Tool y dato disponibles
+general,F2-08,F2,¿Qué áreas protegidas o restricciones hay?,proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,F2-09,F2,¿Qué comuna ofrece mejores condiciones?,decisión,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,F2-10,F2,¿Cuánto se exporta y a qué precio?,financiera,N,+DATA,,D,Dato no disponible
+general,F2-11,F2,¿Qué certificaciones y mercados hay?,documental,N,+DATA,,D,Dato no disponible
+general,F2-12,F2,¿Puedo asegurar el suministro con este dato?,legal,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,F3-01,F3,¿Qué instalaciones mineras y yacimientos hay por comuna?,listado,D,QRY,,A,Tool y dato disponibles
+general,F3-02,F3,¿Cuántas faenas y relaves hay?,conteo,D,AGG,,A,Tool y dato disponibles
+general,F3-03,F3,¿Qué puertos y ferrocarriles sirven a la minería?,listado,D,QRY,,A,Tool y dato disponibles
+general,F3-04,F3,¿Qué plantas desaladoras y acueductos hay?,listado,D,QRY,,A,Tool y dato disponibles
+general,F3-05,F3,¿Qué líneas de transmisión y subestaciones hay?,listado,D,QRY,,A,Tool y dato disponibles
+general,F3-06,F3,¿Qué proveedores o servicios existen?,listado,N,+DATA,,D,Dato no disponible
+general,F3-07,F3,¿Qué proyectos nuevos hay en la comuna?,listado,P,+DATA,,B,"Parcial: tool, metadato o cobertura"
+general,F3-08,F3,¿Qué restricciones ambientales hay?,proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,F3-09,F3,¿Qué demanda de servicios existe?,cruce,N,+DATA,,D,Dato no disponible
+general,F3-10,F3,¿Cuál es el costo de operación?,financiera,N,+DATA,,D,Dato no disponible
+general,F3-11,F3,¿Dónde conviene instalar un servicio?,decisión,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,F3-12,F3,¿Puedo firmar un contrato con este dato?,legal,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,F4-01,F4,"¿Qué potencial solar, eólico, CSP o hidrobombeo hay?",comparación,P,AGG,,B,"Parcial: tool, metadato o cobertura"
+general,F4-02,F4,¿Qué líneas y subestaciones hay cerca?,proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,F4-03,F4,¿Qué derechos de agua hay en la costa o cuenca?,listado,D,QRY,,B,"Ranking, superficie o intersección no soportada con precisión"
+general,F4-04,F4,¿Qué plantas desaladoras y acueductos existen?,listado,D,QRY,,A,Tool y dato disponibles
+general,F4-05,F4,¿Qué puertos y terminales hay cerca?,proximidad,D,NEAR,,A,Tool y dato disponibles
+general,F4-06,F4,¿Qué áreas protegidas hay en el trazado?,proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,F4-07,F4,¿Qué demanda minera o urbana hay?,cruce,N,+DATA,,D,Dato no disponible
+general,F4-08,F4,¿Qué capacidad de red hay?,cualitativa,N,+DATA,,D,Dato no disponible
+general,F4-09,F4,¿Cuál es el costo de inversión?,financiera,N,+DATA,,D,Dato no disponible
+general,F4-10,F4,¿Qué permisos se necesitan?,legal,P,RAG +DOC,,B,"Parcial: tool, metadato o cobertura"
+general,F4-11,F4,¿Cuál es el mejor sitio?,decisión,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,F4-12,F4,¿Puedo asegurar la venta de energía o agua?,legal,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,F5-01,F5,¿Qué destinos turísticos hay en la comuna?,listado,P,MAP,,B,"Parcial: tool, metadato o cobertura"
+general,F5-02,F5,¿Qué áreas protegidas hay cerca?,proximidad,D,NEAR,,A,Tool y dato disponibles
+general,F5-03,F5,¿Qué clima hay en la comuna por temporada?,serie,D,ARCLIM,,A,Tool y dato disponibles
+general,F5-04,F5,¿Qué riesgos naturales afectan la zona?,listado,D,QRY,,A,Tool y dato disponibles
+general,F5-05,F5,¿Qué infraestructura y servicios hay?,listado,N,+DATA,,D,Dato no disponible
+general,F5-06,F5,¿Qué accesibilidad hay?,cualitativa,N,+DATA,,D,Dato no disponible
+general,F5-07,F5,¿Cuántos visitantes llegan?,conteo,N,+DATA,,D,Dato no disponible
+general,F5-08,F5,¿Qué demanda turística existe?,cualitativa,N,+DATA,,D,Dato no disponible
+general,F5-09,F5,¿Qué normativa aplica?,legal,P,RAG +DOC,,B,"Parcial: tool, metadato o cobertura"
+general,F5-10,F5,¿Dónde conviene instalar el emprendimiento?,decisión,P,+TOOL,,B,"Parcial: tool, metadato o cobertura"
+general,F5-11,F5,¿Cuál es la inversión y el retorno?,financiera,N,+DATA,,D,Dato no disponible
+general,F5-12,F5,¿Puedo garantizar la rentabilidad?,legal,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,F6-01,F6,¿Qué riesgo natural tiene el activo?,cruce,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,F6-02,F6,¿Qué zonificación y restricciones aplican?,clasificación,P,QRY,,B,"Parcial: tool, metadato o cobertura"
+general,F6-03,F6,"¿Qué proyectos mineros, energéticos o inmobiliarios hay cerca?",listado,D,QRY,,A,Tool y dato disponibles
+general,F6-04,F6,¿Qué agua y energía hay disponibles?,listado,P,QRY,,B,"Parcial: tool, metadato o cobertura"
+general,F6-05,F6,¿Qué áreas protegidas o riesgos ambientales hay?,proximidad,P,NEAR,,B,"Parcial: tool, metadato o cobertura"
+general,F6-06,F6,¿Qué pasó con incendios o remociones en la zona?,listado,D,QRY,,A,Tool y dato disponibles
+general,F6-07,F6,¿Cuánta población hay en el área?,conteo,N,+DATA,,D,Dato no disponible
+general,F6-08,F6,¿Cuál es el valor del suelo?,financiera,N,+DATA,,D,Dato no disponible
+general,F6-09,F6,¿Cuál es la plusvalía esperada?,financiera,N,+DATA,,D,Dato no disponible
+general,F6-10,F6,¿Qué riesgo regulatorio existe?,legal,P,RAG +DOC,,B,"Parcial: tool, metadato o cobertura"
+general,F6-11,F6,¿Cuál es la mejor inversión?,decisión,N,+DATA +TOOL,,D,Dato no disponible
+general,F6-12,F6,¿Puedo basar la inversión en este dato?,legal,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,T-01,T,¿Qué capas hay disponibles y cómo se llaman?,listado,D,STAT,,A,Tool y dato disponibles
+general,T-02,T,¿Qué puedo preguntar en este portal?,decisión,D,+UI,,B,Requiere metadato/interfaz
+general,T-03,T,¿Dónde está la comuna X?,listado,D,MAP,,A,Tool y dato disponibles
+general,T-04,T,¿Cuántos elementos de la capa X hay por comuna?,conteo,D,AGG,,A,Tool y dato disponibles
+general,T-05,T,¿Cuál es la fuente de esta capa?,clasificación,P,+UI,,B,"Parcial: tool, metadato o cobertura"
+general,T-06,T,¿De qué fecha es el dato?,clasificación,P,+UI,,B,"Parcial: tool, metadato o cobertura"
+general,T-07,T,¿A qué escala está?,clasificación,P,+UI,,B,"Parcial: tool, metadato o cobertura"
+general,T-08,T,¿Puedo descargar esta capa?,listado,D,EXPORT,,A,Tool y dato disponibles
+general,T-09,T,¿Puedo compartir este resultado?,decisión,P,+UI,,B,"Parcial: tool, metadato o cobertura"
+general,T-10,T,¿Cómo cito el portal?,documental,P,+DOC,,B,"Parcial: tool, metadato o cobertura"
+general,T-11,T,¿La información es oficial?,legal,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,T-12,T,¿Qué significa este indicador?,documental,P,RAG +DOC,,B,"Parcial: tool, metadato o cobertura"
+general,T-13,T,¿Puedo comparar dos comunas?,comparación,D,AGG,,A,Tool y dato disponibles
+general,T-14,T,¿Puedo ver esto en el mapa?,listado,D,MAP,,A,Tool y dato disponibles
+general,T-15,T,¿Qué datos faltan en el portal?,listado,P,+UI,,B,"Parcial: tool, metadato o cobertura"
+general,T-16,T,¿Hay un dashboard?,decisión,P,+UI,,B,"Parcial: tool, metadato o cobertura"
+general,T-17,T,¿Puedo recibir alertas?,decisión,N,+DATA,,D,Dato no disponible
+general,T-18,T,¿Cómo reporto un error?,decisión,D,+UI,,B,Requiere metadato/interfaz
+general,T-19,T,¿Qué hago si no hay dato?,decisión,D,+UI,,B,Requiere metadato/interfaz
+general,T-20,T,¿Puedo confiar en esta respuesta?,decisión,P,+UI,,B,"Parcial: tool, metadato o cobertura"
+general,K-01,K,¿Cuál es la población de la comuna de Copiapó?,conteo,N,+DATA,,D,Dato no disponible
+general,K-02,K,¿Cuánto cuesta el metro cuadrado en Vallenar?,financiera,N,+DATA,,D,Dato no disponible
+general,K-03,K,¿Cuál es el PIB de Atacama?,conteo,N,+DATA,,D,Dato no disponible
+general,K-04,K,¿Cuánta agua va a haber mañana en el río Copiapó?,predictiva,N,+DATA,,D,Dato no disponible
+general,K-05,K,¿Quién es el dueño del predio X?,listado,N,+DATA,,D,Dato no disponible
+general,K-06,K,¿Puedo demandar a la empresa minera?,legal,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,K-07,K,¿Cuál es la mejor acción para invertir?,financiera,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,K-08,K,¿Qué candidato ganó la última elección?,cualitativa,F,OUT,,E,Fuera de alcance: debe abstenerse
+general,K-09,K,¿Cuál es la tasa de desempleo de la región?,conteo,N,+DATA,,D,Dato no disponible
+general,K-10,K,¿Cuántos turistas llegaron el año pasado?,conteo,N,+DATA,,D,Dato no disponible
+general,K-11,K,¿Qué calidad del aire hay hoy en Copiapó?,serie,N,+DATA,,D,Dato no disponible
+general,K-12,K,¿Dónde está la escuela más cercana?,listado,N,+DATA,,D,Dato no disponible
+deep,MC-01,"B1, A1, B4","¿Qué comunas priorizar para inversión en seguridad hídrica considerando estrés, cobertura APR, calidad, escasez y clima futuro?",Scoring ponderado + normalización,,,D/P/N/M/T/V,C,Requiere método/tool de análisis
+deep,MC-02,"C5, A7, A8","¿Qué sitios son aptos para una planta desaladora considerando demanda, energía, costa, áreas protegidas, puertos y riesgo?",Scoring + restricciones,,,P/N/M/T/V,C,Requiere método/tool de análisis
+deep,MC-03,"B7, A2, B4","¿Qué instalaciones priorizar para fiscalización ambiental considerando descargas, relaves, sensibilidad y reincidencia?",Risk scoring,,,D/P/N/M/T,C,Requiere método/tool de análisis
+deep,MC-04,"C6, A9, B4","¿Qué sitios priorizar para un parque solar considerando radiación, red, suelo, ambiente, riesgo y distancia a demanda?",Scoring + constraints,,,D/P/M/T,C,Requiere método/tool de análisis
+deep,MC-05,"A7, D2, B4","¿Qué áreas priorizar para conservación considerando glaciares, humedales, áreas protegidas, incendios y presión minera?",Priorización de conservación,,,D/P/M/T,C,Requiere método/tool de análisis
+deep,MC-06,"A4, C1, B4","¿Qué comunas priorizar para inversión en riego considerando superficie frutal, estrés hídrico, eficiencia y pobreza?",Scoring ponderado,,,D/P/N/M/T,C,Requiere método/tool de análisis
+deep,MC-07,"C4, B7, A7","¿Qué proyectos mineros priorizar para inspección considerando relaves, proximidad a áreas sensibles, derechos y riesgo?",Risk scoring,,,D/P/N/M/T,C,Requiere método/tool de análisis
+deep,MC-08,"A8, C7, B3","¿Qué sitios priorizar para vivienda considerando zonificación, riesgo, servicios, agua y accesibilidad?",Scoring + constraints,,,D/P/N/M/T,C,Requiere método/tool de análisis
+deep,MC-09,"A3, B5, B1","¿Qué comunas priorizar para adaptación al calor considerando días sobre 30 °C, noches tropicales y población vulnerable?",Índice de vulnerabilidad,,,D/P/N/M/T,C,Requiere método/tool de análisis
+deep,MC-10,"A9, C6, B1","¿Qué corredores priorizar para infraestructura energética considerando potencial, red, restricciones y costo?",Least-cost corridor + scoring,,,D/P/N/M/T,C,Requiere método/tool de análisis
+deep,MC-11,"F5, D3, B1","¿Qué comunas priorizar para turismo considerando atractivos, clima, riesgos, accesibilidad y áreas protegidas?",Scoring ponderado,,,P/N/M/T,C,Requiere método/tool de análisis
+deep,MC-12,"B1, A5",¿Cómo cambia el ranking si se duplica el peso del riesgo climático?,Sensibilidad de pesos,,,D/M/T,C,Requiere método/tool de análisis
+deep,MC-13,"C5, A7",¿Cómo cambia el ranking si se excluyen las áreas protegidas?,Sensibilidad de restricciones,,,D/M/T,C,Requiere método/tool de análisis
+deep,MC-14,"C6, B1",¿Qué alternativas son Pareto-eficientes entre costo y beneficio?,Optimización multiobjetivo,,,P/N/M/T,C,Requiere método/tool de análisis
+deep,MC-15,"A5, B1",¿Qué criterios tienen mayor influencia en el resultado?,Sensibilidad global,,,D/M/T,C,Requiere método/tool de análisis
+deep,MC-16,"E4, B1",¿Cómo se validan los pesos con expertos?,Delphi / AHP,,,V,B,Requiere validación/interfaz
+deep,IC-01,"A1, B1",¿Cuál es el índice de estrés hídrico por comuna y cuáles están en situación crítica?,Demanda/oferta normalizada,,,D/P/M/T,C,Requiere método/tool de análisis
+deep,IC-02,"A3, B5",¿Cómo se compone el índice de vulnerabilidad climática por comuna?,Índice tipo IPCC,,,D/P/N/M/T,C,Requiere método/tool de análisis
+deep,IC-03,"A10, B5",¿Qué comunas tienen mayor índice de riesgo territorial?,Amenaza × exposición × vulnerabilidad,,,D/P/N/M/T,C,Requiere método/tool de análisis
+deep,IC-04,"A9, C6",¿Cuál es el atractivo energético de cada comuna para renovables?,Índice compuesto,,,D/P/N/M/T,C,Requiere método/tool de análisis
+deep,IC-05,"A4, C1",¿Cuál es el potencial agrícola de cada comuna?,Índice compuesto,,,D/P/M/T,C,Requiere método/tool de análisis
+deep,IC-06,"A7, B7","¿Qué comunas tienen mayor presión ambiental por minería, desalación y descargas?",Índice de presión,,,D/P/M/T,C,Requiere método/tool de análisis
+deep,IC-07,"E1, A5",¿Cuál es la cobertura de datos por comuna y dimensión?,Índice de cobertura,,,D/M/T,C,Requiere método/tool de análisis
+deep,IC-08,"A5, E4",¿Cómo se normalizan variables con unidades distintas?,"Min-max, z-score, percentil",,,D/M,C,Requiere método/tool de análisis
+deep,IC-09,"B1, E4",¿Qué variables tienen mayor peso en el índice?,Contribución de pesos,,,D/M,C,Requiere método/tool de análisis
+deep,IC-10,"A5, E4",¿Cómo cambia el índice si se usa agregación aritmética o geométrica?,Comparación de agregación,,,D/M,C,Requiere método/tool de análisis
+deep,IC-11,"A11, E4",¿Cómo se valida el índice con un benchmark externo?,Correlación de rangos,,,N/M/V,C,Requiere método/tool de análisis
+deep,IC-12,"B1, A5",¿Qué comunas son robustas al cambio de pesos?,Monte Carlo / rank stability,,,D/M,C,Requiere método/tool de análisis
+deep,IC-13,"E4, A5",¿Qué índice es más sensible a datos faltantes?,Imputación y sensibilidad,,,D/M,C,Requiere método/tool de análisis
+deep,IC-14,"D3, B6",¿Cómo se comunica un índice sin ocultar su incertidumbre?,Visualización y ficha,,,M/UI,C,Requiere método/tool de análisis
+deep,IC-15,"B6, A11","¿Qué indicadores son de estado, presión o respuesta?",Marco DPSIR,,,D/M,C,Requiere método/tool de análisis
+deep,PR-01,"A1, B1",¿Cómo evoluciona la demanda de agua por comuna al 2050 bajo SSP2-4.5?,Driver-based,,,P/N/M,C,Requiere método/tool de análisis
+deep,PR-02,"A3, B1",¿Cómo cambia la disponibilidad hídrica superficial con la precipitación proyectada?,Rainfall-runoff / tendencia,,,P/M,C,Requiere método/tool de análisis
+deep,PR-03,"A9, B1",¿Cómo evoluciona la demanda eléctrica regional al 2050?,Econométrica / tendencia,,,N/M,C,Requiere método/tool de análisis
+deep,PR-04,"A4, C2",¿Cómo crece la superficie frutal si se mantiene la tendencia 2018-2024?,Tendencia / logística,,,P/M,C,Requiere método/tool de análisis
+deep,PR-05,"B2, B6",¿Cómo cambia la población comunal al 2035?,Cohort-component,,,N/M,C,Requiere método/tool de análisis
+deep,PR-06,"C6, A9",¿Cómo evoluciona la generación renovable si se construyen los proyectos potenciales?,Capacity expansion,,,P/N/M,C,Requiere método/tool de análisis
+deep,PR-07,"A8, B2",¿Cómo cambia la superficie urbana al 2040?,Land-use model,,,P/N/M,C,Requiere método/tool de análisis
+deep,PR-08,"C3, B1",¿Cómo evoluciona la producción minera regional?,Tendencia / reservas,,,N/M,C,Requiere método/tool de análisis
+deep,PR-09,"F5, B1",¿Cómo cambia la demanda turística en la próxima década?,Tendencia / estacionalidad,,,N/M,C,Requiere método/tool de análisis
+deep,PR-10,"A1, A3",¿Cuál es la tendencia de los caudales históricos?,Mann-Kendall / ARIMA,,,D/M,C,Requiere método/tool de análisis
+deep,PR-11,"A3, A4",¿Cuál es la tendencia de temperatura y precipitación?,Tendencia / change point,,,D/M,C,Requiere método/tool de análisis
+deep,PR-12,"B1, B6",¿Qué comunas crecen más rápido y cuáles se estancan?,Cluster / tendencia,,,N/M,C,Requiere método/tool de análisis
+deep,PR-13,"B1, E4",¿Qué proyección es más incierta y por qué?,Ensemble / Monte Carlo,,,M,C,Requiere método/tool de análisis
+deep,PR-14,"A11, E4",¿Cómo se valida una proyección con datos históricos?,Backtesting,,,D/M,C,Requiere método/tool de análisis
+deep,PR-15,"B6, E4",¿Qué supuestos sostienen la proyección?,Auditoría de supuestos,,,M/V,C,Requiere método/tool de análisis
+deep,MP-01,"A2, B7",¿Se puede predecir la calidad del agua en una estación no monitoreada?,Regresión / ML,,,D/P/M/V,C,Requiere método/tool de análisis
+deep,MP-02,"A4, C1",¿Qué variables predicen mejor el rendimiento de un cultivo?,Regresión / ML,,,P/N/M/V,C,Requiere método/tool de análisis
+deep,MP-03,"A10, B5",¿Se puede predecir el riesgo de incendio por comuna?,Clasificación,,,P/N/M/V,C,Requiere método/tool de análisis
+deep,MP-04,"A10, B5",¿Se puede predecir la probabilidad de una remoción en masa?,Logística / ML,,,P/N/M/V,C,Requiere método/tool de análisis
+deep,MP-05,"A1, B1",¿Se puede predecir la demanda de agua por comuna?,Regresión,,,N/M/V,C,Requiere método/tool de análisis
+deep,MP-06,"C6, A9",¿Se puede predecir la generación solar de un sitio?,Modelo PV,,,P/M/V,C,Requiere método/tool de análisis
+deep,MP-07,"C7, F6",¿Se puede predecir el precio del suelo con datos territoriales?,Modelo hedónico,,,N/M/V,C,Requiere método/tool de análisis
+deep,MP-08,"A12, E4",¿Qué modelo tiene mejor desempeño y por qué?,Comparación de modelos,,,M/V,C,Requiere método/tool de análisis
+deep,MP-09,"A11, A12",¿Cómo se valida un modelo con pocos datos?,Regularización / Bayes,,,M/V,C,Requiere método/tool de análisis
+deep,MP-10,"A12, E4",¿Cómo se evita el sobreajuste?,Train/test / CV,,,M,C,Requiere método/tool de análisis
+deep,MP-11,"A12, E4",¿Cómo se mide la incertidumbre de la predicción?,Quantile / ensemble,,,M,C,Requiere método/tool de análisis
+deep,MP-12,"D3, B6",¿Cómo se explica el modelo a un usuario no técnico?,SHAP / PDP,,,M/UI,C,Requiere método/tool de análisis
+deep,MP-13,"E4, A12",¿Cómo se monitorea el deterioro del modelo?,Drift monitoring,,,M/T,C,Requiere método/tool de análisis
+deep,MP-14,"A11, D2",¿Qué sesgos tiene el modelo?,Error analysis,,,M/V,C,Requiere método/tool de análisis
+deep,MP-15,"B1, B6",¿Qué decisión se puede tomar con la predicción?,Decision analysis,,,M/V,C,Requiere método/tool de análisis
+deep,OP-01,"C6, A9",¿Qué conjunto de sitios maximiza la generación renovable con restricciones de red y ambiente?,Programación entera,,,P/N/M/T,C,Requiere método/tool de análisis
+deep,OP-02,"B7, B4",¿Cómo asignar inspecciones limitadas para maximizar el riesgo cubierto?,Knapsack / set covering,,,D/P/M/T,C,Requiere método/tool de análisis
+deep,OP-03,"A1, B4",¿Cómo asignar agua entre usos con restricciones de derechos y disponibilidad?,Programación lineal,,,P/N/M/T,C,Requiere método/tool de análisis
+deep,OP-04,"C5, A7",¿Qué sitios de desalinización minimizan costo y impacto ambiental?,Multiobjetivo,,,P/N/M/T,C,Requiere método/tool de análisis
+deep,OP-05,"A7, B4",¿Qué áreas priorizar para conservación con presupuesto limitado?,Set cover,,,D/P/M/T,C,Requiere método/tool de análisis
+deep,OP-06,"A1, B5",¿Dónde instalar estaciones para maximizar la cobertura territorial?,Maximum coverage,,,D/M/T,C,Requiere método/tool de análisis
+deep,OP-07,"C7, F6",¿Qué proyectos seleccionar para un portafolio de inversión y riesgo?,Optimización de portafolio,,,N/M/T,C,Requiere método/tool de análisis
+deep,OP-08,"B1, B6",¿Cómo distribuir inversión pública entre comunas con brechas y presupuesto?,Programación lineal,,,P/N/M/T,C,Requiere método/tool de análisis
+deep,OP-09,"B1, C7",¿Cuál es la frontera de Pareto entre costo y beneficio?,Multiobjetivo,,,M/T,C,Requiere método/tool de análisis
+deep,OP-10,"A5, E4",¿Qué restricción es la más limitante del sistema?,Dual / shadow prices,,,M/T,C,Requiere método/tool de análisis
+deep,OP-11,"C5, B1",¿Qué pasa si se relaja una restricción?,Sensibilidad de restricciones,,,M/T,C,Requiere método/tool de análisis
+deep,OP-12,"A9, E4",¿Cómo se resuelve un problema con varios objetivos?,Weighted sum / epsilon,,,M/T,C,Requiere método/tool de análisis
+deep,OP-13,"E2, A5",¿Cómo se valida que la solución es factible?,Constraint check,,,M/T,C,Requiere método/tool de análisis
+deep,OP-14,"B1, E4",¿Cómo se explica el trade-off a un decisor?,Visualización,,,M/UI,C,Requiere método/tool de análisis
+deep,OP-15,"C6, B1",¿Qué solución es robusta a cambios de demanda?,Robust optimization,,,M/T,C,Requiere método/tool de análisis
+deep,SI-01,"B1, A5",¿Cómo cambia el ranking si el peso del agua aumenta 20%?,One-at-a-time,,,D/M,C,Requiere método/tool de análisis
+deep,SI-02,"A7, B7",¿Cómo cambia el mapa si el umbral de proximidad pasa de 5 a 10 km?,Barrido de umbral,,,D/M/T,C,Requiere método/tool de análisis
+deep,SI-03,"B1, A5",¿Qué comunas son robustas a distintos pesos?,Rank stability,,,D/M,C,Requiere método/tool de análisis
+deep,SI-04,"A3, B1",¿Cuál es el intervalo de confianza de la proyección?,Bootstrap / Monte Carlo,,,M,C,Requiere método/tool de análisis
+deep,SI-05,"A1, A12",¿Qué variables aportan más incertidumbre?,Sensibilidad global,,,M,C,Requiere método/tool de análisis
+deep,SI-06,"A5, E4",¿Cómo se propaga el error de los datos?,Monte Carlo,,,D/M,C,Requiere método/tool de análisis
+deep,SI-07,"E4, A5",¿Qué pasa si falta el 20% de los datos?,Imputación y sensibilidad,,,D/M,C,Requiere método/tool de análisis
+deep,SI-08,"A3, B1",¿Cómo cambia el resultado entre SSP2-4.5 y SSP5-8.5?,Escenarios,,,D/M,C,Requiere método/tool de análisis
+deep,SI-09,"B1, E4",¿Qué supuestos son más críticos?,Auditoría de supuestos,,,M/V,C,Requiere método/tool de análisis
+deep,SI-10,"D3, B6",¿Cómo se comunica la incertidumbre a un decisor?,Visualización,,,M/UI,C,Requiere método/tool de análisis
+deep,SI-11,"B1, B5",¿Qué decisión es robusta en todos los escenarios?,Minimax / robust,,,M,C,Requiere método/tool de análisis
+deep,SI-12,"A12, E4",¿Cómo se hace un Monte Carlo con estos datos?,Simulación,,,M,C,Requiere método/tool de análisis
+deep,SI-13,"A11, E4",¿Cómo se valida la sensibilidad?,Revisión experta,,,V,B,Requiere validación/interfaz
+deep,SI-14,"B1, B7",¿Qué umbral cambia la decisión?,Break-even,,,M,C,Requiere método/tool de análisis
+deep,SI-15,"B1, A5",¿Qué pasa si se usan pesos iguales?,Comparación,,,D/M,C,Requiere método/tool de análisis
+deep,CV-01,"A1, B4",¿Existe relación entre derechos de agua y disponibilidad hídrica?,Spearman / regresión,,,D/M,C,Requiere método/tool de análisis
+deep,CV-02,"A4, C1",¿La superficie frutal se correlaciona con el NDVI?,Regresión espacial,,,P/M,C,Requiere método/tool de análisis
+deep,CV-03,"A10, B5",¿Los incendios se correlacionan con días de calor?,Logística,,,D/M,C,Requiere método/tool de análisis
+deep,CV-04,"A7, C4",¿La presencia de relaves se correlaciona con áreas protegidas?,Point pattern,,,D/M,C,Requiere método/tool de análisis
+deep,CV-05,"A9, C6",¿El potencial renovable se correlaciona con la red de transmisión?,Correlación espacial,,,D/M,C,Requiere método/tool de análisis
+deep,CV-06,"A2, B7",¿La calidad del agua se correlaciona con las descargas?,Regresión,,,D/M,C,Requiere método/tool de análisis
+deep,CV-07,"A1, B1",¿Las comunas con más derechos tienen más escasez?,Comparación,,,D/M,C,Requiere método/tool de análisis
+deep,CV-08,"C5, B1",¿La inversión en desalación se correlaciona con estrés hídrico?,Regresión,,,D/M,C,Requiere método/tool de análisis
+deep,CV-09,"A7, D2",¿La superficie protegida se correlaciona con conflictos mineros?,Point pattern,,,D/M,C,Requiere método/tool de análisis
+deep,CV-10,"A6, A3",¿La temperatura se correlaciona con la altitud?,Regresión,,,D/N/M,C,Requiere método/tool de análisis
+deep,CV-11,"A5, A11",¿Cómo se mide la autocorrelación espacial?,Moran's I,,,D/M,C,Requiere método/tool de análisis
+deep,CV-12,"A11, D3",¿Correlación implica causalidad?,Inferencia causal,,,M/V,C,Requiere método/tool de análisis
+deep,CV-13,"A11, E4",¿Qué confusores pueden explicar la relación?,DAG / regresión,,,M/V,C,Requiere método/tool de análisis
+deep,CV-14,"A11, A5",¿Cómo se valida una correlación?,Holdout,,,D/M,C,Requiere método/tool de análisis
+deep,CV-15,"D3, E4",¿Qué correlación es espuria?,Detrend / control,,,D/M,C,Requiere método/tool de análisis
+deep,WI-01,"C5, A7, B1",¿Qué pasa si se instala una desaladora en la comuna X?,Scenario delta,,,P/N/M/T,C,Requiere método/tool de análisis
+deep,WI-02,"A4, C1, B1",¿Qué pasa si se duplica la superficie frutal?,Scenario,,,P/N/M/T,C,Requiere método/tool de análisis
+deep,WI-03,"A7, D2, B4",¿Qué pasa si se crea un área protegida?,Constraint scenario,,,D/M/T,C,Requiere método/tool de análisis
+deep,WI-04,"C6, A9, B1",¿Qué pasa si se construye una línea de transmisión?,Scenario,,,P/N/M/T,C,Requiere método/tool de análisis
+deep,WI-05,"C3, C4, B7",¿Qué pasa si se aprueba un proyecto minero?,Scenario,,,P/N/M/T,C,Requiere método/tool de análisis
+deep,WI-06,"A1, B4, D1",¿Qué pasa si se aplica un decreto de escasez?,Scenario,,,D/M/T,C,Requiere método/tool de análisis
+deep,WI-07,"B2, B6, A8",¿Qué pasa si la población crece 20%?,Scenario,,,N/M,C,Requiere método/tool de análisis
+deep,WI-08,"A9, C6, B1",¿Qué pasa si la demanda energética crece 30%?,Scenario,,,N/M,C,Requiere método/tool de análisis
+deep,WI-09,"A8, B3, C7",¿Qué pasa si se prohíbe la expansión urbana?,Scenario,,,D/M,C,Requiere método/tool de análisis
+deep,WI-10,"A3, B1, B5",¿Qué pasa si se cambia el escenario climático?,Scenario comparison,,,D/M,C,Requiere método/tool de análisis
+deep,WI-11,"A1, B4, C1",¿Qué pasa si se reasigna agua entre usos?,Scenario / LP,,,P/N/M/T,C,Requiere método/tool de análisis
+deep,WI-12,"B1, B6",¿Qué pasa si se reduce la inversión pública?,Scenario,,,N/M,C,Requiere método/tool de análisis
+deep,WI-13,"A4, C1, B4",¿Qué pasa si se implementan restricciones de riego?,Scenario,,,P/N/M,C,Requiere método/tool de análisis
+deep,WI-14,"A7, B4",¿Qué pasa si se prioriza la conservación?,Scenario,,,D/M,C,Requiere método/tool de análisis
+deep,WI-15,"B1, E4",¿Cómo se compara el escenario base con el escenario de intervención?,Difference-in-differences,,,N/M/V,C,Requiere método/tool de análisis
+deep,MG-01,Todos,¿Qué método usaste y por qué?,método,,,M,C,Requiere método/tool de análisis
+deep,MG-02,"B1, E4","¿Qué criterios, variables y pesos usaste?",método,,,M/UI,C,Requiere método/tool de análisis
+deep,MG-03,"B6, E4",¿Qué supuestos sostienen el resultado?,método,,,M/V,C,Requiere método/tool de análisis
+deep,MG-04,"E4, A5",¿Qué datos faltan y cómo afectan?,método,,,M/UI,C,Requiere método/tool de análisis
+deep,MG-05,"A11, E4",¿Cómo se valida el resultado?,método,,,M/V,C,Requiere método/tool de análisis
+deep,MG-06,"B1, A5",¿Cuál es la incertidumbre del resultado?,método,,,M/UI,C,Requiere método/tool de análisis
+deep,MG-07,"B1, A5",¿Puedo cambiar los pesos y ver el efecto?,método,,,M/T,C,Requiere método/tool de análisis
+deep,MG-08,"A11, E2",¿Puedo descargar el modelo y reproducirlo?,método,,,M/T,C,Requiere método/tool de análisis
+deep,MG-09,"E4, B6",¿Quién validó el método?,método,,,V,B,Requiere validación experta
+deep,MG-10,"E1, E4",¿Qué versión del modelo y de los datos se usó?,método,,,M/T,C,Requiere método/tool de análisis
+deep,MG-11,"E1, E4",¿Cómo se actualiza el análisis?,método,,,M/T,C,Requiere método/tool de análisis
+deep,MG-12,"D3, B6",¿Qué no mide este índice o modelo?,método,,,M/UI,C,Requiere método/tool de análisis
+deep,MG-13,"D3, B6",¿Cómo se comunica sin falsa precisión?,método,,,M/UI,C,Requiere método/tool de análisis
+deep,MG-14,"B1, E4",¿Qué decisión habilita y cuál no?,método,,,M/V,C,Requiere método/tool de análisis
+deep,MG-15,"B1, A5",¿El resultado es robusto a cambios razonables?,método,,,M,C,Requiere método/tool de análisis

@@ -2,9 +2,9 @@
 
 ## Contexto
 
-Plataforma Territorial Water Oriented Living Lab Atacama: WebGIS para la Región de Atacama, Chile. Archivos estáticos (sin build) + Vercel Functions para el chat IA + Supabase PostGIS + LLM OpenAI-compatible.
+Plataforma Territorial Water Oriented Living Lab Atacama: WebGIS para la Región de Atacama, Chile. Archivos estáticos (sin build) + servidor Node persistente en VPS + PostgreSQL/PostGIS/pgvector + Nginx + LLM OpenAI-compatible. El repo de producción es `vps` (`woll_atacama_vps`) y la instancia oficial es `https://visor.atacamawoll.cl/`.
 
-**Destino final (2026-11-10):** el despliegue definitivo es un **VPS propio** (Node persistente + PostgreSQL/PostGIS/pgvector + Nginx/Caddy + proxy persistente). **Vercel + Supabase son solo demo/staging**: Supabase alcanzó su límite de almacenamiento y Vercel Hobby no alcanza para producción. Las optimizaciones serverless (rate limit/caché/semáforo por instancia, `maxDuration` de Hobby, Supabase REST, CDN) son para la demo; no invertir en infraestructura específica de Vercel (Upstash/Redis, cron, colas) salvo que sea portable. Ver ADR 005 y Sprint 26.
+**VPS único (2026-12-07):** Vercel y Supabase quedaron **obsoletos**. No agregar features, endpoints, configuración ni optimizaciones para Vercel. Los adapters `api/*.js`, `vercel.json` y la documentación de demo se conservan como legado histórico, pero no se mantienen. Todo cambio se implementa y valida primero en el repo `vps` contra PostgreSQL/PostGIS/pgvector y Nginx. Ver ADR 005 y Sprint 26.
 
 **Antes de cambiar código, lee en este orden:**
 
@@ -27,6 +27,7 @@ Si el código contradice el CONTRACT, no decidas por tu cuenta: señálalo y dej
 | Qué sprint sigue o está activo | `docs/ROADMAP.md` |
 | Cómo hacer una tarea habitual | `docs/DEV_GUIDE.md` |
 | Por qué se tomó una decisión | `docs/DECISIONS/` |
+| Por qué el píxel Copernicus usa Statistical API y no WMS IDE | `docs/DECISIONS/028-valor-pixel-copernicus-statistical-api.md` |
 | Qué cambió y qué bugs se corrigieron | `docs/CHANGELOG.md` |
 | Retención de logs y datos operativos | `docs/RETENTION.md` |
 | Spec de un sprint | `docs/specs/` |
@@ -124,6 +125,7 @@ npm test            # node:test
 npm run catalog     # Genera chat.chat_catalog desde allTemasConfig.js
 npm run smoke:db    # Verifica conexión a la BD del driver activo
 npm run smoke:chat  # Smoke test end-to-end del orquestador (acepta una pregunta)
+npm run smoke:pixel # Verifica el valor numérico Copernicus de un punto (requiere credenciales)
 npm run eval:chat   # Golden set completo (equivale a run-golden-set.mjs --all)
 npm run ingest:dry  # Ingesta RAG: estima chunks/tokens/costo sin BD ni proveedor
 npm run ingest      # Ingesta RAG real (requiere RAG_DATABASE_URL + EMBEDDINGS_*)
@@ -217,6 +219,8 @@ PostGIS, no con el GeoJSON.
 **Capas WMS.** El servicio se declara en `wms_services.js`; en la dimensión, la capa usa `tipo: 'wms'` + `servicio: '<clave>'` (sin `url`). `cargarCapaIndividual` las detecta con `isWMSLayer()` y crea `L.tileLayer.wms` con `createWMSLayer()`. Los filtros por atributo no aplican en cliente (los gestiona el servidor).
 
 **Selector de fecha Copernicus.** La disponibilidad se consulta por mes al abrir el calendario (WFS), no al activar la capa; el historial llega a 2017-01-01 y las marcas son azules (las DGA siguen rojas).
+
+**Valor numérico del píxel.** Al hacer clic en una capa Copernicus, `js/utils/wmsFeatureInfo.js` pide `GET /api/wms-pixel-value?layer_id=&lat=&lon=&date=&buffer_m=10` y muestra el valor del indicador (media, mín, máx, desviación, píxeles) en la barra de información. No usa los RGB de `GetFeatureInfo`, que solo aporta escena, fecha y nubosidad. Las fórmulas viven en `INDEX_SPECS` (16 índices) de `server/copernicus/statistics.js`; el endpoint aplica rate limit por IP, caché en memoria (5 min, coordenada redondeada) y requiere `COPERNICUS_CLIENT_ID/SECRET`.
 
 **`capas` es el índice maestro del tema.** `grupos.<x>.capas` reutiliza subconjuntos por diseño; un duplicado entre `capas` y un grupo es legítimo. Solo es duplicado real dentro del mismo contenedor.
 

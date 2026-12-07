@@ -75,3 +75,6 @@ var/
 
 # Guía local de operación del VPS (no versionar: contiene IP, rutas y comandos)
 docs/ops/logs-vps.md
+
+# Guía local de secretos del VPS (no se versiona)
+docs/ops/secretos-vps.md
