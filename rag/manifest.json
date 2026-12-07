@@ -546,5 +546,840 @@
       "texto-bcn",
       "usos"
     ]
+  },
+  {
+    "file": "inbox/calidad-agua.pdf",
+    "slug": "calidad-agua",
+    "title": "NCh 1333. Requisito de Calidad del Agua para diferentes usos",
+    "source_url": "https://www.bcn.cl/catalogo/detalle_libro?bib=100363",
+    "publisher": "Biblioteca Nacional del Congreso",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "1987-01-01",
+    "copyright_cleared": true,
+    "tags": [
+      "agua",
+      "calidad",
+      "normas",
+      "usos",
+      "recreacion",
+      "estetica",
+      "contacto"
+    ]
+  },
+  {
+    "file": "inbox/legal/agricultura/catastros/catastro-fruticola-atacama-2005.pdf",
+    "slug": "catastro-fruticola-atacama-2005",
+    "title": "Catastro frutícola, principales resultados. III Región, septiembre 2005",
+    "source_url": "https://bibliotecadigital.odepa.gob.cl/items/96c4df6a-a81e-4f25-bb92-3df9ed9c4132",
+    "publisher": "ODEPA",
+    "license": "Documento público ODEPA; uso institucional con atribución.",
+    "language": "es",
+    "published_at": "2005-09-01",
+    "copyright_cleared": true,
+    "tags": [
+      "agricultura",
+      "catastro",
+      "atacama",
+      "2005",
+      "fruticultura",
+      "historico"
+    ]
+  },
+  {
+    "file": "inbox/legal/agricultura/catastros/compendio-estadistico-silvoagropecuario-1990-2004.pdf",
+    "slug": "compendio-estadistico-silvoagropecuario-1990-2004",
+    "title": "Compendio estadístico silvoagropecuario 1990-2004",
+    "source_url": "https://bibliotecadigital.odepa.gob.cl/items/33e66268-a016-460f-b729-f640482fa312",
+    "publisher": "ODEPA",
+    "license": "Documento público ODEPA; uso institucional con atribución.",
+    "language": "es",
+    "published_at": null,
+    "copyright_cleared": true,
+    "tags": [
+      "agricultura",
+      "estadisticas",
+      "compendio",
+      "1990-2004",
+      "historico"
+    ]
+  },
+  {
+    "file": "inbox/legal/agricultura/catastros/catastro-fruticola-atacama-2011.pdf",
+    "slug": "catastro-fruticola-atacama-2011",
+    "title": "Catastro frutícola, principales resultados. Región de Atacama, julio 2011",
+    "source_url": "https://bibliotecadigital.odepa.gob.cl/items/aaab22c3-02fd-448f-ba59-36a9838129c8",
+    "publisher": "ODEPA",
+    "license": "Documento público ODEPA; uso institucional con atribución.",
+    "language": "es",
+    "published_at": "2011-07-01",
+    "copyright_cleared": true,
+    "tags": [
+      "agricultura",
+      "catastro",
+      "atacama",
+      "2011",
+      "fruticultura",
+      "historico"
+    ]
+  },
+  {
+    "file": "inbox/legal/agricultura/catastros/catastro-fruticola-atacama-2015.pdf",
+    "slug": "catastro-fruticola-atacama-2015",
+    "title": "Catastro frutícola, principales resultados. Región de Atacama, julio 2015",
+    "source_url": "https://bibliotecadigital.odepa.gob.cl/items/1c7644e7-b205-4f4c-99c4-b3ed73585618",
+    "publisher": "ODEPA",
+    "license": "Documento público ODEPA; uso institucional con atribución.",
+    "language": "es",
+    "published_at": "2015-07-01",
+    "copyright_cleared": true,
+    "tags": [
+      "agricultura",
+      "catastro",
+      "atacama",
+      "2015",
+      "fruticultura",
+      "historico"
+    ]
+  },
+  {
+    "file": "inbox/legal/agricultura/catastros/catastro-fruticola-atacama-2021.pdf",
+    "slug": "catastro-fruticola-atacama-2021",
+    "title": "Catastro frutícola, principales resultados. Región de Atacama, septiembre 2021",
+    "source_url": "https://bibliotecadigital.odepa.gob.cl/items/95369c13-5699-404b-9a0c-5a1e1a77307d",
+    "publisher": "ODEPA",
+    "license": "Documento público ODEPA; uso institucional con atribución.",
+    "language": "es",
+    "published_at": "2021-09-01",
+    "copyright_cleared": true,
+    "tags": [
+      "agricultura",
+      "catastro",
+      "atacama",
+      "2021",
+      "fruticultura",
+      "historico"
+    ]
+  },
+  {
+    "file": "inbox/legal/agua/res-dga-4000-2023.pdf",
+    "slug": "res-dga-4000-2023",
+    "title": "Resolución Exenta N° 4.000 de 2023, manual de normas y procedimientos para la conservación y protección de recursos hídricos",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1200418",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2024-01-19",
+    "copyright_cleared": true,
+    "tags": [
+      "agua",
+      "bcn",
+      "conservacion",
+      "dga",
+      "manual",
+      "normativa",
+      "planificacion",
+      "recursos-hidricos"
+    ]
+  },
+  {
+    "file": "inbox/legal/agricultura/decreto-82-2010-suelos-aguas-humedales.pdf",
+    "slug": "decreto-82-2010-suelos-aguas-humedales",
+    "title": "Decreto N° 82 de 2010, reglamento de suelos, aguas y humedales",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1022943",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2011-02-11",
+    "copyright_cleared": true,
+    "tags": [
+      "agricultura",
+      "agua",
+      "bcn",
+      "bosque-nativo",
+      "humedales",
+      "normativa",
+      "ordenamiento",
+      "suelo"
+    ]
+  },
+  {
+    "file": "inbox/legal/agua/ley-19300-bases-medio-ambiente.pdf",
+    "slug": "ley-19300-bases-medio-ambiente",
+    "title": "Ley 19.300 sobre Bases Generales del Medio Ambiente",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=30667",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "1994-03-09",
+    "copyright_cleared": true,
+    "tags": [
+      "agua",
+      "ambiente",
+      "bcn",
+      "eia",
+      "glaciares",
+      "normativa"
+    ]
+  },
+  {
+    "file": "inbox/legal/agua/ds-40-2012-reglamento-seia.pdf",
+    "slug": "ds-40-2012-reglamento-seia",
+    "title": "D.S. N° 40 de 2012, Reglamento del Sistema de Evaluación de Impacto Ambiental",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1053563",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": null,
+    "copyright_cleared": true,
+    "tags": [
+      "agua",
+      "ambiente",
+      "bcn",
+      "glaciares",
+      "normativa",
+      "seia"
+    ]
+  },
+  {
+    "file": "inbox/legal/agua/ley-21455-cambio-climatico.pdf",
+    "slug": "ley-21455-cambio-climatico",
+    "title": "Ley 21.455, Ley Marco de Cambio Climático",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1177286",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2022-06-13",
+    "copyright_cleared": true,
+    "tags": [
+      "agua",
+      "bcn",
+      "cambio-climatico",
+      "glaciares",
+      "normativa",
+      "seguridad-hidrica"
+    ]
+  },
+  {
+    "file": "inbox/legal/agua/codigo-sanitario.pdf",
+    "slug": "codigo-sanitario",
+    "title": "Código Sanitario (DFL N° 725 de 1968, texto vigente)",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=5595",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "1968-01-31",
+    "copyright_cleared": true,
+    "tags": [
+      "agua",
+      "aguas-servidas",
+      "bcn",
+      "normativa",
+      "salud",
+      "sanitario"
+    ]
+  },
+  {
+    "file": "inbox/legal/agua/dfl-382-1988-servicios-sanitarios.pdf",
+    "slug": "dfl-382-1988-servicios-sanitarios",
+    "title": "DFL N° 382 de 1988, Ley General de Servicios Sanitarios",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=5545",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "1989-06-21",
+    "copyright_cleared": true,
+    "tags": [
+      "agua-potable",
+      "aguas-servidas",
+      "bcn",
+      "concesiones",
+      "normativa",
+      "sanitario"
+    ]
+  },
+  {
+    "file": "inbox/legal/agua/ds-735-1969-agua-consumo-humano.pdf",
+    "slug": "ds-735-1969-agua-consumo-humano",
+    "title": "D.S. N° 735 de 1969, Reglamento de los Servicios de Agua destinados al Consumo Humano",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=197226",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "1969-12-19",
+    "copyright_cleared": true,
+    "tags": [
+      "agua-potable",
+      "bcn",
+      "calidad",
+      "consumo-humano",
+      "normativa",
+      "sanitario"
+    ]
+  },
+  {
+    "file": "inbox/legal/agua/ley-21075-aguas-grises.pdf",
+    "slug": "ley-21075-aguas-grises",
+    "title": "Ley 21.075 regula la recolección, reutilización y disposición de aguas grises",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1115066",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2018-02-15",
+    "copyright_cleared": true,
+    "tags": [
+      "aguas-grises",
+      "aguas-servidas",
+      "bcn",
+      "normativa",
+      "reutilizacion",
+      "sanitario"
+    ]
+  },
+  {
+    "file": "inbox/legal/agua/ds-40-2022-aguas-grises.pdf",
+    "slug": "ds-40-2022-aguas-grises",
+    "title": "D.S. N° 40 de 2022, reglamento sobre condiciones sanitarias para la reutilización de aguas grises",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1203416",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2024-05-09",
+    "copyright_cleared": true,
+    "tags": [
+      "aguas-grises",
+      "bcn",
+      "normativa",
+      "reglamento",
+      "reutilizacion",
+      "sanitario"
+    ]
+  },
+  {
+    "file": "inbox/legal/agua/ds-50-2002-ridaa.pdf",
+    "slug": "ds-50-2002-ridaa",
+    "title": "D.S. N° 50 de 2002, Reglamento de Instalaciones Domiciliarias de Agua Potable y Alcantarillado (RIDAA)",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=207101",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2003-01-28",
+    "copyright_cleared": true,
+    "tags": [
+      "agua-potable",
+      "alcantarillado",
+      "bcn",
+      "instalaciones",
+      "normativa",
+      "sanitario"
+    ]
+  },
+  {
+    "file": "inbox/legal/agua/ds-4-2009-lodos-ptas.pdf",
+    "slug": "ds-4-2009-lodos-ptas",
+    "title": "D.S. N° 4 de 2009, Reglamento para el Manejo de Lodos generados en Plantas de Tratamiento de Aguas Servidas",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1007456",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2009-10-28",
+    "copyright_cleared": true,
+    "tags": [
+      "aguas-servidas",
+      "bcn",
+      "lodos",
+      "normativa",
+      "ptas",
+      "sanitario"
+    ]
+  },
+  {
+    "file": "inbox/legal/agua/ley-20998-servicios-sanitarios-rurales.pdf",
+    "slug": "ley-20998-servicios-sanitarios-rurales",
+    "title": "Ley 20.998 regula los servicios sanitarios rurales",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1100197",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2017-02-14",
+    "copyright_cleared": true,
+    "tags": [
+      "agua-potable",
+      "apr",
+      "bcn",
+      "normativa",
+      "rural",
+      "sanitario"
+    ]
+  },
+  {
+    "file": "inbox/legal/agricultura/dl-3557-1980-proteccion-agricola.pdf",
+    "slug": "dl-3557-1980-proteccion-agricola",
+    "title": "D.L. N° 3.557 de 1980, disposiciones sobre Protección Agrícola",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=7178",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "1981-02-09",
+    "copyright_cleared": true,
+    "tags": [
+      "agricultura",
+      "bcn",
+      "normativa",
+      "plaguicidas",
+      "sag",
+      "sanidad-vegetal"
+    ]
+  },
+  {
+    "file": "inbox/legal/agricultura/ley-18755-sag.pdf",
+    "slug": "ley-18755-sag",
+    "title": "Ley 18.755, establece normas sobre el Servicio Agrícola y Ganadero",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=30135",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "1989-01-07",
+    "copyright_cleared": true,
+    "tags": [
+      "agricultura",
+      "bcn",
+      "fiscalizacion",
+      "normativa",
+      "sag",
+      "sanidad-vegetal"
+    ]
+  },
+  {
+    "file": "inbox/legal/agricultura/res-1557-2014-autorizacion-plaguicidas.pdf",
+    "slug": "res-1557-2014-autorizacion-plaguicidas",
+    "title": "Resolución Exenta N° 1.557 de 2014, exigencias para la autorización de plaguicidas",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1060172",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2014-03-10",
+    "copyright_cleared": true,
+    "tags": [
+      "agricultura",
+      "autorizacion",
+      "bcn",
+      "normativa",
+      "plaguicidas",
+      "sag"
+    ]
+  },
+  {
+    "file": "inbox/legal/agricultura/res-243-2025-plaguicidas.pdf",
+    "slug": "res-243-2025-plaguicidas",
+    "title": "Resolución Exenta N° 243 de 2025, obligaciones para compraventa, almacenaje, manipulación y aplicación de plaguicidas de uso agrícola",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1210459",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2025-01-20",
+    "copyright_cleared": true,
+    "tags": [
+      "agricultura",
+      "aplicacion",
+      "bcn",
+      "cuaderno-de-campo",
+      "normativa",
+      "plaguicidas",
+      "sag"
+    ]
+  },
+  {
+    "file": "inbox/legal/agricultura/res-7093-2025-plaguicidas-refundido.pdf",
+    "slug": "res-7093-2025-plaguicidas-refundido",
+    "title": "Resolución Exenta N° 7.093 de 2025, modifica la Resolución 243/2025 y aprueba texto refundido sobre plaguicidas de uso agrícola",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1216755",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2025-09-16",
+    "copyright_cleared": true,
+    "tags": [
+      "agricultura",
+      "almacenaje",
+      "aplicacion",
+      "bcn",
+      "normativa",
+      "plaguicidas",
+      "refundido",
+      "sag"
+    ]
+  },
+  {
+    "file": "inbox/legal/agricultura/ley-21349-fertilizantes.pdf",
+    "slug": "ley-21349-fertilizantes",
+    "title": "Ley 21.349, normas sobre composición, etiquetado y comercialización de fertilizantes y bioestimulantes",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1162023",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": null,
+    "copyright_cleared": true,
+    "tags": [
+      "agricultura",
+      "bcn",
+      "bioestimulantes",
+      "fertilizantes",
+      "insumos",
+      "normativa"
+    ]
+  },
+  {
+    "file": "inbox/legal/agricultura/ley-20089-organicos.pdf",
+    "slug": "ley-20089-organicos",
+    "title": "Ley 20.089, crea el Sistema Nacional de Certificación de Productos Orgánicos Agrícolas",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=246460",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2006-01-17",
+    "copyright_cleared": true,
+    "tags": [
+      "agricultura",
+      "bcn",
+      "certificacion",
+      "normativa",
+      "organico",
+      "sag"
+    ]
+  },
+  {
+    "file": "inbox/legal/agricultura/ds-3-2016-reglamento-organicos.pdf",
+    "slug": "ds-3-2016-reglamento-organicos",
+    "title": "D.S. N° 3 de 2016, reglamento de la Ley 20.089 sobre productos orgánicos agrícolas",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1097610",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2017-06-05",
+    "copyright_cleared": true,
+    "tags": [
+      "agricultura",
+      "bcn",
+      "certificacion",
+      "normativa",
+      "organico",
+      "reglamento"
+    ]
+  },
+  {
+    "file": "inbox/legal/agricultura/dl-1764-1977-semillas.pdf",
+    "slug": "dl-1764-1977-semillas",
+    "title": "D.L. N° 1.764 de 1977, normas para la investigación, producción y comercio de semillas",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=6733",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "1977-04-30",
+    "copyright_cleared": true,
+    "tags": [
+      "agricultura",
+      "bcn",
+      "normativa",
+      "sag",
+      "semillas",
+      "viveros"
+    ]
+  },
+  {
+    "file": "inbox/legal/agricultura/decreto-188-1978-reglamento-semillas.pdf",
+    "slug": "decreto-188-1978-reglamento-semillas",
+    "title": "Decreto N° 188 de 1978, reglamento general del D.L. 1.764 sobre semillas",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=10674",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "1978-08-23",
+    "copyright_cleared": true,
+    "tags": [
+      "agricultura",
+      "bcn",
+      "normativa",
+      "reglamento",
+      "sag",
+      "semillas"
+    ]
+  },
+  {
+    "file": "inbox/legal/agricultura/decreto-195-1980-semillas-frutales.pdf",
+    "slug": "decreto-195-1980-semillas-frutales",
+    "title": "Decreto N° 195 de 1980, reglamento del D.L. 1.764 para semillas y plantas frutales",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=10789",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "1980-06-26",
+    "copyright_cleared": true,
+    "tags": [
+      "agricultura",
+      "bcn",
+      "frutales",
+      "normativa",
+      "semillas",
+      "viveros"
+    ]
+  },
+  {
+    "file": "inbox/legal/agricultura/ley-19342-obtentores.pdf",
+    "slug": "ley-19342-obtentores",
+    "title": "Ley 19.342, regula los derechos de los obtentores de variedades vegetales",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=30709",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "1994-11-03",
+    "copyright_cleared": true,
+    "tags": [
+      "agricultura",
+      "bcn",
+      "normativa",
+      "propiedad-intelectual",
+      "semillas",
+      "variedades"
+    ]
+  },
+  {
+    "file": "inbox/legal/agricultura/res-981-2015-viveros.pdf",
+    "slug": "res-981-2015-viveros",
+    "title": "Resolución Exenta N° 981, establece normas para viveros y depósitos de plantas",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1023157",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": null,
+    "copyright_cleared": true,
+    "tags": [
+      "agricultura",
+      "bcn",
+      "normativa",
+      "plantas",
+      "sag",
+      "viveros"
+    ]
+  },
+  {
+    "file": "inbox/legal/agricultura/ley-20412-suelos.pdf",
+    "slug": "ley-20412-suelos",
+    "title": "Ley 20.412, sistema de incentivos para la sustentabilidad agroambiental de los suelos agropecuarios",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1010857",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": null,
+    "copyright_cleared": true,
+    "tags": [
+      "agricultura",
+      "bcn",
+      "normativa",
+      "sirsd",
+      "suelo",
+      "sustentabilidad"
+    ]
+  },
+  {
+    "file": "inbox/legal/agricultura/ds-51-2011-reglamento-sirsd.pdf",
+    "slug": "ds-51-2011-reglamento-sirsd",
+    "title": "D.S. N° 51 de 2011, reglamento de la Ley 20.412 sobre suelos agropecuarios",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1038989",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2012-04-14",
+    "copyright_cleared": true,
+    "tags": [
+      "agricultura",
+      "bcn",
+      "normativa",
+      "reglamento",
+      "sirsd",
+      "suelo"
+    ]
+  },
+  {
+    "file": "inbox/legal/agricultura/ley-18450-fomento-riego.pdf",
+    "slug": "ley-18450-fomento-riego",
+    "title": "Ley 18.450, fomento de la inversión privada en obras de riego y drenaje",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=29855",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": null,
+    "copyright_cleared": true,
+    "tags": [
+      "agricultura",
+      "bcn",
+      "cnr",
+      "drenaje",
+      "normativa",
+      "riego"
+    ]
+  },
+  {
+    "file": "inbox/legal/agricultura/res-7550-2021-trazabilidad-frutas.pdf",
+    "slug": "res-7550-2021-trazabilidad-frutas",
+    "title": "Resolución Exenta N° 7.550 de 2021, sistema de control oficial de inocuidad en la cadena agroalimentaria de productos hortofrutícolas primarios de exportación",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1169394",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2021-12-03",
+    "copyright_cleared": true,
+    "tags": [
+      "agricultura",
+      "bcn",
+      "exportacion",
+      "inocuidad",
+      "normativa",
+      "sag",
+      "trazabilidad"
+    ]
+  },
+  {
+    "file": "inbox/legal/agricultura/ds-977-1996-reglamento-sanitario-alimentos.pdf",
+    "slug": "ds-977-1996-reglamento-sanitario-alimentos",
+    "title": "D.S. N° 977 de 1996, Reglamento Sanitario de los Alimentos",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=71271",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "1997-05-13",
+    "copyright_cleared": true,
+    "tags": [
+      "agricultura",
+      "alimentos",
+      "bcn",
+      "exportacion",
+      "inocuidad",
+      "normativa"
+    ]
+  },
+  {
+    "file": "inbox/legal/agricultura/decreto-602-1977-exportacion-frutas.pdf",
+    "slug": "decreto-602-1977-exportacion-frutas",
+    "title": "Decreto N° 602 de 1977, reglamento de exigencias de calidad y requisitos para la exportación de frutas y hortalizas frescas",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1112192",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "1977-12-29",
+    "copyright_cleared": true,
+    "tags": [
+      "agricultura",
+      "bcn",
+      "calidad",
+      "exportacion",
+      "frutas",
+      "hortalizas",
+      "normativa",
+      "sag"
+    ]
+  },
+  {
+    "file": "inbox/legal/agricultura/res-6590-2009-certificacion-fitosanitaria.pdf",
+    "slug": "res-6590-2009-certificacion-fitosanitaria",
+    "title": "Resolución Exenta N° 6.590 de 2009, sistema de certificación fitosanitaria de exportación",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1007544",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2009-11-02",
+    "copyright_cleared": true,
+    "tags": [
+      "agricultura",
+      "bcn",
+      "centros-de-transferencia",
+      "certificacion-fitosanitaria",
+      "exportacion",
+      "normativa",
+      "plantas",
+      "sag"
+    ]
+  },
+  {
+    "file": "inbox/legal/agricultura/res-292-1997-certificacion-fitosanitaria.pdf",
+    "slug": "res-292-1997-certificacion-fitosanitaria",
+    "title": "Resolución Exenta N° 292 de 1997, normas para la certificación fitosanitaria de productos de exportación",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=60838",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "1997-02-08",
+    "copyright_cleared": true,
+    "tags": [
+      "agricultura",
+      "bcn",
+      "certificacion-fitosanitaria",
+      "exportacion",
+      "normativa",
+      "sag"
+    ]
+  },
+  {
+    "file": "inbox/legal/agricultura/res-892-2020-lmr-plaguicidas.pdf",
+    "slug": "res-892-2020-lmr-plaguicidas",
+    "title": "Resolución Exenta N° 892 de 2020, límites máximos de residuos de plaguicidas en alimentos",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1152226",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2020-11-28",
+    "copyright_cleared": true,
+    "tags": [
+      "agricultura",
+      "bcn",
+      "exportacion",
+      "inocuidad",
+      "lmr",
+      "normativa",
+      "plaguicidas",
+      "residuos"
+    ]
+  },
+  {
+    "file": "inbox/legal/agricultura/decreto-118-2015-haccp.pdf",
+    "slug": "decreto-118-2015-haccp",
+    "title": "Decreto Exento N° 118 de 2015, norma técnica N° 174 sobre HACCP en establecimientos de alimentos",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1078180",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2015-06-08",
+    "copyright_cleared": true,
+    "tags": [
+      "agricultura",
+      "almacenamiento",
+      "bcn",
+      "exportacion",
+      "haccp",
+      "inocuidad",
+      "normativa",
+      "plantas"
+    ]
+  },
+  {
+    "file": "inbox/legal/agricultura/res-1636-2014-aseguramiento-calidad.pdf",
+    "slug": "res-1636-2014-aseguramiento-calidad",
+    "title": "Resolución Exenta N° 1.636 de 2014, exigencias al sistema de aseguramiento de calidad en la cadena alimentaria",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1062781",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2014-05-29",
+    "copyright_cleared": true,
+    "tags": [
+      "agricultura",
+      "almacenamiento",
+      "bcn",
+      "calidad",
+      "exportacion",
+      "inocuidad",
+      "normativa",
+      "plantas"
+    ]
   }
 ]
