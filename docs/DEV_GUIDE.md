@@ -1216,10 +1216,14 @@ El panel no siembra solo: si `admin.dimensions` está vacía, la sección
   - **Dimensión:** tema principal.
   - **Grupo / subdimensión:** bloque dentro del tema.
   - **Subgrupo:** bloque anidado.
-  - **Dimensión general:** nivel superior; una capa puede repetirse en grupos.
+  - **Nivel general del tema:** nivel superior; una capa puede repetirse en grupos.
+- El panel apila las secciones en una columna: lista de dimensiones, detalle de
+  la dimensión, grupos, subgrupos y capas. El formulario **Ubicar una capa** está
+  siempre visible en el detalle; en un grupo abierto, **Ubicar capa aquí**
+  preselecciona ese grupo como destino.
 - Para ubicar una capa: seleccionar la dimensión → **Ubicar una capa en esta
-  dimensión** → elegir capa y destino (general, grupo o subgrupo) → **Asignar
-  capa**.
+  dimensión** → elegir capa y destino (nivel general, grupo o subgrupo) →
+  **Asignar capa**.
 - Los cambios se guardan en la taxonomía, pero el sidebar no cambia hasta
   **Publicar snapshot**. Si la validación falla, el snapshot anterior sigue
   activo.

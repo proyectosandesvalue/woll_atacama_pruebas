@@ -671,9 +671,6 @@ async function loadTaxonomy({ silent = false } = {}) {
     ) {
       state.taxonomy.selectedDimensionId = null;
     }
-    if (!state.taxonomy.selectedDimensionId && data.dimensions.length > 0) {
-      state.taxonomy.selectedDimensionId = data.dimensions[0].id;
-    }
     if (
       state.taxonomy.selectedGroupId &&
       !data.groups.some(
@@ -684,12 +681,27 @@ async function loadTaxonomy({ silent = false } = {}) {
     }
 
     renderTaxonomy(data);
-    if (!silent) setStatus("");
+    if (!silent) {
+      if (data.dimensions.length === 0) {
+        setStatus(
+          "La taxonomía normalizada está vacía. Si el visor ya tiene capas, ejecuta el seed desde el snapshot activo (DEV_GUIDE → Taxonomía) y pulsa Actualizar."
+        );
+      } else {
+        setStatus("");
+      }
+    }
   } catch (err) {
     setStatus(`No se pudo cargar la taxonomía: ${err.message}`, "error");
   } finally {
     state.taxonomy.loading = false;
   }
+}
+
+function taxState(active, onLabel = "Activo", offLabel = "Inactivo") {
+  return el("span", {
+    className: active ? "tax-state is-on" : "tax-state",
+    text: active ? onLabel : offLabel,
+  });
 }
 
 function taxActionButton(label, action, id) {
@@ -724,29 +736,42 @@ function renderTaxDimensions(dimensions) {
   const empty = $("#taxDimensionsEmpty");
   const fragment = document.createDocumentFragment();
 
+  const data = state.taxonomy.data;
   for (const dimension of dimensions) {
     const selected = Number(dimension.id) === Number(state.taxonomy.selectedDimensionId);
+    const groups = taxGroupRows(dimension.id);
+    const subgroupCount = groups.reduce(
+      (total, group) => total + taxSubgroupRows(group.id).length,
+      0
+    );
+    const layerCount = (data?.placements || []).filter(
+      (item) => Number(item.dimension_id) === Number(dimension.id)
+    ).length;
     const rows = [];
-    rows.push(el("td", {}, [el("code", { text: dimension.key })]));
-    rows.push(el("td", { className: "layer-name", text: dimension.nombre }));
-    rows.push(el("td", { text: dimension.orden }));
-    rows.push(el("td", {}, [
-      el("span", {
-        className: dimension.activo ? "badge badge-ok" : "badge",
-        text: dimension.activo ? "activa" : "inactiva",
-      }),
-    ]));
-    rows.push(el("td", {}, [
-      el("div", { className: "row-actions" }, [
-        el("button", {
-          className: "btn btn-secondary btn-mini",
-          text: selected ? "Seleccionada" : "Abrir",
-          attrs: { type: "button", "data-tax-action": "select-dimension", "data-id": dimension.id },
-        }),
-        taxActionButton("Editar", "edit-dimension", dimension.id),
-        taxDeleteButton("dimension", dimension.id),
-      ]),
-    ]));
+    rows.push(
+      el("td", {}, [
+        el("strong", { className: "tax-name", text: dimension.nombre }),
+        el("code", { className: "tax-key", text: dimension.key }),
+      ])
+    );
+    rows.push(el("td", { className: "tax-num", text: String(groups.length) }));
+    rows.push(el("td", { className: "tax-num", text: String(subgroupCount) }));
+    rows.push(el("td", { className: "tax-num", text: String(layerCount) }));
+    rows.push(el("td", { className: "tax-num", text: String(dimension.orden) }));
+    rows.push(el("td", {}, [taxState(dimension.activo, "Activa", "Inactiva")]));
+    rows.push(
+      el("td", {}, [
+        el("div", { className: "row-actions tax-actions" }, [
+          el("button", {
+            className: "btn btn-secondary btn-mini",
+            text: selected ? "Abierta" : "Abrir",
+            attrs: { type: "button", "data-tax-action": "select-dimension", "data-id": dimension.id },
+          }),
+          taxActionButton("Editar", "edit-dimension", dimension.id),
+          taxDeleteButton("dimension", dimension.id),
+        ]),
+      ])
+    );
     const tr = el("tr", { className: selected ? "is-selected" : "" }, rows);
     fragment.appendChild(tr);
   }
@@ -782,7 +807,7 @@ function renderTaxAssignDestinations(dimension) {
   const current = select.value;
   const options = [
     el("option", {
-      text: "Dimensión general (nivel superior)",
+      text: "Nivel general del tema (sin grupo)",
       attrs: { value: "master" },
     }),
   ];
@@ -823,6 +848,19 @@ function renderTaxDetail() {
     : `${dimension.nombre} · ${dimension.key}`;
 
   const groups = taxGroupRows(dimension.id);
+  const subgroupCount = groups.reduce(
+    (total, group) => total + taxSubgroupRows(group.id).length,
+    0
+  );
+  const layerCount = (state.taxonomy.data.placements || []).filter(
+    (item) => Number(item.dimension_id) === Number(dimension.id)
+  ).length;
+  const meta = $("#taxDimensionMeta");
+  if (meta) {
+    meta.textContent =
+      `${dimension.key} · ${groups.length} grupos · ` +
+      `${subgroupCount} subgrupos · ${layerCount} asignaciones`;
+  }
   renderTaxAssignDestinations(dimension);
   if (
     state.taxonomy.selectedGroupId &&
@@ -841,21 +879,19 @@ function renderTaxDetail() {
     );
     fragment.appendChild(
       el("tr", { className: selected ? "is-selected" : "" }, [
-        el("td", {}, [el("code", { text: group.key })]),
-        el("td", { className: "layer-name", text: group.nombre }),
-        el("td", { text: group.orden }),
         el("td", {}, [
-          el("span", {
-            className: group.activo ? "badge badge-ok" : "badge",
-            text: group.activo ? "activo" : "inactivo",
-          }),
-          el("small", { className: "item-meta", text: ` · ${subgroups.length} subgrupos · ${placements.length} capas` }),
+          el("strong", { className: "tax-name", text: group.nombre }),
+          el("code", { className: "tax-key", text: group.key }),
         ]),
+        el("td", { className: "tax-num", text: String(subgroups.length) }),
+        el("td", { className: "tax-num", text: String(placements.length) }),
+        el("td", { className: "tax-num", text: String(group.orden) }),
+        el("td", {}, [taxState(group.activo, "Activo", "Inactivo")]),
         el("td", {}, [
-          el("div", { className: "row-actions" }, [
+          el("div", { className: "row-actions tax-actions" }, [
             el("button", {
               className: "btn btn-secondary btn-mini",
-              text: selected ? "Seleccionado" : "Abrir",
+              text: selected ? "Abierto" : "Abrir",
               attrs: { type: "button", "data-tax-action": "select-group", "data-id": group.id },
             }),
             taxActionButton("Editar", "edit-group", group.id),
@@ -891,17 +927,14 @@ function renderTaxGroupDetail() {
   for (const subgroup of subgroups) {
     fragment.appendChild(
       el("tr", {}, [
-        el("td", {}, [el("code", { text: subgroup.key })]),
-        el("td", { className: "layer-name", text: subgroup.nombre }),
-        el("td", { text: subgroup.orden }),
         el("td", {}, [
-          el("span", {
-            className: subgroup.activo ? "badge badge-ok" : "badge",
-            text: subgroup.activo ? "activo" : "inactivo",
-          }),
+          el("strong", { className: "tax-name", text: subgroup.nombre }),
+          el("code", { className: "tax-key", text: subgroup.key }),
         ]),
+        el("td", { className: "tax-num", text: String(subgroup.orden) }),
+        el("td", {}, [taxState(subgroup.activo, "Activo", "Inactivo")]),
         el("td", {}, [
-          el("div", { className: "row-actions" }, [
+          el("div", { className: "row-actions tax-actions" }, [
             taxActionButton("Editar", "edit-subgroup", subgroup.id),
             taxDeleteButton("subgroup", subgroup.id),
           ]),
@@ -924,15 +957,23 @@ function renderTaxGroupDetail() {
     );
     placementFragment.appendChild(
       el("tr", {}, [
-        el("td", { className: "layer-name", text: placement.layer_nombre || placement.layer_key }),
-        el("td", { text: subgroup ? subgroup.nombre : "Grupo directo" }),
-        el("td", { text: placement.orden }),
         el("td", {}, [
-          el("button", {
-            className: "btn btn-secondary btn-mini",
-            text: "Quitar",
-            attrs: { type: "button", "data-tax-placement": placement.id },
+          el("strong", {
+            className: "tax-name",
+            text: placement.layer_nombre || placement.layer_key,
           }),
+          el("code", { className: "tax-key", text: placement.layer_key }),
+        ]),
+        el("td", { text: subgroup ? subgroup.nombre : "Grupo directo" }),
+        el("td", { className: "tax-num", text: String(placement.orden) }),
+        el("td", {}, [
+          el("div", { className: "row-actions tax-actions" }, [
+            el("button", {
+              className: "btn btn-secondary btn-mini",
+              text: "Quitar",
+              attrs: { type: "button", "data-tax-placement": placement.id },
+            }),
+          ]),
         ]),
       ])
     );
@@ -953,14 +994,22 @@ function renderTaxMaster(dimension) {
   for (const placement of placements) {
     fragment.appendChild(
       el("tr", {}, [
-        el("td", { className: "layer-name", text: placement.layer_nombre || placement.layer_key }),
-        el("td", { text: placement.orden }),
         el("td", {}, [
-          el("button", {
-            className: "btn btn-secondary btn-mini",
-            text: "Quitar",
-            attrs: { type: "button", "data-tax-placement": placement.id },
+          el("strong", {
+            className: "tax-name",
+            text: placement.layer_nombre || placement.layer_key,
           }),
+          el("code", { className: "tax-key", text: placement.layer_key }),
+        ]),
+        el("td", { className: "tax-num", text: String(placement.orden) }),
+        el("td", {}, [
+          el("div", { className: "row-actions tax-actions" }, [
+            el("button", {
+              className: "btn btn-secondary btn-mini",
+              text: "Quitar",
+              attrs: { type: "button", "data-tax-placement": placement.id },
+            }),
+          ]),
         ]),
       ])
     );
@@ -1144,7 +1193,7 @@ async function saveTaxAssignment(event) {
       orden: Number.parseInt($("#taxAssignOrder").value, 10) || 0,
     });
     taxSetStatus("Capa ubicada. Publica el snapshot para verla en el sidebar.");
-    setDrawerOpen("taxAssignDrawer", false, { focus: false });
+    $("#taxAssignForm")?.reset();
     await loadTaxonomy({ silent: true });
   } catch (err) {
     taxSetStatus(err.message, "error");
@@ -4352,7 +4401,27 @@ function bindEvents() {
   $("#taxDimensionClose")?.addEventListener("click", () => {
     state.taxonomy.selectedDimensionId = null;
     state.taxonomy.selectedGroupId = null;
+    taxSetStatus("");
+    renderTaxonomy(state.taxonomy.data);
+    $("#taxDimensionsTitle")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  $("#taxGroupClose")?.addEventListener("click", () => {
+    state.taxonomy.selectedGroupId = null;
+    taxSetStatus("");
     renderTaxDetail();
+  });
+
+  $("#taxGroupAssign")?.addEventListener("click", () => {
+    const group = taxGroup();
+    const destination = $("#taxAssignDestination");
+    if (!group || !destination) return;
+    const value = `group:${group.id}`;
+    if ([...destination.options].some((option) => option.value === value)) {
+      destination.value = value;
+    }
+    $("#taxAssignForm")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    $("#taxAssignLayer")?.focus();
   });
 
   $("#taxDimensionsBody")?.addEventListener("click", (event) => {
@@ -4368,6 +4437,9 @@ function bindEvents() {
       state.taxonomy.selectedDimensionId = id;
       state.taxonomy.selectedGroupId = null;
       renderTaxonomy(state.taxonomy.data);
+      requestAnimationFrame(() => {
+        $("#taxDimensionDetail")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
     } else if (action.dataset.taxAction === "edit-dimension") {
       editTaxDimension(id);
     }
@@ -4385,6 +4457,9 @@ function bindEvents() {
     if (action.dataset.taxAction === "select-group") {
       state.taxonomy.selectedGroupId = id;
       renderTaxDetail();
+      requestAnimationFrame(() => {
+        $("#taxGroupDetail")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
     } else if (action.dataset.taxAction === "edit-group") {
       editTaxGroup(id);
     }

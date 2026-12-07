@@ -60,3 +60,26 @@ test("el CSS mantiene el drawer y elimina el scroll horizontal del header", () =
   assert.match(CSS, /\.admin-shell\.nav-open \.admin-nav/);
   assert.match(CSS, /\.nav-item\.is-active::before/);
 });
+
+test("la taxonomía se apila en una columna y usa tablas legibles", () => {
+  assert.match(HTML, /<section class="tax-list" aria-labelledby="taxDimensionsTitle">/);
+  assert.match(HTML, /<section id="taxDimensionDetail" class="tax-detail" hidden/);
+  assert.ok(
+    !/\.tax-layout\s*\{[^}]*grid-template-columns:\s*minmax\(340px/.test(CSS),
+    "la taxonomía no debe volver al layout de dos columnas"
+  );
+  assert.match(CSS, /\.tax-table \.tax-num\s*\{[^}]*text-align:\s*center/);
+  assert.match(CSS, /\.tax-actions \[data-tax-delete\]:hover/);
+  assert.ok(!HTML.includes("tax-guide"), "el banner fijo debe ser una ayuda contextual");
+  for (const id of [
+    "dimensions",
+    "assign",
+    "groups",
+    "subgroups",
+    "group-layers",
+    "master",
+  ]) {
+    assert.match(HTML, new RegExp(`data-help="help-tax-${id}"`));
+    assert.match(HTML, new RegExp(`id="help-tax-${id}"`));
+  }
+});
