@@ -107,7 +107,7 @@
 | 48 | CRUD de configuración del chat | ✅ local (prompts, settings, mensajes, unavailable y golden; tools read-only) | alta | 8-10h | 40-D.2, 45 |
 | 49 | Publicador de ráster precalculado | ✅ local (publicación, API, visor y tests; VPS/carga pendientes) | media | 10-12h | 08-G, 26-D, 47; 41 |
 | 50 | Demanda no satisfecha | ✅ done (2026-11-19) | media | 12-16h | 40-D.2, 40-E |
-| 51 | Analítica de uso y decisiones | 🔶 local (A-E ✅; VPS/GeoIP pendientes) | media-alta | 28h | 26, 31, 32, 50 |
+| 51 | Analítica de uso y decisiones | ✅ done (2026-12-07) | media-alta | 28h | 26, 31, 32, 50 |
 
 **Leyenda de estados:**
 - ✅ `done` — Completado y en producción.
@@ -1309,7 +1309,7 @@ preguntas pendientes para triage operativo.
 
 ### Sprint 51 — Analítica de uso y decisiones
 
-**Estado**: 🔶 local (51-A a 51-E implementados; falta GeoIP y activación en VPS) · **Prioridad**: media-alta · **Duración**: 28h · **Dependencias**: 26, 31, 32, 50
+**Estado**: ✅ done (local y VPS, 2026-12-07) · **Prioridad**: media-alta · **Duración**: 28h · **Dependencias**: 26, 31, 32, 50
 **Spec**: `docs/specs/51-analitica-uso/00-spec-madre.md`
 **ADR**: `docs/DECISIONS/029-analitica-first-party-privacidad.md`
 
@@ -1344,10 +1344,13 @@ agregados owner-only.
 - **CA-7** La purga elimina eventos de más de 90 días y el dry-run solo cuenta.
 - **CA-8** `ANALYTICS_ENABLED=0` no inserta eventos y no rompe el visor/chat.
 
-**Resultados locales:** migración, captura, API, vista, CSV, retención y
-privacidad implementados; atribución DB-IP en la vista. `npm test` 833 casos
-(821 pasan, 12 omitidos, 0 fallos) y lint 0 errores. Pendiente: descargar la
-base GeoIP en el VPS, configurar `ANALYTICS_SALT` y activar el flag.
+**Resultados:** migración, captura, API, vista, CSV, retención y privacidad
+implementados; atribución DB-IP en la vista. `npm test` 833 casos (821 pasan,
+12 omitidos, 0 fallos) y lint 0 errores. En el VPS se aplicó la migración `083`,
+se descargó DB-IP Lite City, se configuró `ANALYTICS_SALT` y se activó el flag;
+el pageview real insertó país/región/ciudad, el evento de chat registró tools y
+latencia, y `/api/admin/analytics` responde `401` sin sesión. El release detectó
+y corrigió el `ON CONFLICT` del evento de chat antes del cierre.
 
 ---
 
@@ -1356,12 +1359,13 @@ base GeoIP en el VPS, configurar `ANALYTICS_SALT` y activar el flag.
 Bitácora cronológica descendente. Se actualiza al cierre de cada sesión.
 
 ### 2026-12-07
-- ✅ **Sprint 51 implementado localmente (analítica):** migración `083`,
-  pageviews first-party sin cookies, eventos de chat sin pregunta, GeoIP local
-  DB-IP Lite con fallback a headers, API owner-only con supresión de celdas
-  pequeñas y vista **Sistema → Métricas** con Chart.js y CSV. Retención de 90
-  días y privacidad actualizadas; ADR 029. Pendiente: base GeoIP, sal y flag en
-  el VPS.
+- ✅ **Sprint 51 cerrado (analítica):** migración `083`, pageviews first-party
+  sin cookies, eventos de chat sin pregunta, GeoIP local DB-IP Lite con
+  fallback a headers, API owner-only con supresión de celdas pequeñas y vista
+  **Sistema → Métricas** con Chart.js y CSV. Retención de 90 días y privacidad
+  actualizadas; ADR 029. En el VPS: base GeoIP de 120 MB, sal propia, flag
+  activo, pageview real con país/región/ciudad y evento de chat con tools y
+  latencia. Release `6dcdd81` OK.
 - ✅ **Píxel Copernicus verificado en producción VPS:** `GET
   /api/wms-pixel-value` responde `200` en
   `https://visor.atacamawoll.cl/api/wms-pixel-value`. NDVI en

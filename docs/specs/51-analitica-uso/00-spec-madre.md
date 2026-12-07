@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | **Sprint (ROADMAP)** | 51 |
-| **Estado de la spec** | EN EJECUCIÓN (local ✅; VPS pendiente) |
+| **Estado de la spec** | CERRADA |
 | **Tamaño** | Grande (28 h) |
 | **Dependencias** | 26 (VPS), 31 (logs/observabilidad), 31-D (feedback), 32 (privacidad), 50 (demanda) |
 | **Última revisión** | 2026-12-07 |
@@ -110,7 +110,7 @@ Atacama no alcanza, se cambia a MaxMind GeoLite2 City con cuenta gratuita y
 | 51-B | Captura de pageviews y eventos de chat | 6 | 51-A | Flag off; endpoint 204 | `51-B-captura-pageviews-chat.md` | CERRADA (local) |
 | 51-C | API de agregados y RBAC | 6 | 51-B | Endpoint off; vista oculta | `51-C-api-agregados-rbac.md` | CERRADA (local) |
 | 51-D | Vista Métricas, filtros y CSV | 6 | 51-C | Ocultar vista | `51-D-vista-metricas-csv.md` | CERRADA (local) |
-| 51-E | Privacidad, retención, docs y VPS | 4 | 51-D | Flag off; purga | `51-E-privacidad-retencion-vps.md` | EN EJECUCIÓN (VPS) |
+| 51-E | Privacidad, retención, docs y VPS | 4 | 51-D | Flag off; purga | `51-E-privacidad-retencion-vps.md` | CERRADA |
 
 Cada tramo deja el sistema funcionando y desplegable. El primero crea el
 esqueleto; el resto ensancha sin romper la captura.
@@ -195,12 +195,15 @@ texto de preguntas”.
 
 ## 14. Cierre
 
-- Fecha de cierre local: 2026-12-07. VPS: pendiente de activación.
+- Fecha de cierre: 2026-12-07 (local y VPS).
 - Horas reales por tramo: 51-A ~2 h, 51-B ~4 h, 51-C ~5 h, 51-D ~6 h,
-  51-E ~3 h (local).
+  51-E ~4 h.
 - Desvíos y lecciones: la épica se ejecutó completa en una sesión; DB-IP Lite
-  evitó cuenta y credenciales. La captura queda apagada hasta cargar la base
-  GeoIP y la sal en el VPS. El CSV se resolvió en el cliente para no agregar un
-  endpoint de exportación.
-- Pendiente para cerrar la spec: desplegar, activar y verificar el checklist de
-  51-E §3.
+  evitó cuenta y credenciales. La captura se activó en el VPS con la base
+  GeoIP local y una sal propia. El CSV se resolvió en el cliente para no
+  agregar un endpoint de exportación. El release detectó un `ON CONFLICT`
+  incompatible con el índice único parcial; se corrigió con
+  `ON CONFLICT DO NOTHING` antes del cierre.
+- Verificación VPS: migración `083` aplicada, pageview `204` con inserción real,
+  GeoIP CL/región/ciudad, evento de chat con tools/latencia, `/api/admin/analytics`
+  sin sesión `401` y purga dry-run sin errores.

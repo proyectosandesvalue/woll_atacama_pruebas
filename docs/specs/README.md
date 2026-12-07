@@ -36,7 +36,7 @@
 | [45-panel-admin-operaciones](45-panel-admin-operaciones/00-spec-madre.md) | 45-48 | Grande | EN EJECUCIÓN (47-C/VPS pendientes) |
 | [49-publicador-raster](49-publicador-raster.md) | 49 | Mediano | CERRADA (local) |
 | [50-demanda-no-satisfecha](50-demanda-no-satisfecha.md) | 50 | Mediano | CERRADA |
-| [51-analitica-uso](51-analitica-uso/00-spec-madre.md) | 51 | Grande | EN EJECUCIÓN (local ✅; VPS pendiente) |
+| [51-analitica-uso](51-analitica-uso/00-spec-madre.md) | 51 | Grande | CERRADA |
 | 22-alineacion-documentacion | 22 | Pequeño | PARCIAL (A-F; ajustes) |
 
 ## Reglas

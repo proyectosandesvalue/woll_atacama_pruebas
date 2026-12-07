@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | **Sprint (ROADMAP)** | 51-E |
-| **Estado de la spec** | EN EJECUCIÓN (local; VPS pendiente) |
+| **Estado de la spec** | CERRADA |
 | **Tamaño** | Corto (4 h) |
 | **Dependencias** | 51-D, 26 (VPS), 32 (privacidad) |
 | **Última revisión** | 2026-12-07 |
@@ -81,8 +81,12 @@ GeoIP, feature flag y checklist de activación en el VPS.
 
 ## 6. Cierre
 
-- Horas reales: ~3 h locales; VPS pendiente.
+- Fecha: 2026-12-07 (local y VPS).
+- Horas reales: ~4 h.
 - Desvíos: DB-IP Lite se eligió por ser gratuita y sin cuenta; MaxMind queda
-  como alternativa si la cobertura de ciudad no alcanza.
+  como alternativa si la cobertura de ciudad no alcanza. El smoke del chat
+  necesitó 120 s por la latencia eventual del proveedor LLM.
 - Lecciones: la captura debe quedar apagada por defecto y activarse solo con
   sal, base GeoIP y flag; así una instalación nueva no envía datos sin querer.
+  El `ON CONFLICT` debía ser sin objetivo por el índice único parcial; se
+  corrigió antes de cerrar.
