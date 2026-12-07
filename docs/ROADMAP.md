@@ -1365,7 +1365,8 @@ Bitácora cronológica descendente. Se actualiza al cierre de cada sesión.
   **Sistema → Métricas** con Chart.js y CSV. Retención de 90 días y privacidad
   actualizadas; ADR 029. En el VPS: base GeoIP de 120 MB, sal propia, flag
   activo, pageview real con país/región/ciudad y evento de chat con tools y
-  latencia. Release `6dcdd81` OK.
+  latencia. Release `6dcdd81` OK. Se activó `woll-retention.timer` (04:15 UTC)
+  para purgar chat, auditoría y analítica dentro del contenedor `api`.
 - ✅ **Píxel Copernicus verificado en producción VPS:** `GET
   /api/wms-pixel-value` responde `200` en
   `https://visor.atacamawoll.cl/api/wms-pixel-value`. NDVI en

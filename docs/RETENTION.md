@@ -149,14 +149,17 @@ usar un timer de systemd o cron:
 ```ini
 # /etc/systemd/system/woll-retention.service
 [Unit]
-Description=Purga de retención WoLL
-After=network.target
+Description=Purga de retención WoLL (chat, auditoría y analítica)
+After=network.target docker.service
+Requires=docker.service
 
 [Service]
 Type=oneshot
-WorkingDirectory=/opt/woll
-EnvironmentFile=/opt/woll/.env
-ExecStart=/usr/bin/npm run retention:run
+User=deploy
+WorkingDirectory=/srv/woll
+ExecStart=/srv/woll/deploy/vps/compose.sh exec -T api node scripts/retention.mjs
+StandardOutput=journal
+StandardError=journal
 ```
 
 ```ini
@@ -175,6 +178,11 @@ WantedBy=timers.target
 
 Antes de activar el timer, correr `--dry-run` y revisar el resultado. La primera
 ejecución en producción debe hacerse con conteos y ventana de mantenimiento.
+
+En el VPS, `woll-retention.timer` está activo desde el 2026-12-07 y ejecuta la
+purga dentro del contenedor `api` (no requiere Node en el host). Una ejecución
+manual de prueba con `sudo systemctl start woll-retention.service` devolvió
+`exit 0` y los conteos de chat, auditoría y analítica sin errores.
 
 ## 4. Qué no se guarda
 
