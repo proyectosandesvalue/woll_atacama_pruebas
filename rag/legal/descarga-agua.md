@@ -67,7 +67,7 @@
 - [ ] **D.S. N° 90 de 2000, RILes a aguas marinas y continentales superficiales** — ID `182637` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=182637) — `ds-90-2000-riles.pdf`
 - [ ] **D.S. N° 46 de 2002, RILes a aguas subterráneas** — ID `206883` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=206883) — `ds-46-2002-riles-subterraneas.pdf`
 - [ ] **D.S. N° 143 de 2009, calidad primaria aguas continentales para recreación** — ID `288386` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=288386) — `ds-143-2009-calidad-aguas-continentales.pdf`
-- [ ] **D.S. N° 144 de 2009, calidad primaria aguas marinas para recreación** — ID por resolver — [Buscar en BCN](https://www.google.com/search?q=site%3Abcn.cl%2Fleychile+D.S.+N%C2%B0+144+de+2009+calidad+primaria+aguas+marinas) — `ds-144-2009-calidad-aguas-marinas.pdf`
+- [ ] **D.S. N° 144 de 2009, calidad primaria aguas marinas para recreación** — ID `1001042` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=1001042) — `ds-144-2009-calidad-aguas-marinas.pdf`
 - [ ] **D.S. N° 145 de 2009, calidad primaria para sedimentos** — ID por resolver — [Buscar en BCN](https://www.google.com/search?q=site%3Abcn.cl%2Fleychile+D.S.+N%C2%B0+145+de+2009+calidad+primaria+sedimentos) — `ds-145-2009-sedimentos.pdf`
 - [ ] **D.S. N° 146 de 2009, calidad primaria para la biota** — ID por resolver — [Buscar en BCN](https://www.google.com/search?q=site%3Abcn.cl%2Fleychile+D.S.+N%C2%B0+146+de+2009+calidad+primaria+biota) — `ds-146-2009-biota.pdf`
 
@@ -77,6 +77,10 @@
 
 > No existe una ley específica de glaciares vigente. La protección se cubre
 > con el Código de Aguas, la Ley 21.435, la Ley 19.300 y el Reglamento del SEIA.
+
+### Planificación y conservación
+
+- [ ] **Resolución Exenta N° 4.000 de 2023, manual de normas y procedimientos para la conservación y protección de recursos hídricos** — ID `1200418` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=1200418) — `res-dga-4000-2023.pdf`
 
 ### Ambiental / SEIA
 
@@ -96,7 +100,7 @@
 - [ ] **D.S. N° 40 de 2022, condiciones sanitarias para reutilización de aguas grises** — ID `1203416` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=1203416) — `ds-40-2022-aguas-grises.pdf`
 - [ ] **D.S. N° 50 de 2002, RIDAA** — ID `207101` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=207101) — `ds-50-2002-ridaa.pdf`
 - [ ] **D.S. N° 4 de 2009, manejo de lodos de plantas de tratamiento de aguas servidas** — ID `1007456` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=1007456) — `ds-4-2009-lodos-ptas.pdf`
-- [ ] **Ley 20.998, servicios sanitarios rurales** — ID por resolver — [Buscar en BCN](https://www.google.com/search?q=site%3Abcn.cl%2Fleychile+Ley+20.998+servicios+sanitarios+rurales) — `ley-20998-servicios-sanitarios-rurales.pdf`
+- [ ] **Ley 20.998, servicios sanitarios rurales** — ID `1100197` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=1100197) — `ley-20998-servicios-sanitarios-rurales.pdf`
 - [ ] **D.S. N° 50 de 2020, reglamento de la Ley 20.998 sobre servicios sanitarios rurales** — ID `1150724` — [BCN](https://www.bcn.cl/leychile/navegar?idNorma=1150724) — `ds-50-2020-reglamento-servicios-sanitarios-rurales.pdf`
 
 ## Cómo cargarlas al programa
