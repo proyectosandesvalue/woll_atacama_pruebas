@@ -20,6 +20,7 @@ test("Métricas existe en el menú y es solo para owner", () => {
     /class="nav-item" type="button" data-view="metrics" data-requires="owner"/
   );
   assert.ok(metricsView, "falta la vista view-metrics");
+  assert.match(metricsView, /class="metrics metrics-strip"/);
   assert.match(metricsView, /id="metricsChart"/);
   assert.match(metricsView, /id="metricsCountriesBody"/);
   assert.match(metricsView, /id="metricsCitiesBody"/);
@@ -44,7 +45,10 @@ test("la API y la UI exponen las métricas sin filas crudas", () => {
     assert.match(MAIN, new RegExp(`function ${fn}\\(`), `falta ${fn}`);
   }
   assert.match(CSS, /\.metrics-chart-wrap\s*\{/);
+  assert.match(CSS, /\.metrics\.metrics-strip\s*\{/);
   assert.match(CSS, /\.metrics-tables\s*\{/);
+  assert.match(MAIN, /const type = compact \? "bar" : "line"/);
+  assert.match(MAIN, /pointRadius: 3/);
   assert.ok(!metricsView.includes("visitor_hash"));
   assert.ok(!metricsView.includes("question\""), "no debe mostrar preguntas crudas");
 });

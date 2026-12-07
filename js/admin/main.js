@@ -3747,40 +3747,64 @@ function renderMetricsChart(data) {
   const grid = styles.getPropertyValue("--border-subtle").trim() || "rgba(0,0,0,.08)";
   const series = data.series || {};
   const labels = Array.isArray(series.labels) ? series.labels : [];
+  const single = labels.length === 1;
+  const compact = labels.length <= 14;
+  const type = compact ? "bar" : "line";
+
+  const dataset = (label, values, color) =>
+    compact
+      ? {
+          label,
+          data: values || [],
+          backgroundColor: color,
+          borderRadius: 4,
+          maxBarThickness: 34,
+          barPercentage: 0.72,
+          categoryPercentage: 0.68,
+        }
+      : {
+          label,
+          data: values || [],
+          borderColor: color,
+          backgroundColor: color,
+          pointBackgroundColor: color,
+          pointBorderColor: color,
+          borderWidth: 2,
+          pointRadius: 3,
+          pointHoverRadius: 5,
+          tension: 0.25,
+          fill: false,
+          spanGaps: true,
+        };
+
+  const chartLabels = single
+    ? ["Páginas", "Visitantes", "Consultas"]
+    : labels;
+  const chartDatasets = single
+    ? [
+        {
+          label: labels[0],
+          data: [
+            series.pageviews?.[0] ?? 0,
+            series.visitors?.[0] ?? 0,
+            series.chats?.[0] ?? 0,
+          ],
+          backgroundColor: [brand, accent, "#2e7d32"],
+          borderRadius: 4,
+          maxBarThickness: 54,
+        },
+      ]
+    : [
+        dataset("Páginas", series.pageviews, brand),
+        dataset("Visitantes", series.visitors, accent),
+        dataset("Consultas", series.chats, "#2e7d32"),
+      ];
 
   state.metrics.chart = new window.Chart(canvas.getContext("2d"), {
-    type: "line",
+    type,
     data: {
-      labels,
-      datasets: [
-        {
-          label: "Páginas",
-          data: series.pageviews || [],
-          borderColor: brand,
-          backgroundColor: brand,
-          borderWidth: 2,
-          pointRadius: 0,
-          tension: 0.3,
-        },
-        {
-          label: "Visitantes",
-          data: series.visitors || [],
-          borderColor: accent,
-          backgroundColor: accent,
-          borderWidth: 2,
-          pointRadius: 0,
-          tension: 0.3,
-        },
-        {
-          label: "Consultas",
-          data: series.chats || [],
-          borderColor: "#2e7d32",
-          backgroundColor: "#2e7d32",
-          borderWidth: 2,
-          pointRadius: 0,
-          tension: 0.3,
-        },
-      ],
+      labels: chartLabels,
+      datasets: chartDatasets,
     },
     options: {
       responsive: true,
@@ -3788,12 +3812,34 @@ function renderMetricsChart(data) {
       animation: false,
       interaction: { mode: "index", intersect: false },
       plugins: {
-        legend: { position: "bottom", labels: { color: text } },
+        title: {
+          display: single,
+          text: labels[0],
+          color: text,
+          padding: { bottom: 10 },
+          font: { size: 12, weight: "600" },
+        },
+        legend: {
+          display: !single,
+          position: "bottom",
+          labels: {
+            color: text,
+            usePointStyle: true,
+            boxWidth: 8,
+            boxHeight: 8,
+            padding: 16,
+          },
+        },
+        tooltip: {
+          padding: 10,
+          cornerRadius: 8,
+          displayColors: true,
+        },
       },
       scales: {
         x: {
           ticks: { color: text, maxRotation: 0, autoSkip: true },
-          grid: { color: grid },
+          grid: { display: false },
         },
         y: {
           beginAtZero: true,

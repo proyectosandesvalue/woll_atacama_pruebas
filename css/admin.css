@@ -1306,6 +1306,46 @@ details.prompt[open] summary::before { content: "−"; }
 
 /* ── Métricas (Sprint 51) ──────────────────────────────── */
 
+.metrics.metrics-strip {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.metrics-strip .metric {
+  display: flex;
+  min-height: 108px;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 13px 14px;
+}
+
+.metrics-strip .metric-label {
+  font-size: 0.61rem;
+  letter-spacing: 0.08em;
+}
+
+.metrics-strip .metric-value {
+  margin: 5px 0 1px;
+  font-size: 1.6rem;
+}
+
+.metrics-strip .metric-value-sm {
+  font-size: 1.05rem;
+}
+
+.metrics-strip .metric small {
+  font-size: 0.66rem;
+  line-height: 1.25;
+}
+
+@media (max-width: 1200px) {
+  .metrics.metrics-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 700px) {
+  .metrics.metrics-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 .metrics-range {
   width: auto;
   min-width: 170px;
@@ -1314,8 +1354,8 @@ details.prompt[open] summary::before { content: "−"; }
 
 .metrics-chart-wrap {
   position: relative;
-  height: 320px;
-  padding: 16px 20px 20px;
+  height: 300px;
+  padding: 12px 20px 18px;
 }
 
 .metrics-chart-wrap canvas {
