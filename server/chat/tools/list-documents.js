@@ -4,6 +4,10 @@
  * Devuelve solo metadatos de los documentos `ready`: título, editor, fecha,
  * páginas, chunks y tags. No devuelve contenido ni permite SQL del usuario.
  *
+ * Sin caché: cada llamada consulta el estado actual de `rag.documents`. Un
+ * documento nuevo aparece cuando pasa a `ready`; uno despublicado
+ * (`superseded`) desaparece.
+ *
  * Sirve para preguntas del tipo "¿qué información tienes cargada?",
  * "¿qué normas puedes consultar?" o "¿tienes documentos de calidad de aguas?".
  */

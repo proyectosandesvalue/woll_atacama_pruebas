@@ -147,8 +147,10 @@ registrarse en `server/chat/tools/index.js` y tener un caso explícito en
 | Efecto | Solo lectura de metadatos de `rag.documents`; no devuelve contenido |
 
 Devuelve `total`, `returned`, `documents[]` (slug, título, editor, fecha,
-páginas, chunks y tags) y `by_tag`. Sirve para que el usuario sepa qué corpus
-tiene cargado el chat sin revisar el panel:
+páginas, chunks y tags) y `by_tag`. **No tiene caché:** cada llamada consulta
+`rag.documents` en el momento. Un documento nuevo aparece cuando pasa a
+`ready`; uno despublicado (`superseded`) desaparece. Sirve para que el usuario
+sepa qué corpus tiene cargado el chat sin revisar el panel:
 
 - “¿Qué información tienes?”
 - “¿Qué normas puedes consultar?”

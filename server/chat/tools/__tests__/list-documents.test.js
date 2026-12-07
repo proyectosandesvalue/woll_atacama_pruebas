@@ -83,6 +83,44 @@ test("aplica límite y filtro por tag", async () => {
   assert.deepEqual(captured, [5, "agua"]);
 });
 
+test("refleja altas y bajas del corpus sin caché", async () => {
+  const first = {
+    slug: "doc-1",
+    title: "Documento 1",
+    publisher: "BCN",
+    published_at: "2024-01-01",
+    page_count: 1,
+    tags: ["agua"],
+    chunks: 1,
+    total_docs: 1,
+  };
+  const second = {
+    ...first,
+    slug: "doc-2",
+    title: "Documento 2",
+    total_docs: 2,
+  };
+
+  let rows = [first];
+  const db = {
+    async query() {
+      return rows;
+    },
+  };
+
+  const one = await runListDocuments({}, { driver: "postgres", db });
+  assert.equal(one.total, 1);
+
+  rows = [{ ...first, total_docs: 2 }, second];
+  const two = await runListDocuments({}, { driver: "postgres", db });
+  assert.equal(two.total, 2);
+
+  rows = [];
+  const none = await runListDocuments({}, { driver: "postgres", db });
+  assert.equal(none.total, 0);
+  assert.deepEqual(none.documents, []);
+});
+
 test("un error de BD se degrada a fuente_no_disponible", async () => {
   const db = {
     async query() {
