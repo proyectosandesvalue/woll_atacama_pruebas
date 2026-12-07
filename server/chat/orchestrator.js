@@ -16,6 +16,7 @@ import { buildSystemPrompt } from "./prompts.js";
 import { buildChartsFromHistory } from "./charts.js";
 import { compact, buildGeojsonLayersFromCtx, buildEvidence } from "./evidence.js";
 import { maybeFetchFeaturesForStyle } from "./post-process.js";
+import { formatReply } from "./format-reply.js";
 import { getCatalog } from "./catalog.js";
 import { getDB } from "../db/pool.js";
 import { getDocumentSettings } from "../rag/settings.js";
@@ -312,7 +313,7 @@ async function finish(reply, ctx, messages, userText = "", timing = null) {
   });
 
   return {
-    reply: String(reply || "").trim() || "Sin respuesta.",
+    reply: formatReply(reply) || "Sin respuesta.",
     charts: buildChartsFromHistory(messages),
     geojson: geojsonLayers.length > 0 ? geojsonLayers[0].geojson : null,
     geojson_meta: geojsonLayers.length > 0

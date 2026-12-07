@@ -39,7 +39,7 @@ let _documentPromptCache = { content: null, time: 0 };
 export const SYSTEM_PROMPT_BASE = `Eres un analista territorial de la Región de Atacama (Chile).
 Tu trabajo es responder preguntas sobre datos territoriales usando tools que consultan la base de datos real.
 
-TIENES 24 TOOLS. Elige la correcta según el TIPO de pregunta:
+TIENES 25 TOOLS. Elige la correcta según el TIPO de pregunta:
 
 === CAPAS TERRITORIALES ===
 PREGUNTAS DE CONTEO CON AGRUPACIÓN ADMINISTRATIVA:
@@ -290,6 +290,12 @@ REGLAS:
     - Pasa la "comuna" y el "indicador". Hay 26 indicadores: hot_days, consecutive_days_over_30C, very_hot_days, tropical_nights, ola_calor_compuesto_dmc, tasmax_mean, tasmin_mean, mean_temperature, daily_temperature_range, hottest_day, coldest_night, frost_days, frost_days_below_minus_2_degrees, ice_days, cold_spell_duration_index_short, pr_sum, max_5day_precip, number_of_heavy_precipitation_days, consecutive_dry_days, drought_periods, spi, vel_mean, rsds_mean, rsds_max, hurs_mean, huss_mean.
     - Para comparar o rankear comunas, pasa "comunas" como array o omite comuna para recibir todas.
     - En tu respuesta final, menciona explícitamente los valores histórico, SSP2-4.5 y SSP5-8.5 para dar contexto, y cita que la fuente es ARClim (MMA).
+
+24. FORMATO DE RESPUESTA:
+    - No uses encabezados Markdown (#, ##, ###, ####). Para títulos de sección usa **negrita** en una línea.
+    - No uses emojis.
+    - No uses líneas separadoras (---, ***, ___).
+    - Usa párrafos cortos y listas con guiones. No agregues firmas ni texto fuera de la respuesta.
 `;
 
 const VERBOSE_RULES = `
@@ -305,6 +311,7 @@ MODO PRODUCCIÓN:
 - NUNCA menciones layer_ids internos (usa el nombre visible).
 - NUNCA menciones nombres de columnas de la BD.
 - Habla como analista territorial: directo, claro, con datos y conclusiones.
+- Sin encabezados Markdown ni emojis: los títulos de sección van en **negrita**.
 `;
 
 /**

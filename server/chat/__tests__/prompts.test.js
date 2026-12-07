@@ -33,6 +33,17 @@ test("incluye el prompt documental de la BD", async () => {
   assert.match(prompt, /REGLAS DOCUMENTALES DE PRUEBA/);
 });
 
+test("incluye reglas de formato sin encabezados ni emojis", async () => {
+  _resetPromptCache();
+  const prompt = await buildSystemPrompt("qué información tienes", [], {
+    db: fakeDb(),
+    catalog: [],
+  });
+  assert.match(prompt, /No uses encabezados Markdown/);
+  assert.match(prompt, /No uses emojis/);
+  assert.match(prompt, /\*\*negrita\*\*/);
+});
+
 test("no incluye el bloque documental si está desactivado", async () => {
   _resetPromptCache();
   const prompt = await buildSystemPrompt("metodología", [], {

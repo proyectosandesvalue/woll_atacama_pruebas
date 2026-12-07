@@ -176,10 +176,17 @@ panel, con fallback hardcodeado `DOCUMENT_RULES`. Reglas mínimas:
 - Precedencia: BD estructurada > API oficial > RAG > conocimiento general.
 - En preguntas mixtas: primero la tool de datos, luego el documento; mostrar
   ambas fuentes y explicar si hay diferencias.
+- Formato: sin encabezados Markdown (`#`, `##`, `###`), sin emojis y sin
+  separadores (`---`); los títulos de sección van en **negrita**.
 
 `buildSystemPrompt()` carga `chat.documents` con caché de 5 min y lo agrega al
 prompt base solo si `chat.documents.enabled` es `true` (default). Si la BD no
 responde, usa el fallback hardcodeado (INV-5).
+
+El orquestador aplica `formatReply()` a la respuesta final: convierte los
+encabezados Markdown a negrita, elimina emojis y separadores horizontales y
+respeta los bloques de código. El frontend solo renderiza **negrita**, listas y
+tablas; un `###` se vería como texto literal.
 
 ### 4.4. Evidencia y respuesta
 
