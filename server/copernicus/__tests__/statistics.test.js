@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import {
   INDEX_SPECS,
   buildStatisticsBody,
+  getAccessToken,
   getStatistics,
   normalizeStatisticsResponse,
   _resetTokenCache,
@@ -221,6 +222,28 @@ test("normalizeStatisticsResponse descarta intervalos sin píxeles", () => {
   assert.equal(out.series.length, 1);
   assert.equal(out.mean, 0.5);
   assert.equal(out.sampleCount, 20);
+});
+
+test("getAccessToken acepta CLIENT_ID/CLIENT_SECRET por compatibilidad", async () => {
+  _resetTokenCache();
+  const calls = [];
+  const fetchImpl = async (url, opts) => {
+    calls.push({ url: String(url), opts });
+    return {
+      ok: true,
+      json: async () => ({ access_token: "legacy-token", expires_in: 3600 }),
+    };
+  };
+
+  const token = await getAccessToken({
+    env: { CLIENT_ID: "legacy", CLIENT_SECRET: "legacy-secret" },
+    fetchImpl,
+    now: 1000,
+  });
+
+  assert.equal(token, "legacy-token");
+  assert.equal(calls.length, 1);
+  assert.match(String(calls[0].opts.body), /client_id=legacy/);
 });
 
 test("getStatistics pide token y consulta Statistical API", async () => {

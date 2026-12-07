@@ -6,8 +6,8 @@
  * cachea en memoria hasta 60 s antes de expirar.
  *
  * Variables:
- *   COPERNICUS_CLIENT_ID
- *   COPERNICUS_CLIENT_SECRET
+ *   COPERNICUS_CLIENT_ID (o CLIENT_ID por compatibilidad)
+ *   COPERNICUS_CLIENT_SECRET (o CLIENT_SECRET por compatibilidad)
  *
  * No se llama desde el frontend. El chat la usa server-side.
  */
@@ -21,11 +21,11 @@ const TOKEN_SAFETY_MS = 60_000;
 let _tokenCache = { token: null, expiresAt: 0 };
 
 function requireCredentials(env) {
-  const clientId = env.COPERNICUS_CLIENT_ID;
-  const clientSecret = env.COPERNICUS_CLIENT_SECRET;
+  const clientId = env.COPERNICUS_CLIENT_ID || env.CLIENT_ID;
+  const clientSecret = env.COPERNICUS_CLIENT_SECRET || env.CLIENT_SECRET;
   if (!clientId || !clientSecret) {
     throw new Error(
-      "Falta COPERNICUS_CLIENT_ID o COPERNICUS_CLIENT_SECRET en el servidor."
+      "Falta COPERNICUS_CLIENT_ID/CLIENT_ID o COPERNICUS_CLIENT_SECRET/CLIENT_SECRET en el servidor."
     );
   }
   return { clientId, clientSecret };

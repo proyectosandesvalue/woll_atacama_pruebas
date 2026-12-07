@@ -11,7 +11,8 @@
  *   npm run smoke:pixel -- --date 2025-01-15
  *   npm run smoke:pixel -- --json
  *
- * Requiere COPERNICUS_CLIENT_ID y COPERNICUS_CLIENT_SECRET.
+ * Requiere COPERNICUS_CLIENT_ID/COPERNICUS_CLIENT_SECRET o, por
+ * compatibilidad, CLIENT_ID/CLIENT_SECRET.
  * Sale con código 0 si hay valor numérico; != 0 si falta configuración,
  * no hay dato o falla la API.
  */
@@ -48,12 +49,13 @@ for (let i = 0; i < args.length; i += 1) {
   }
 }
 
-if (
-  !process.env.COPERNICUS_CLIENT_ID ||
-  !process.env.COPERNICUS_CLIENT_SECRET
-) {
+const clientId =
+  process.env.COPERNICUS_CLIENT_ID || process.env.CLIENT_ID;
+const clientSecret =
+  process.env.COPERNICUS_CLIENT_SECRET || process.env.CLIENT_SECRET;
+if (!clientId || !clientSecret) {
   console.error(
-    "✗ Faltan COPERNICUS_CLIENT_ID y/o COPERNICUS_CLIENT_SECRET en el entorno."
+    "✗ Faltan COPERNICUS_CLIENT_ID/CLIENT_ID y/o COPERNICUS_CLIENT_SECRET/CLIENT_SECRET en el entorno."
   );
   console.error(
     "  Agrégalas en .env.staging y corre: npm run smoke:pixel"
