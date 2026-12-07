@@ -1,7 +1,7 @@
 # ROADMAP.md — Plan de sprints
 
 > **Fuente de verdad del roadmap.** Se actualiza al inicio y al cierre de cada sesión de trabajo.
-> Última actualización: 2026-12-04.
+> Última actualización: 2026-12-07.
 >
 > **Infraestructura (2026-11-10):** el destino final es un **VPS propio** (Node persistente + PostgreSQL/PostGIS/pgvector + Nginx/Caddy + proxy persistente). **Vercel + Supabase son solo demo/staging**: Supabase alcanzó su límite de almacenamiento y Vercel Hobby no alcanza para producción. Las optimizaciones serverless son para la demo; no invertir en Upstash/Redis/cron para Vercel salvo que sea portable. **Sprint 26 es la prioridad de producción.** Ver ADR 005.
 > **Disparador de migración:** la creación de la **imagen Docker de PostgreSQL (PostGIS + pgvector)** marca el inicio de la migración. Desde ese commit, el entorno de desarrollo es Docker Compose/VPS, Vercel + Supabase quedan congelados para demo, y todo cambio debe funcionar primero en la imagen local y luego replicarse en el servidor.
@@ -84,6 +84,7 @@
 | 24 | Decisiones y alcance de entrega | ⏳ pending | alta | 5-6h | — |
 | 25 | Calidad del chat: latencia y evaluación | ✅ done | alta | 16h | 23 |
 | 26 | Plataforma propia (Postgres + Docker + proxy) | 🔶 parcial (VPS operativo: 26-A/B/C/D/E/G/J ✅; 26-M fases 1-2 ✅; 26-F/I pendientes; 26-K diferido) | alta | 42-46h | 23, 24 |
+| 26-M.5 | Gestión de usuarios del panel | 🔶 local (API + UI; VPS pendiente) | alta | 14h | 26-M |
 | 27 | CI/CD y entrega versionada | 🔶 parcial (CI ✅; deploy SSH ✅; faltan secretos/primera corrida) | alta | 7-8h | 26-D |
 | 28 | Seguridad del frontend y dependencias | 🔶 parcial (dependencias 0, CSP, XSS y vendorización ✅; ZAP/capa base pendientes) | alta | 9-10h | 26-D |
 | 29 | Datos y gobierno de capas | ⏳ pending | media | 10-12h | 26-E |
@@ -106,6 +107,7 @@
 | 48 | CRUD de configuración del chat | ✅ local (prompts, settings, mensajes, unavailable y golden; tools read-only) | alta | 8-10h | 40-D.2, 45 |
 | 49 | Publicador de ráster precalculado | ✅ local (publicación, API, visor y tests; VPS/carga pendientes) | media | 10-12h | 08-G, 26-D, 47; 41 |
 | 50 | Demanda no satisfecha | ✅ done (2026-11-19) | media | 12-16h | 40-D.2, 40-E |
+| 51 | Analítica de uso y decisiones | 🔶 local (A-E ✅; VPS/GeoIP pendientes) | media-alta | 28h | 26, 31, 32, 50 |
 
 **Leyenda de estados:**
 - ✅ `done` — Completado y en producción.
@@ -1305,9 +1307,81 @@ preguntas pendientes para triage operativo.
 
 ---
 
+### Sprint 51 — Analítica de uso y decisiones
+
+**Estado**: 🔶 local (51-A a 51-E implementados; falta GeoIP y activación en VPS) · **Prioridad**: media-alta · **Duración**: 28h · **Dependencias**: 26, 31, 32, 50
+**Spec**: `docs/specs/51-analitica-uso/00-spec-madre.md`
+**ADR**: `docs/DECISIONS/029-analitica-first-party-privacidad.md`
+
+**Objetivo**: medir el uso del visor y del chat para decidir producto sin
+cookies, sin IP en claro y sin guardar el texto de las preguntas. La captura es
+first-party, la geografía se resuelve con una base local y el panel entrega
+agregados owner-only.
+
+**Tramos**:
+- [x] **51-A (6h).** Migración `083_analytics.sql`, schema `analytics`,
+  índices, grants, purga, GeoIP local y feature flag.
+- [x] **51-B (6h).** Captura de pageviews (`js/analytics.js` +
+  `POST /api/analytics/pageview`) y eventos del chat sin texto ni bloqueo.
+- [x] **51-C (6h).** `GET /api/admin/analytics` con RBAC owner, rangos,
+  series, supresión de celdas <5 y feedback.
+- [x] **51-D (6h).** Vista **Sistema → Métricas**, tarjetas, Chart.js,
+  tablas, filtros y exportación CSV.
+- [x] **51-E (4h).** Privacidad, retención de 90 días, ADR, documentación,
+  `.env.example`, Compose y script de actualización GeoIP.
+
+**Criterios**:
+- **CA-1** Cargar una página pública registra un pageview sin bloquear el visor.
+- **CA-2** Un visitante que navega varias páginas el mismo día cuenta una vez
+  por día y varias páginas.
+- **CA-3** La IP chilena se resuelve localmente; sin base, la ciudad queda nula.
+- **CA-4** Una respuesta 200 del chat registra ruta, tier, dominio, intent,
+  tools, latencia, estado y abstención, sin la pregunta.
+- **CA-5** El owner ve visitantes, páginas, chat, preguntas/minuto, países,
+  ciudades, temas y feedback; el editor recibe 403.
+- **CA-6** Los rangos 24 h/7 d/30 d respetan `America/Santiago` y el máximo de
+  90 días.
+- **CA-7** La purga elimina eventos de más de 90 días y el dry-run solo cuenta.
+- **CA-8** `ANALYTICS_ENABLED=0` no inserta eventos y no rompe el visor/chat.
+
+**Resultados locales:** migración, captura, API, vista, CSV, retención y
+privacidad implementados; atribución DB-IP en la vista. `npm test` 833 casos
+(821 pasan, 12 omitidos, 0 fallos) y lint 0 errores. Pendiente: descargar la
+base GeoIP en el VPS, configurar `ANALYTICS_SALT` y activar el flag.
+
+---
+
 ## Sesiones de trabajo
 
 Bitácora cronológica descendente. Se actualiza al cierre de cada sesión.
+
+### 2026-12-07
+- ✅ **Sprint 51 implementado localmente (analítica):** migración `083`,
+  pageviews first-party sin cookies, eventos de chat sin pregunta, GeoIP local
+  DB-IP Lite con fallback a headers, API owner-only con supresión de celdas
+  pequeñas y vista **Sistema → Métricas** con Chart.js y CSV. Retención de 90
+  días y privacidad actualizadas; ADR 029. Pendiente: base GeoIP, sal y flag en
+  el VPS.
+- ✅ **Píxel Copernicus verificado en producción VPS:** `GET
+  /api/wms-pixel-value` responde `200` en
+  `https://visor.atacamawoll.cl/api/wms-pixel-value`. NDVI en
+  `-27.36,-70.33` para el `2026-12-03`: `0.195` (4 píxeles, min `0.090`,
+  max `0.302`); MDMI: `-0.072`. El JS desplegado incluye
+  `fetchWmsPixelValue` y la caché responde `HIT` en la segunda consulta.
+  Las credenciales están cargadas como `CLIENT_ID/CLIENT_SECRET` en `.env`
+  y `.env.staging`.
+- ✅ **Panel de clic verificado en la UI de producción:** con la capa NDWI
+  activa, un clic en el mapa mostró `NDWI -0.221`, 4 píxeles, mínimo
+  `-0.247`, máximo `-0.203`, fecha `2026-12-03` y la nota de Statistical
+  API. No aparecieron `out1/out2/out3` ni componentes RGB.
+- ✅ **Chat y RPCs del VPS verificados:** `POST /api/chat` respondió en
+  6,2 s que el NDVI promedio de la comuna de Copiapó para diciembre de
+  2026 es `0,0666`, citando `copernicus_ndvi`. Esto confirma que
+  `chat_comuna_geometry`, la migración de geometrías y las credenciales
+  de Statistical API están operativas en PostgreSQL/VPS.
+- ✅ **VPS único:** Vercel y Supabase quedan obsoletos. El remoto `vps`
+  (`woll_atacama_vps`) está alineado con `main`; no se agregan features ni
+  configuración para Vercel.
 
 ### 2026-12-06
 - ✅ **Catálogo documental en el chat:** nueva tool `list_documents` (25 tools)
@@ -1315,6 +1389,12 @@ Bitácora cronológica descendente. Se actualiza al cierre de cada sesión.
   información tienes cargada?” sin inventar colecciones. La migración `082`
   agrega la regla al prompt `chat.documents`; el killswitch quita
   `list_documents` y `search_documents`. Tests: tool, inventario y killswitch.
+- ✅ **26-M.5 (usuarios del panel):** menú **Sistema → Usuarios** solo para
+  `owner`, alta por invitación, edición de correo/rol/estado con guardas de
+  último owner y cuenta propia, enlace de acceso y revocación de dispositivos
+  y sesiones. Migración `081` agrega `admin.admin_users.session_version` para
+  invalidar sesiones al cambiar credenciales o permisos. Local con tests;
+  falta release en el VPS y prueba con un usuario temporal.
 - ✅ **Panel admin — navegación lateral:** el header quedó con marca y utilidades;
   las nueve secciones se agrupan en una barra lateral (Operación, Conocimiento,
   Sistema) y, bajo 1024 px, en un drawer con hamburguesa, backdrop, Escape y
@@ -1386,6 +1466,22 @@ Bitácora cronológica descendente. Se actualiza al cierre de cada sesión.
     migración `080` excluye 48.883 filas de DGA (diarias) y deja 3.497 reales.
     Sin purga automática.
 
+### 2026-12-04
+- ✅ **Cierre del panel numérico de píxel Copernicus:** ADR 028, caché en
+  memoria por capa/coordenada/fecha (TTL 5 min, 500 entradas), rate limit y
+  smoke test `npm run smoke:pixel`. `npm test` 743 pass / 0 fail. Golden
+  puntual 4/4: `smoke-bloqueo-fecha`, `smoke-count-lagunas-por-comuna`,
+  `tool-wms-layer-info` y `tool-wms-statistics-failure`.
+- ⚠️ **Observación histórica de Supabase (obsoleto):** no tenía aplicadas
+  las migraciones `067`–`075`. `chat.chat_layers_metadata` y
+  `chat.chat_comuna_geometry` respondían 404; el chat fallaba elegante. El
+  contexto de feedback no se guardaba en el driver Supabase porque
+  `recordFeedbackContext()` usa SQL directo y el driver REST espera una tabla.
+  Supabase quedó fuera de uso el 2026-12-07.
+- 📝 **Próximo (resuelto en VPS el 2026-12-07):** credenciales cargadas,
+  `npm run smoke:pixel` y `/api/chat` verificados en producción; las
+  migraciones y RPCs del VPS están operativas.
+
 ### 2026-11-27
 - ✅ **Chat IA: precisión y análisis espacial (tools 14→24):** filtros
   avanzados (`conditions` con `gt/gte/lt/lte/in/between`) y orden/top-N en
@@ -1393,9 +1489,25 @@ Bitácora cronológica descendente. Se actualiza al cierre de cada sesión.
   `rank_multicriteria`, `spatial_overlay`, `nearest_distance`,
   `get_historical_series`; catálogo WMS de 22 capas con `get_wms_layer_info`,
   `get_wms_pixel`, `get_wms_available_dates` y `get_wms_statistics`; ARClim
-  ampliado a 26 indicadores con multi-comuna y caché. Migraciones `067`–`073`.
-  `npm test` 707 pass / 0 fail. Queda cargar metadatos, ampliar el golden set
-  profundo, WMS IDE por píxel y el resto del motor de recetas (Sprint 41).
+  ampliado a 26 indicadores con multi-comuna y caché. Estadísticas numéricas
+  Copernicus para 16 índices con histograma, umbrales y AOI arbitrario. Nuevo
+  `GET /api/wms-pixel-value`: el clic en una capa Copernicus muestra el valor
+  numérico del indicador en la barra de información, no los componentes RGB.
+  Rate limit por IP y caché en memoria por capa/coordenada/fecha. Smoke test
+  `npm run smoke:pixel`. Decisión y límites en ADR 028. Migraciones `067`–`073`. `npm test` 743
+  pass / 0 fail. Queda cargar
+  metadatos, ampliar el golden set profundo y el resto del motor de recetas
+  (Sprint 41). El WMS IDE por píxel se descartó: el valor numérico se obtiene
+  con Statistical API.
+  - **Pendiente inmediato:** aplicar/verificar migraciones `067`–`075` en
+    PostgreSQL, cargar `COPERNICUS_CLIENT_ID/SECRET`, probar
+    `/api/wms-pixel-value` contra Copernicus real y correr el golden set con
+    los prompts actuales. Evidencia del 2026-12-04 en Supabase:
+    `chat.chat_layers_metadata` y `chat.chat_comuna_geometry` responden 404
+    porque las migraciones no están aplicadas; el golden WMS falla elegante.
+    El contexto de feedback tampoco se guarda en el driver Supabase porque
+    `recordFeedbackContext()` usa SQL directo y el driver REST espera una
+    tabla; queda como bug de demo, no bloquea el chat.
 - ✅ **32-A/B/C (marco legal y privacidad):** páginas `terminos.html`,
   `privacidad.html` y `fuentes.html` con `css/legal.css`, enlazadas desde la
   portada, el visor y la ayuda. `docs/RETENTION.md` + migración
@@ -1431,7 +1543,7 @@ Bitácora cronológica descendente. Se actualiza al cierre de cada sesión.
   `superseded`, borra sus chunks y deja una corrida `unpublished`
   (migración 066). El documento y el manifiesto se conservan para
   reingestar. Golden 48/48; `eval:rag` Recall@5 1,0 / MRR 0,778.
-- ✅ **18-G (cierre de las 24 tools):** `buildEvidence()` cita todas las
+- ✅ **18-G (cierre de las tools):** `buildEvidence()` cita todas las
   capas de compare/rank/overlay/nearest y agrega cita `climate` para
   `get_historical_series`; `compact()` limita series a 40 puntos,
   comparaciones a 40 filas y rankings a top 20. El router deja pasar

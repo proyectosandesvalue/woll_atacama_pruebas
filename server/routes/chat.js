@@ -17,6 +17,9 @@ export const chatRoute = {
     handleChat(ctx.body, {
       ip: ctx.ip,
       country: ctx.country,
+      env: ctx.env,
+      requestId: ctx.requestId,
+      userAgent: ctx.req?.headers?.["user-agent"] || "",
     }),
 };
 

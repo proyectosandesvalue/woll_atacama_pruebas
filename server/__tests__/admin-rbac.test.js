@@ -84,6 +84,7 @@ test("el mapa de rutas clasifica owner, editor y deniega por defecto", () => {
   assert.equal(requiredAdminRole("GET", "/api/admin/audit"), "owner");
   assert.equal(requiredAdminRole("GET", "/api/admin/apis"), "owner");
   assert.equal(requiredAdminRole("GET", "/api/admin/users"), "owner");
+  assert.equal(requiredAdminRole("GET", "/api/admin/analytics"), "owner");
   assert.equal(requiredAdminRole("POST", "/api/admin/prompts"), "owner");
   assert.equal(requiredAdminRole("GET", "/api/admin/rag/jobs"), "editor");
   assert.equal(requiredAdminRole("GET", "/api/admin/taxonomy"), "editor");

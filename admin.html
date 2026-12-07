@@ -9,7 +9,7 @@
 
   <link rel="stylesheet" href="css/fonts.css" />
   <link rel="stylesheet" href="css/base.css" />
-  <link rel="stylesheet" href="css/admin.css?v=20261206a" />
+  <link rel="stylesheet" href="css/admin.css?v=20261207a" />
   <link rel="icon" href="assets/img/cropped-logo2-192x192.png" type="image/x-icon" />
 </head>
 
@@ -200,6 +200,10 @@
 
         <div class="nav-group" role="group" aria-labelledby="navGroupSistema">
           <span class="nav-group-title" id="navGroupSistema">Sistema</span>
+          <button class="nav-item" type="button" data-view="metrics" data-requires="owner">
+            <span class="material-symbols-outlined" aria-hidden="true">insights</span>
+            <span>Métricas</span>
+          </button>
           <button class="nav-item" type="button" data-view="users" data-requires="owner">
             <span class="material-symbols-outlined" aria-hidden="true">group</span>
             <span>Usuarios</span>
@@ -1895,6 +1899,135 @@
         </div>
       </section>
 
+      <!-- MÉTRICAS -->
+      <section id="view-metrics" class="view" aria-labelledby="viewTitle" hidden>
+        <div class="metrics">
+          <article class="metric">
+            <span class="metric-label">Visitantes</span>
+            <strong class="metric-value" id="metricsVisitors">—</strong>
+            <small>únicos por día</small>
+          </article>
+          <article class="metric">
+            <span class="metric-label">Páginas vistas</span>
+            <strong class="metric-value" id="metricsPageviews">—</strong>
+            <small>en páginas públicas</small>
+          </article>
+          <article class="metric">
+            <span class="metric-label">Consultas de chat</span>
+            <strong class="metric-value" id="metricsChats">—</strong>
+            <small>respuestas registradas</small>
+          </article>
+          <article class="metric">
+            <span class="metric-label">Preguntas / minuto</span>
+            <strong class="metric-value" id="metricsPeak">—</strong>
+            <small id="metricsPeakHint">pico del rango</small>
+          </article>
+          <article class="metric">
+            <span class="metric-label">Abstención</span>
+            <strong class="metric-value" id="metricsAbstention">—</strong>
+            <small>sin evidencia suficiente</small>
+          </article>
+          <article class="metric">
+            <span class="metric-label">Feedback</span>
+            <strong class="metric-value metric-value-sm" id="metricsFeedback">—</strong>
+            <small>positivo / negativo</small>
+          </article>
+        </div>
+
+        <div class="view-toolbar">
+          <label class="sr-only" for="metricsRange">Rango de métricas</label>
+          <select id="metricsRange" class="metrics-range">
+            <option value="24h">Últimas 24 horas</option>
+            <option value="7d" selected>Últimos 7 días</option>
+            <option value="30d">Últimos 30 días</option>
+          </select>
+          <button id="metricsRefresh" class="btn btn-secondary" type="button">
+            <span class="material-symbols-outlined">refresh</span>
+            Actualizar
+          </button>
+          <button id="metricsExport" class="btn btn-secondary" type="button">
+            <span class="material-symbols-outlined">download</span>
+            Exportar CSV
+          </button>
+        </div>
+
+        <p id="metricsStatus" class="status-line" role="status" aria-live="polite" hidden></p>
+
+        <div class="panel metrics-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Evolución</h2>
+              <p class="muted">Páginas, visitantes y consultas del rango seleccionado.</p>
+            </div>
+          </div>
+          <div class="metrics-chart-wrap">
+            <canvas id="metricsChart" role="img" aria-label="Evolución de visitas y consultas"></canvas>
+          </div>
+        </div>
+
+        <div class="metrics-tables">
+          <div class="panel">
+            <div class="panel-head"><div><h2>Países</h2><p class="muted">Origen de las visitas.</p></div></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th scope="col">País</th><th scope="col">Visitas</th></tr></thead>
+                <tbody id="metricsCountriesBody"></tbody>
+              </table>
+            </div>
+            <p id="metricsCountriesEmpty" class="empty" hidden>Sin datos de país.</p>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><div><h2>Ciudades de Chile</h2><p class="muted">Celdas con menos de 5 visitas se agrupan en “otros”.</p></div></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th scope="col">Región</th><th scope="col">Ciudad</th><th scope="col">Visitas</th></tr></thead>
+                <tbody id="metricsCitiesBody"></tbody>
+              </table>
+            </div>
+            <p id="metricsCitiesEmpty" class="empty" hidden>Sin datos de ciudad.</p>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><div><h2>Páginas</h2><p class="muted">Páginas públicas más visitadas.</p></div></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th scope="col">Página</th><th scope="col">Visitas</th></tr></thead>
+                <tbody id="metricsPagesBody"></tbody>
+              </table>
+            </div>
+            <p id="metricsPagesEmpty" class="empty" hidden>Sin datos de páginas.</p>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><div><h2>Temas y tools</h2><p class="muted">Dominio, intent, pipeline y tools más consultados.</p></div></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th scope="col">Tipo</th><th scope="col">Valor</th><th scope="col">Consultas</th></tr></thead>
+                <tbody id="metricsTopicsBody"></tbody>
+              </table>
+            </div>
+            <p id="metricsTopicsEmpty" class="empty" hidden>Sin datos de temas.</p>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><div><h2>Feedback</h2><p class="muted">Valoraciones y motivos negativos.</p></div></div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th scope="col">Tipo</th><th scope="col">Valor</th><th scope="col">Casos</th></tr></thead>
+                <tbody id="metricsFeedbackBody"></tbody>
+              </table>
+            </div>
+            <p id="metricsFeedbackEmpty" class="empty" hidden>Sin feedback en el rango.</p>
+          </div>
+        </div>
+
+        <p class="metrics-attribution">
+          Geolocalización IP: <a href="https://db-ip.com" target="_blank" rel="noopener noreferrer">IP Geolocation by DB-IP</a>.
+          Datos agregados; no se guardan IP ni el texto de las preguntas.
+        </p>
+      </section>
+
       <!-- USUARIOS -->
       <section id="view-users" class="view" aria-labelledby="viewTitle" hidden>
         <div class="metrics">
@@ -2058,7 +2191,8 @@
     </div>
   </div>
 
-  <script type="module" src="js/admin/main.js?v=20261206a"></script>
+  <script src="js/lib/chart.js/chart.umd.min.js"></script>
+  <script type="module" src="js/admin/main.js?v=20261207a"></script>
 </body>
 
 </html>

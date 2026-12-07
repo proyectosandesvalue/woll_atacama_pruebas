@@ -157,7 +157,9 @@ El mapa completo de carpetas y responsabilidades está en `docs/ARCHITECTURE.md`
 | `js/ui/chatImmersiveUI.js`, `css/components/chat-immersive.css` | Shell `/chat`: split mapa/chat, divisor arrastrable, leyenda y estilos de tarjetas | Cambios de la experiencia inmersiva, no del chat ni del mapa |
 | `docs/ops/geodatos-vps.md` | Checklist de publicación de la portada y del visor en el VPS | Antes de cambiar rutas o desplegar la portada |
 | `raster/`, `data/raster/`, `scripts/raster-*.mjs` | Ráster precalculado: tiles públicos, COG privado, publicación y retención | Publicar o actualizar un ráster (Sprint 49) |
-| `admin.html`, `css/admin.css`, `js/admin/` | Panel admin: configuración, capas, RAG, APIs, taxonomía, Chat IA, Demanda y auditoría | Configuración, chat, demanda o login |
+| `admin.html`, `css/admin.css`, `js/admin/` | Panel admin: configuración, capas, RAG, APIs, taxonomía, Chat IA, Demanda, Métricas y auditoría | Configuración, chat, demanda, métricas o login |
+| `js/analytics.js`, `server/analytics/`, `server/handlers/analytics-pageview.js`, `server/handlers/admin-analytics.js` | Analítica first-party: pageviews, eventos de chat, GeoIP local, agregados owner-only y CSV | Cambiar captura, privacidad o métricas (Sprint 51) |
+| `db/migrations/083_analytics.sql`, `scripts/update-geoip-city.mjs`, `data/geoip/` | Esquema `analytics`, purga y base GeoIP local DB-IP Lite/MaxMind (fuera de git) | Activar analítica, actualizar la base o purgar eventos |
 | `js/lib/`, `css/fonts/`, `css/fonts.css` | Librerías y tipografías vendorizadas (Leaflet, markercluster, flatpickr, DOMPurify, Chart.js) | Actualizar una versión o agregar un asset local (28-A) |
 | `api/chat.js` | Vercel Function del chat (adapter delgado) | Cambios de CORS/método del endpoint, no de lógica |
 | `api/proxy.js` | Proxy cerrado de servicios externos | Agregar un servicio o ajustar CORS/timeout |

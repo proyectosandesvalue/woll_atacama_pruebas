@@ -83,6 +83,12 @@ export const api = {
   feedbackStats: () => request("/api/admin/feedback"),
 
   usersList: () => request("/api/admin/users"),
+  analyticsOverview: ({ range = "7d", from, to } = {}) => {
+    const params = new URLSearchParams({ range });
+    if (from) params.set("from", from);
+    if (to) params.set("to", to);
+    return request(`/api/admin/analytics?${params.toString()}`);
+  },
   userCreate: (payload) =>
     request("/api/admin/users", { method: "POST", body: payload }),
   userUpdate: (payload) =>

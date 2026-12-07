@@ -60,6 +60,11 @@ services:
       DATABASE_URL: ${DATABASE_URL_DOCKER:?Define DATABASE_URL_DOCKER en .env}
       PG_APPLICATION_NAME: woll-api
       GEO_PROVIDER: none
+      ANALYTICS_ENABLED: ${ANALYTICS_ENABLED:-0}
+      ANALYTICS_SALT: ${ANALYTICS_SALT:-}
+      ANALYTICS_RETENTION_DAYS: ${ANALYTICS_RETENTION_DAYS:-90}
+      GEOIP_CITY_SOURCE: ${GEOIP_CITY_SOURCE:-dbip-lite}
+      GEOIP_CITY_DB: ${GEOIP_CITY_DB:-/app/data/geoip/city.mmdb}
       TRUST_PROXY_HOPS: "1"
       ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:8080}
       # Panel admin (Sprint 15). Vacío = panel no configurado (503).
@@ -92,6 +97,7 @@ services:
     volumes:
       - ./rag:/app/rag:z
       - ./geojson:/app/geojson:z
+      - ./data/geoip:/app/data/geoip:ro,z
     expose:
       - "3000"
     healthcheck:

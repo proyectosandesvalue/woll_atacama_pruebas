@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| **Alcance** | Chat, demanda no satisfecha, auditoría administrativa, logs y backups |
+| **Alcance** | Chat, demanda no satisfecha, analítica de uso, auditoría administrativa, logs y backups |
 | **Vigente desde** | 2026-11-21 |
 | **Responsable** | Operación de la Plataforma WoLL Atacama |
 | **Revisión** | Anual o ante cambios de proveedor, normativa o infraestructura |
@@ -31,6 +31,7 @@
 | Conversación del chat | Navegador (memoria) | Hasta limpiar o cerrar | El usuario limpia la conversación; no se escribe en BD |
 | Preguntas sin respuesta | `admin.unanswered_questions` | 365 días desde `last_seen_at` | `admin_purge_retention()` |
 | Auditoría administrativa | `admin.audit_log` | 730 días desde `at` | `admin_purge_retention()` |
+| Pageviews y eventos de chat | `analytics.page_views` / `analytics.chat_events` | 90 días desde `created_at` | `analytics_purge_retention()` |
 | Logs de API, Nginx y workers | Contenedores Docker | Rotación por tamaño: 10 MB × 5 archivos | `logging` de `docker-compose.yml` |
 | Copias de seguridad | Disco del VPS + copia externa | 14 días | `scripts/backup-postgres.sh` (26-G) |
 | Detalle horario de estaciones | `ingest.station_hourly` | Sin plazo automático (decisión 2026-11-30) | Se conserva; retención opcional por partición mensual |
@@ -57,14 +58,23 @@ Nginx, workers y PostgreSQL. La retención efectiva depende del volumen de
 tráfico; con el tráfico actual equivale a varias semanas. No se envían logs a
 un servicio externo de analítica.
 
-### 2.4. Backups
+### 2.4. Analítica de uso
+
+`analytics.page_views` y `analytics.chat_events` guardan eventos crudos por 90
+días. No contienen IP, user-agent, cookies, texto de preguntas ni historial;
+solo hashes diarios, agregados geográficos y metadatos del chat (ruta, tema,
+tools, latencia y estado). El panel calcula los agregados al consultar, así que
+al purgar los eventos también desaparece el detalle histórico. La supresión de
+ciudades con menos de 5 visitas se aplica en la consulta, no en la tabla.
+
+### 2.5. Backups
 
 Los backups se cifran, se verifican con checksum y se conservan 14 días por
 defecto (`BACKUP_RETENTION_DAYS`). La copia externa usa el mismo plazo. El
 procedimiento y el simulacro de restauración están en
 `docs/specs/26-plataforma/26-G-backups.md`.
 
-### 2.5. Detalle horario de estaciones
+### 2.6. Detalle horario de estaciones
 
 `ingest.station_hourly` guarda una fila por fuente, estación y hora. Es el
 detalle que complementa el agregado diario de `ingest.indicator_values`; no lo
@@ -74,12 +84,18 @@ adelante se define una retención, se aplica por partición mensual
 
 ## 3. Ejecución de la purga
 
-La migración `064_retention.sql` crea la RPC:
+La migración `064_retention.sql` crea la RPC de chat/auditoría y la
+`083_analytics.sql` agrega la de analítica:
 
 ```sql
 public.admin_purge_retention(
   p_unanswered_days int DEFAULT 365,
   p_audit_days int DEFAULT 730,
+  p_dry_run boolean DEFAULT false
+) RETURNS jsonb
+
+public.analytics_purge_retention(
+  p_days int DEFAULT 90,
   p_dry_run boolean DEFAULT false
 ) RETURNS jsonb
 ```
@@ -90,11 +106,11 @@ Comandos:
 # Ver cuántas filas se borrarían, sin borrar
 npm run retention:run -- --dry-run
 
-# Purga con los plazos por defecto
+# Purga con los plazos por defecto (365/730/90 días)
 npm run retention:run
 
 # Plazos explícitos
-npm run retention:run -- --unanswered-days 365 --audit-days 730
+npm run retention:run -- --unanswered-days 365 --audit-days 730 --analytics-days 90
 ```
 
 Variables opcionales:
@@ -102,6 +118,7 @@ Variables opcionales:
 ```env
 RETENTION_UNANSWERED_DAYS=365
 RETENTION_AUDIT_DAYS=730
+RETENTION_ANALYTICS_DAYS=90
 RETENTION_DRY_RUN=1
 ```
 
@@ -114,7 +131,13 @@ el contenido de las preguntas; solo el JSON de conteos:
   "audit": 0,
   "dry_run": true,
   "unanswered_days": 365,
-  "audit_days": 730
+  "audit_days": 730,
+  "analytics": {
+    "page_views": 0,
+    "chat_events": 0,
+    "days": 90,
+    "dry_run": true
+  }
 }
 ```
 
@@ -159,7 +182,8 @@ ejecución en producción debe hacerse con conteos y ventana de mantenimiento.
 - Correo, sesión o historial en la cola de demanda.
 - Claves de API, tokens o credenciales en logs.
 - Contenido de documentos RAG en los logs de ingesta.
-- Datos de analítica publicitaria o píxeles de seguimiento.
+- IP en claro, user-agent, cookies o texto de preguntas en la analítica de uso.
+- Datos de analítica publicitaria, píxeles de seguimiento o servicios externos.
 
 ## 5. Derechos y solicitudes
 
@@ -175,5 +199,8 @@ la auditoría.
 - `docs/specs/32-marco-legal-privacidad.md` — spec del Sprint 32.
 - `docs/specs/50-demanda-no-satisfecha.md` — diseño de la cola de demanda.
 - `docs/specs/26-plataforma/26-G-backups.md` — backups y retención.
-- `db/migrations/064_retention.sql` — RPC de purga.
+- `docs/specs/51-analitica-uso/00-spec-madre.md` — analítica de uso.
+- `docs/DECISIONS/029-analitica-first-party-privacidad.md` — decisión de analítica.
+- `db/migrations/064_retention.sql` — RPC de purga de chat/auditoría.
+- `db/migrations/083_analytics.sql` — esquema y purga de analítica.
 - `scripts/retention.mjs` — comando operativo.

@@ -5,7 +5,7 @@
  * innerHTML para contenido dinámico.
  */
 
-import { api, setCsrfToken } from "./api.js?v=20261206a";
+import { api, setCsrfToken } from "./api.js?v=20261207a";
 
 const VIEW_META = {
   config: { eyebrow: "Operación / Configuración", title: "Configuración del visor", mode: "solo lectura" },
@@ -18,6 +18,7 @@ const VIEW_META = {
   demand: { eyebrow: "Operación / Demanda", title: "Preguntas sin respuesta", mode: "editable" },
   audit: { eyebrow: "Operación / Trazabilidad", title: "Auditoría", mode: "solo lectura" },
   users: { eyebrow: "Sistema / Accesos", title: "Usuarios del panel", mode: "editable" },
+  metrics: { eyebrow: "Sistema / Analítica", title: "Métricas de uso", mode: "solo lectura" },
 };
 
 let pendingChallengeId = null;
@@ -77,6 +78,12 @@ const state = {
     data: [],
     loading: false,
     editing: null,
+  },
+  metrics: {
+    data: null,
+    loading: false,
+    range: "7d",
+    chart: null,
   },
   currentUser: "",
 };
@@ -392,7 +399,7 @@ function applyRoleUi() {
     const items = [...group.querySelectorAll(".nav-item")];
     group.hidden = items.length === 0 || items.every((item) => item.hidden);
   }
-  if (!owner && ["apis", "chat", "audit", "users"].includes(state.view)) {
+  if (!owner && ["apis", "chat", "audit", "users", "metrics"].includes(state.view)) {
     state.view = "config";
   }
 }
@@ -436,6 +443,7 @@ function selectView(view) {
   if (view === "demand") loadDemand();
   if (view === "audit") loadAudit();
   if (view === "users") loadUsers();
+  if (view === "metrics") loadMetrics();
   if (view !== "rag") stopRagPolling();
   if (view !== "layers") stopLayerPolling();
 }
@@ -3660,6 +3668,319 @@ async function revokeUserAccess(username) {
   }
 }
 
+// ── Métricas (Sprint 51) ─────────────────────────────────
+
+function setMetricsStatus(message, kind = "ok") {
+  const node = $("#metricsStatus");
+  if (!node) return;
+  node.textContent = message || "";
+  node.hidden = !message;
+  node.classList.toggle("is-error", kind === "error");
+}
+
+function metricsNumber(value) {
+  return new Intl.NumberFormat("es-CL").format(Number(value) || 0);
+}
+
+function countryName(code) {
+  const names = {
+    CL: "Chile",
+    PE: "Perú",
+    AR: "Argentina",
+    BO: "Bolivia",
+    BR: "Brasil",
+    CO: "Colombia",
+    MX: "México",
+    US: "Estados Unidos",
+    ES: "España",
+    DE: "Alemania",
+    FR: "Francia",
+    GB: "Reino Unido",
+  };
+  return names[String(code || "").toUpperCase()] || String(code || "—");
+}
+
+function renderMetricsTable(bodyId, emptyId, rows, mapper) {
+  const body = $(`#${bodyId}`);
+  const empty = $(`#${emptyId}`);
+  if (!body || !empty) return;
+  const fragment = document.createDocumentFragment();
+  for (const row of rows) {
+    fragment.appendChild(el("tr", {}, mapper(row)));
+  }
+  body.replaceChildren(fragment);
+  empty.hidden = rows.length > 0;
+}
+
+function metricsTopicRows(data) {
+  const rows = [];
+  const groups = [
+    ["Dominio", data.topDomains, "domain"],
+    ["Intent", data.topIntents, "intent"],
+    ["Pipeline", data.topPipelines, "pipeline"],
+    ["Tool", data.topTools, "tool"],
+  ];
+  for (const [type, list, key] of groups) {
+    for (const item of Array.isArray(list) ? list : []) {
+      rows.push({
+        type,
+        value: item[key] || "—",
+        count: Number(item.count) || 0,
+      });
+    }
+  }
+  return rows.sort((a, b) => b.count - a.count).slice(0, 15);
+}
+
+function renderMetricsChart(data) {
+  const canvas = $("#metricsChart");
+  if (!canvas || !window.Chart) return;
+  if (state.metrics.chart) {
+    state.metrics.chart.destroy();
+    state.metrics.chart = null;
+  }
+
+  const styles = getComputedStyle(document.documentElement);
+  const brand = styles.getPropertyValue("--color-brand-text").trim() || "#1A19CC";
+  const accent = styles.getPropertyValue("--color-accent").trim() || "#FFB93D";
+  const text = styles.getPropertyValue("--text-secondary").trim() || "#454555";
+  const grid = styles.getPropertyValue("--border-subtle").trim() || "rgba(0,0,0,.08)";
+  const series = data.series || {};
+  const labels = Array.isArray(series.labels) ? series.labels : [];
+
+  state.metrics.chart = new window.Chart(canvas.getContext("2d"), {
+    type: "line",
+    data: {
+      labels,
+      datasets: [
+        {
+          label: "Páginas",
+          data: series.pageviews || [],
+          borderColor: brand,
+          backgroundColor: brand,
+          borderWidth: 2,
+          pointRadius: 0,
+          tension: 0.3,
+        },
+        {
+          label: "Visitantes",
+          data: series.visitors || [],
+          borderColor: accent,
+          backgroundColor: accent,
+          borderWidth: 2,
+          pointRadius: 0,
+          tension: 0.3,
+        },
+        {
+          label: "Consultas",
+          data: series.chats || [],
+          borderColor: "#2e7d32",
+          backgroundColor: "#2e7d32",
+          borderWidth: 2,
+          pointRadius: 0,
+          tension: 0.3,
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: false,
+      interaction: { mode: "index", intersect: false },
+      plugins: {
+        legend: { position: "bottom", labels: { color: text } },
+      },
+      scales: {
+        x: {
+          ticks: { color: text, maxRotation: 0, autoSkip: true },
+          grid: { color: grid },
+        },
+        y: {
+          beginAtZero: true,
+          ticks: { color: text, precision: 0 },
+          grid: { color: grid },
+        },
+      },
+    },
+  });
+}
+
+function renderMetrics(data) {
+  const totals = data?.totals || {};
+  $("#metricsVisitors").textContent = metricsNumber(totals.visitors);
+  $("#metricsPageviews").textContent = metricsNumber(totals.pageviews);
+  $("#metricsChats").textContent = metricsNumber(totals.chats);
+  $("#metricsPeak").textContent = metricsNumber(totals.questionsPerMinutePeak);
+  $("#metricsPeakHint").textContent =
+    `pico del rango · promedio ${Number(totals.questionsPerMinuteAvg || 0).toFixed(2)}/min`;
+  $("#metricsAbstention").textContent =
+    `${(Number(totals.abstentionRate || 0) * 100).toFixed(1)}%`;
+  $("#metricsFeedback").textContent =
+    `${metricsNumber(totals.feedbackUp)} / ${metricsNumber(totals.feedbackDown)}`;
+
+  renderMetricsChart(data);
+
+  const countries = Array.isArray(data?.topCountries) ? data.topCountries : [];
+  renderMetricsTable("metricsCountriesBody", "metricsCountriesEmpty", countries, (row) => [
+    el("td", {}, [
+      el("span", { text: countryName(row.country) }),
+      el("small", { className: "item-meta", text: ` · ${row.country}` }),
+    ]),
+    el("td", { text: metricsNumber(row.count) }),
+  ]);
+
+  const cities = Array.isArray(data?.topCities) ? data.topCities : [];
+  renderMetricsTable("metricsCitiesBody", "metricsCitiesEmpty", cities, (row) => [
+    el("td", { text: row.region || "—" }),
+    el("td", { text: row.city || "—" }),
+    el("td", { text: metricsNumber(row.count) }),
+  ]);
+
+  const pages = Array.isArray(data?.topPages) ? data.topPages : [];
+  renderMetricsTable("metricsPagesBody", "metricsPagesEmpty", pages, (row) => [
+    el("td", {}, [el("code", { text: row.page || "—" })]),
+    el("td", { text: metricsNumber(row.count) }),
+  ]);
+
+  const topics = metricsTopicRows(data || {});
+  renderMetricsTable("metricsTopicsBody", "metricsTopicsEmpty", topics, (row) => [
+    el("td", { text: row.type }),
+    el("td", {}, [el("code", { text: row.value })]),
+    el("td", { text: metricsNumber(row.count) }),
+  ]);
+
+  const feedbackRows = metricsFeedbackRows(data || {});
+  renderMetricsTable("metricsFeedbackBody", "metricsFeedbackEmpty", feedbackRows, (row) => [
+    el("td", { text: row.type }),
+    el("td", { text: row.value }),
+    el("td", { text: metricsNumber(row.count) }),
+  ]);
+}
+
+function metricsFeedbackRows(data) {
+  const totals = data?.totals || {};
+  return [
+    { type: "Valoración", value: "positivo", count: Number(totals.feedbackUp) || 0 },
+    { type: "Valoración", value: "negativo", count: Number(totals.feedbackDown) || 0 },
+    ...(Array.isArray(data?.feedbackReasons) ? data.feedbackReasons : []).map(
+      (row) => ({ type: "Motivo negativo", value: row.reason, count: row.count })
+    ),
+  ].filter((row) => row.count > 0);
+}
+
+function csvCell(value) {
+  let text = value === undefined || value === null ? "" : String(value);
+  if (/^[=+\-@]/.test(text)) text = `'${text}`;
+  return `"${text.replace(/"/g, '""')}"`;
+}
+
+function csvRows(rows) {
+  return rows.map((row) => row.map(csvCell).join(",")).join("\r\n");
+}
+
+function buildMetricsCsv(data) {
+  const totals = data?.totals || {};
+  const range = data?.range || {};
+  const rows = [
+    ["Métricas de uso WoLL Atacama"],
+    ["Rango", range.range || "", "Desde", range.from || "", "Hasta", range.to || ""],
+    ["Generado", data?.generatedAt || ""],
+    [],
+    ["Resumen", "Valor"],
+    ["Visitantes únicos diarios", totals.visitors],
+    ["Páginas vistas", totals.pageviews],
+    ["Sesiones", totals.sessions],
+    ["Consultas de chat", totals.chats],
+    ["Visitantes del chat", totals.chatVisitors],
+    ["Consultas por visitante", Number(totals.chatsPerVisitor || 0).toFixed(2)],
+    ["Preguntas por minuto (promedio)", Number(totals.questionsPerMinuteAvg || 0).toFixed(2)],
+    ["Preguntas por minuto (pico)", totals.questionsPerMinutePeak],
+    ["Abstención", `${(Number(totals.abstentionRate || 0) * 100).toFixed(1)}%`],
+    ["Latencia p50 (ms)", totals.latencyP50],
+    ["Latencia p95 (ms)", totals.latencyP95],
+    ["Feedback positivo", totals.feedbackUp],
+    ["Feedback negativo", totals.feedbackDown],
+    [],
+    ["Serie", "Páginas", "Visitantes", "Consultas"],
+  ];
+
+  const series = data?.series || {};
+  const labels = Array.isArray(series.labels) ? series.labels : [];
+  labels.forEach((label, index) => {
+    rows.push([
+      label,
+      series.pageviews?.[index] ?? 0,
+      series.visitors?.[index] ?? 0,
+      series.chats?.[index] ?? 0,
+    ]);
+  });
+
+  rows.push([], ["Páginas", "Visitas"]);
+  for (const item of data?.topPages || []) rows.push([item.page, item.count]);
+
+  rows.push([], ["Países", "Visitas"]);
+  for (const item of data?.topCountries || []) {
+    rows.push([item.country, item.count]);
+  }
+
+  rows.push([], ["Región", "Ciudad", "Visitas"]);
+  for (const item of data?.topCities || []) {
+    rows.push([item.region || "", item.city || "", item.count]);
+  }
+
+  rows.push([], ["Tipo", "Valor", "Consultas"]);
+  for (const item of metricsTopicRows(data || {})) {
+    rows.push([item.type, item.value, item.count]);
+  }
+
+  rows.push([], ["Tipo", "Valor", "Casos"]);
+  for (const item of metricsFeedbackRows(data || {})) {
+    rows.push([item.type, item.value, item.count]);
+  }
+
+  return csvRows(rows);
+}
+
+function exportMetricsCsv() {
+  const data = state.metrics.data;
+  if (!data) {
+    setMetricsStatus("No hay métricas para exportar.", "error");
+    return;
+  }
+  const blob = new Blob([`\uFEFF${buildMetricsCsv(data)}`], {
+    type: "text/csv;charset=utf-8",
+  });
+  const url = URL.createObjectURL(blob);
+  const link = el("a", {
+    attrs: {
+      href: url,
+      download: `metricas-woll-${new Date().toISOString().slice(0, 10)}.csv`,
+    },
+  });
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
+async function loadMetrics() {
+  const range = $("#metricsRange")?.value || state.metrics.range;
+  state.metrics.range = range;
+  state.metrics.loading = true;
+  setMetricsStatus("Cargando métricas…");
+  try {
+    const data = await withAuth(api.analyticsOverview({ range }));
+    if (!data) return;
+    state.metrics.data = data;
+    renderMetrics(data);
+    setMetricsStatus("");
+  } catch (err) {
+    setMetricsStatus(`No se pudieron cargar las métricas: ${err.message}`, "error");
+  } finally {
+    state.metrics.loading = false;
+  }
+}
+
 // ── Eventos ───────────────────────────────────────────────
 
 function bindEvents() {
@@ -3829,6 +4150,11 @@ function bindEvents() {
       revokeUserAccess(revoke.dataset.userRevoke);
     }
   });
+
+  // Métricas (Sprint 51)
+  $("#metricsRange")?.addEventListener("change", () => loadMetrics());
+  $("#metricsRefresh")?.addEventListener("click", () => loadMetrics());
+  $("#metricsExport")?.addEventListener("click", exportMetricsCsv);
 
   // Metadatos de capas (47-E)
   $("#layerMetaRefresh")?.addEventListener("click", () => loadLayerMeta());

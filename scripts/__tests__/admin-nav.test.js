@@ -26,7 +26,7 @@ test("la navegación vive en una barra lateral con tres grupos", () => {
   }
 });
 
-test("las diez secciones conservan su data-view y el badge de demanda", () => {
+test("las once secciones conservan su data-view y el badge de demanda", () => {
   const views = [
     ...HTML.matchAll(/class="nav-item[^"]*" type="button" data-view="([^"]+)"/g),
   ].map((match) => match[1]);
@@ -38,6 +38,7 @@ test("las diez secciones conservan su data-view y el badge de demanda", () => {
     "demand",
     "layer-meta",
     "layers",
+    "metrics",
     "rag",
     "taxonomy",
     "users",

@@ -490,8 +490,19 @@ copernicus_evi: copernicusLayer({
    - La capa aparece en “Satélite (Copernicus)”.
    - El calendario marca fechas (WFS) y permite navegar hasta 2017.
    - `GetMap` y `GetFeatureInfo` usan el `TIME` seleccionado.
+   - Al hacer clic, la barra de información muestra el valor numérico del
+     indicador (no los componentes RGB).
+8. Para que el clic tenga valor numérico, agrega la fórmula del índice en
+   `INDEX_SPECS` de `server/copernicus/statistics.js`.
+9. Con `COPERNICUS_CLIENT_ID/SECRET` configurados, verifica el endpoint:
+   `npm run smoke:pixel -- --layer copernicus_ndvi --lat -27.36 --lon -70.33`.
 
 Notas:
+- El panel de clic obtiene el número con `GET /api/wms-pixel-value`
+  (Statistical API sobre un buffer de 10 m). `GetFeatureInfo` solo aporta
+  fecha, nubosidad y escena; no uses `out1/out2/out3` como valor del índice.
+- Si el índice no está en `INDEX_SPECS`, la capa se ve, pero el panel informa
+  que no hay valor numérico implementado.
 - Para composiciones sin valor numérico, usa `range` solo con `text`,
   `wmsLegend.type = "note"` y una nota que explique las bandas.
 - Para leyendas clasificadas, `wmsLegend.type = "items"` con `{ color, label }`.
@@ -1008,10 +1019,22 @@ npm run config:snapshot -- --publish --notes "capa nueva X"
 # Verificar que el snapshot activo coincide con js/config
 npm run config:snapshot -- --check
 
-# Alta/rotación del usuario admin
+# Alta/rotación del usuario admin (respaldo por SSH)
 npm run admin:user -- --username admin --password '...'
 npm run admin:user -- --new-totp
 ```
+
+- **Usuarios del panel (26-M.5):** el `owner` los gestiona en
+  **Sistema → Usuarios**: alta por invitación, edición de correo/rol/estado,
+  enlace de acceso y revocación de dispositivos y sesiones. El panel no define
+  ni muestra contraseñas: el usuario recibe un enlace de un solo uso.
+- **Guardas:** no se puede desactivar o degradar al último `owner` ni a la
+  propia cuenta. Cambiar rol, correo o estado incrementa
+  `admin.admin_users.session_version` y expulsa las sesiones activas.
+- **CLI de respaldo:** `npm run admin:user` sigue disponible para recuperación
+  por SSH y también incrementa `session_version`.
+- La migración `081_admin_user_sessions.sql` agrega `session_version` de forma
+  aditiva; las sesiones antiguas sin `ver` se tratan como versión 1.
 
 - `/api/config` devuelve el snapshot activo; si falla, el visor usa
   `allTemasConfig` (INV-5). No editar el snapshot a mano: publicar con el CLI.
@@ -1176,6 +1199,18 @@ npm run taxonomy:compile -- --dry-run
 npm run taxonomy:compile -- --publish --notes "cambio de grupos"
 npm run taxonomy:compile -- --check
 ```
+
+En el VPS el checkout no tiene Node ni `node_modules`: el seed y el compile
+corren dentro del contenedor `api`, con la URL del superusuario (`woll`):
+
+```bash
+PW=$(sed -n 's/^POSTGRES_PASSWORD=//p' /srv/woll/.env)
+docker exec -e DATABASE_ADMIN_URL="postgres://woll:${PW}@postgres:5432/woll" \
+  woll-api-1 node /app/scripts/taxonomy-seed.mjs --dry-run
+```
+
+El panel no siembra solo: si `admin.dimensions` está vacía, la sección
+**Taxonomía** muestra 0 y un aviso con este paso.
 
 - El panel **Taxonomía** arma el sidebar de capas del geoportal:
   - **Dimensión:** tema principal.
@@ -1654,13 +1689,116 @@ npm run retention:run -- --dry-run
 # Purga con los plazos por defecto (365/730 días)
 npm run retention:run
 
-# Plazos explícitos
-npm run retention:run -- --unanswered-days 365 --audit-days 730
+# Plazos explícitos (incluye analítica)
+npm run retention:run -- --unanswered-days 365 --audit-days 730 --analytics-days 90
 ```
 
 Requiere `DATABASE_ADMIN_URL` o `DATABASE_URL`. Programa la ejecución diaria
 en el VPS con el timer descrito en `docs/RETENTION.md` §3.1. Antes de activar
 el timer, corre `--dry-run` y revisa los conteos.
+
+### 2.17. Analítica de uso (Sprint 51)
+
+La analítica es first-party: el navegador envía pageviews a la API, el servidor
+resuelve geografía con una base MMDB local y el panel calcula agregados. No hay
+cookies, IP en claro, texto de preguntas ni servicios externos. Diseño y límites
+en ADR 029 y `docs/specs/51-analitica-uso/00-spec-madre.md`.
+
+**Activación local o VPS**
+
+1. Aplica la migración (idempotente):
+
+   ```bash
+   npm run migrate
+   ```
+
+2. Descarga la base GeoIP de ciudad. DB-IP Lite no requiere cuenta:
+
+   ```bash
+   node scripts/update-geoip-city.mjs
+   # alternativa MaxMind:
+   MAXMIND_LICENSE_KEY=... node scripts/update-geoip-city.mjs --source geolite2
+   ```
+
+   El archivo queda en `data/geoip/city.mmdb` (fuera de git, ~120 MB) y se
+   monta en el contenedor `api` como `/app/data/geoip:ro`. Para actualizarlo,
+   vuelve a ejecutar el script: conserva la versión anterior como `.prev`.
+
+3. Define las variables en `.env`:
+
+   ```env
+   ANALYTICS_ENABLED=1
+   ANALYTICS_SALT=<32+ caracteres aleatorios, distinto de LOG_IP_SALT>
+   ANALYTICS_RETENTION_DAYS=90
+   GEOIP_CITY_SOURCE=dbip-lite
+   GEOIP_CITY_DB=/app/data/geoip/city.mmdb
+   ```
+
+   Genera la sal con `openssl rand -hex 32`. Si falta la sal, la captura queda
+   desactivada (fail-closed); si la base no existe, solo se guarda el país que
+   entregan los headers.
+
+4. Recrea la API:
+
+   ```bash
+   docker compose up -d --force-recreate api
+   # o en el VPS:
+   deploy/vps/compose.sh up -d --force-recreate api
+   ```
+
+**Verificación**
+
+```bash
+# El endpoint público siempre responde 204, incluso sin flag o sin BD
+curl -i -X POST https://visor.atacamawoll.cl/api/analytics/pageview \
+  -H 'Content-Type: application/json' \
+  -d '{"page":"/visor","session":"prueba","referrer":""}'
+
+# Sin sesión debe ser 401; con sesión owner devuelve agregados
+curl -i 'https://visor.atacamawoll.cl/api/admin/analytics?range=7d'
+
+# En PostgreSQL: no debe haber columnas de IP, user-agent ni pregunta
+psql "$DATABASE_URL" -c '\d analytics.page_views'
+psql "$DATABASE_URL" -c '\d analytics.chat_events'
+psql "$DATABASE_URL" -c 'select count(*), count(distinct visitor_hash) from analytics.page_views;'
+```
+
+Abre `/admin.html`, entra como `owner` y revisa **Sistema → Métricas**. La
+primera visita puede tardar hasta que el navegador envíe el pageview; el evento
+del chat aparece después de una respuesta 200.
+
+**Retención**
+
+```bash
+# Conteo sin borrar
+npm run retention:run -- --dry-run
+
+# Purga (365/730/90 días por defecto)
+npm run retention:run
+```
+
+La RPC `analytics_purge_retention(90, false)` borra solo eventos crudos. Si más
+adelante se materializan agregados, deben tener su propia retención.
+
+**Desactivar**
+
+```env
+ANALYTICS_ENABLED=0
+```
+
+No requiere migración ni borrar datos. El script del navegador y el endpoint
+quedan inertes; la vista Métricas sigue disponible para el owner con los datos
+ya guardados hasta que la purga los elimine.
+
+**Problemas habituales**
+
+| Síntoma | Causa probable | Solución |
+|---|---|---|
+| No aparecen pageviews | `ANALYTICS_ENABLED=0`, falta `ANALYTICS_SALT` o DNT activo | Revisar `.env`, recrear `api` y probar sin DNT |
+| El país aparece, la ciudad no | Falta la MMDB o la IP no tiene match | Ejecutar `scripts/update-geoip-city.mjs` y revisar el log `[analytics:geo]` |
+| `/api/admin/analytics` responde 401/403 | Sesión ausente o rol distinto de owner | Iniciar sesión como owner |
+| El chat no registra eventos | Flag off, sal ausente o respuesta no 200 | Revisar `docker compose logs api` y el estado del chat |
+| La base GeoIP no se lee | Ruta o permisos del volumen | Verificar `GEOIP_CITY_DB` y el montaje `data/geoip:ro` |
 
 ## Verificación después de reemplazar
 

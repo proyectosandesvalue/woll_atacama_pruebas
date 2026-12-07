@@ -27,6 +27,7 @@ const OWNER_PREFIXES = [
   "/api/admin/unavailable",
   "/api/admin/golden",
   "/api/admin/users",
+  "/api/admin/analytics",
 ];
 
 const EDITOR_PREFIXES = [

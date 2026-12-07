@@ -12,6 +12,8 @@ import { adminRagRoutes } from "./admin-rag.js";
 import { adminTaxonomyRoutes } from "./admin-taxonomy.js";
 import { adminUnansweredRoutes } from "./admin-unanswered.js";
 import { adminUserRoutes } from "./admin-users.js";
+import { adminAnalyticsRoutes } from "./admin-analytics.js";
+import { analyticsRoutes } from "./analytics.js";
 import { arclimRoute } from "./arclim.js";
 import { chatRoute, feedbackRoute } from "./chat.js";
 import { chatInfoRoute } from "./chat-info.js";
@@ -37,6 +39,8 @@ export const routes = [
   ...adminChatConfigRoutes,
   ...adminUnansweredRoutes,
   ...adminUserRoutes,
+  ...adminAnalyticsRoutes,
+  ...analyticsRoutes,
   proxyRoute,
   arclimRoute,
   ...layerRoutes,

@@ -30,6 +30,7 @@ import {
 } from "../chat/unanswered-fingerprint.js";
 import { checkCostGuard, recordLLMCall } from "../chat/cost-guard.js";
 import { createTiming } from "../chat/timing.js";
+import { recordChatEvent } from "../analytics/chat-events.js";
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 
 /**
@@ -78,6 +79,7 @@ const MSG_OUT_OF_SCOPE =
 
 export async function handleChat(body, ctx = {}) {
   const timing = createTiming({ case_id: ctx.timingLabel || null });
+  const startedAt = Date.now();
   timing.mark("start");
 
   try {
@@ -268,6 +270,20 @@ export async function handleChat(body, ctx = {}) {
         }));
       }
       timing.mark("done");
+      void recordChatEvent({
+        ctx,
+        responseId,
+        sessionId,
+        route: "router",
+        tier: classification?.tier,
+        classification,
+        pipeline: routed.pipeline?.id || null,
+        toolsCount: routed.results?.length || 0,
+        toolNames: (routed.results || []).map((result) => result.tool),
+        latencyMs: Date.now() - startedAt,
+        status: 200,
+        abstained: false,
+      });
       return { status: 200, body: payload };
     }
 
@@ -278,8 +294,9 @@ export async function handleChat(body, ctx = {}) {
     timing.setMeta({ route: "orchestrator" });
     const charts = Array.isArray(payload?.charts) ? payload.charts : [];
 
+    let unansweredId = null;
     if (!ctx.skipUnansweredLog) {
-      await maybeLogUnanswered({
+      unansweredId = await maybeLogUnanswered({
         text, ctx, classification, routed,
         reply: payload?.reply, unavailableMatches,
       });
@@ -349,6 +366,20 @@ export async function handleChat(body, ctx = {}) {
 
     timing.mark("done");
     timing.setMeta({ status: 200 });
+    void recordChatEvent({
+      ctx,
+      responseId,
+      sessionId,
+      route: "orchestrator",
+      tier: classification?.tier,
+      classification,
+      pipeline: null,
+      toolsCount: null,
+      toolNames: [],
+      latencyMs: Date.now() - startedAt,
+      status: 200,
+      abstained: Boolean(unansweredId),
+    });
     return { status: 200, body: normalized };
     } catch (err) {
     // ── Error inesperado: mensaje genérico + errorId ─────────

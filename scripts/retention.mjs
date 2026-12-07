@@ -18,6 +18,7 @@ const { Client } = pg;
 const DEFAULTS = {
   unansweredDays: 365,
   auditDays: 730,
+  analyticsDays: 90,
   dryRun: false,
 };
 
@@ -39,6 +40,10 @@ export function parseArgs(argv = [], env = process.env) {
       env.RETENTION_AUDIT_DAYS || DEFAULTS.auditDays,
       "RETENTION_AUDIT_DAYS"
     ),
+    analyticsDays: parsePositiveDays(
+      env.RETENTION_ANALYTICS_DAYS || DEFAULTS.analyticsDays,
+      "RETENTION_ANALYTICS_DAYS"
+    ),
     dryRun: /^(1|true|yes)$/i.test(String(env.RETENTION_DRY_RUN || "")),
     help: false,
   };
@@ -50,6 +55,8 @@ export function parseArgs(argv = [], env = process.env) {
       opts.unansweredDays = parsePositiveDays(argv[++i], "--unanswered-days");
     } else if (arg === "--audit-days") {
       opts.auditDays = parsePositiveDays(argv[++i], "--audit-days");
+    } else if (arg === "--analytics-days") {
+      opts.analyticsDays = parsePositiveDays(argv[++i], "--analytics-days");
     } else if (arg === "--help" || arg === "-h") opts.help = true;
     else throw new Error(`Argumento desconocido: ${arg}`);
   }
@@ -72,7 +79,15 @@ export async function runRetention(client, opts) {
     "SELECT public.admin_purge_retention($1, $2, $3) AS result",
     [opts.unansweredDays, opts.auditDays, opts.dryRun]
   );
-  return rows[0]?.result ?? null;
+  const adminResult = rows[0]?.result ?? null;
+  const analytics = await client.query(
+    "SELECT public.analytics_purge_retention($1, $2) AS result",
+    [opts.analyticsDays, opts.dryRun]
+  );
+  return {
+    ...adminResult,
+    analytics: analytics.rows[0]?.result ?? null,
+  };
 }
 
 export function helpText() {
@@ -83,10 +98,12 @@ export function helpText() {
     "  --dry-run                 Cuenta filas sin borrar",
     "  --unanswered-days <n>     Días de preguntas sin respuesta (default 365)",
     "  --audit-days <n>          Días de auditoría admin (default 730)",
+    "  --analytics-days <n>      Días de eventos de analítica (default 90)",
     "  --help, -h                Muestra esta ayuda",
     "",
     "Variables: DATABASE_ADMIN_URL o DATABASE_URL;",
-    "           RETENTION_UNANSWERED_DAYS, RETENTION_AUDIT_DAYS, RETENTION_DRY_RUN.",
+    "           RETENTION_UNANSWERED_DAYS, RETENTION_AUDIT_DAYS,",
+    "           RETENTION_ANALYTICS_DAYS, RETENTION_DRY_RUN.",
   ].join("\n");
 }
 

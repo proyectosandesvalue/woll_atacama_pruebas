@@ -38,8 +38,8 @@
           inteligencia artificial y a las páginas de ayuda.
         </p>
         <p class="legal-meta">
-          <span>Versión 1.0</span>
-          <span>Última actualización: noviembre de 2026</span>
+          <span>Versión 1.1</span>
+          <span>Última actualización: diciembre de 2026</span>
           <span>Marco: Ley 21.719 y normativa chilena aplicable</span>
         </p>
       </div>
@@ -110,6 +110,11 @@
                   <td>Seguridad, diagnóstico de fallas, disponibilidad y prevención de abuso.</td>
                 </tr>
                 <tr>
+                  <th scope="row">Medición de uso agregada</th>
+                  <td>Ruta visitada, dominio de referencia, tipo de dispositivo, país/región/ciudad derivados de la IP y hashes diarios de visitante y sesión. No se guarda la IP, no se usan cookies y no se guarda el texto de las preguntas.</td>
+                  <td>Conocer el uso del visor y del chat para priorizar contenidos, capacidad y mejoras.</td>
+                </tr>
+                <tr>
                   <th scope="row">Consulta al chat</th>
                   <td>Texto que escribes en el asistente. Se envía al proveedor del modelo para generar la respuesta y no se guarda como conversación en la base de datos.</td>
                   <td>Responder tu consulta y mantener el contexto dentro de la sesión del navegador.</td>
@@ -145,7 +150,7 @@
           <ul>
             <li><strong>Prestar el servicio:</strong> mostrar el visor, procesar consultas y entregar respuestas. Base: ejecución de la solicitud y consentimiento al usar el chat.</li>
             <li><strong>Seguridad y operación:</strong> registrar accesos, detectar abuso, diagnosticar errores y mantener la disponibilidad. Base: interés legítimo en proteger la Plataforma.</li>
-            <li><strong>Mejora continua:</strong> analizar preguntas sin respuesta de forma agregada y sin datos personales. Base: interés legítimo en mejorar el servicio.</li>
+            <li><strong>Mejora continua:</strong> analizar preguntas sin respuesta y mediciones de uso de forma agregada, sin datos personales ni texto de consultas. Base: interés legítimo en mejorar el servicio.</li>
             <li><strong>Cumplimiento:</strong> conservar registros de auditoría y atender requerimientos legales. Base: obligación legal o interés legítimo.</li>
           </ul>
           <p>
@@ -175,6 +180,12 @@
             políticas, que puedes revisar en su sitio oficial. Cuando sea
             posible, se prefieren configuraciones sin retención o con retención
             mínima.
+          </p>
+          <p>
+            Para la geolocalización aproximada se usa una base local de
+            <a href="https://db-ip.com" target="_blank" rel="noopener noreferrer">DB-IP Lite</a>; la IP no se envía a DB-IP en cada visita.
+            La base se actualiza mensualmente y se usa solo para agregados de
+            país, región y ciudad.
           </p>
           <div class="legal-note">
             <p>
@@ -214,6 +225,11 @@
                   <th scope="row">Preguntas sin respuesta</th>
                   <td>12 meses desde la última vez que se registra la pregunta.</td>
                   <td>Purga programada en <code>admin.unanswered_questions</code>.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Eventos de analítica de uso</th>
+                  <td>90 días para pageviews y eventos de chat crudos; el panel muestra agregados.</td>
+                  <td>Purga programada en <code>analytics.page_views</code> y <code>analytics.chat_events</code>.</td>
                 </tr>
                 <tr>
                   <th scope="row">Auditoría administrativa</th>

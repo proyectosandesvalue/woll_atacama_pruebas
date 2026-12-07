@@ -152,7 +152,7 @@ Limitaciones de esta etapa:
 - **Servicios:** `js/config/wms_services.js` usa el factory `copernicus()` y apunta a `/api/proxy?source=copernicus-wms`; tiles de 512, `maxNativeZoom: 16`, `keepBuffer: 1`, `updateWhenIdle` y `updateWhenZooming: false`.
 - **Fichas:** `js/config/copernicusLayer.js` centraliza fecha, nubosidad, bandas RGB, nota y `wmsHistoryStart`. Cada dimensión declara sus capas en `js/config/{agricultura,clima,agua,mineria}.js`.
 - **Fechas:** `js/utils/copernicusDateSelector.js` consulta WFS por mes (y vecinos), cachea 5 minutos, marca los días con imágenes en azul y aplica `TIME` al WMS. El archivo llega hasta 2017-01-01.
-- **Píxel:** `js/utils/wmsFeatureInfo.js` usa `layer.wmsParams.TIME`, por lo que el panel corresponde a la imagen visible.
+- **Píxel:** al hacer clic, `js/utils/wmsFeatureInfo.js` usa `layer.wmsParams.TIME` para fijar la fecha y pide el valor numérico a `GET /api/wms-pixel-value` (Statistical API sobre un buffer de 10 m). El WMS `GetFeatureInfo` solo aporta escena, fecha y nubosidad; no se muestran los componentes RGB.
 - **Leyendas:** `js/utils/legendUtils.js` renderiza `gradient`, `note` e `items`.
 - **Local:** `scripts/dev-proxy.mjs` + `js/config/proxy.js`; producción usa `/api/proxy` relativo.
 
@@ -164,7 +164,7 @@ Limitaciones de esta etapa:
 - **Borde (26-D):** Nginx sirve estáticos/GeoJSON, proxya `/api/*` y cachea
   `/api/proxy`; solo Nginx publica puertos en producción.
 - **fetch** nativo (Node 18+).
-- **Dependencias de runtime acotadas**: `pg` (driver PostgreSQL), `@google-cloud/vertexai` y `google-auth-library` (Vertex AI), `csv-parser` (ingesta). El parseo de PDF (`pdfjs-dist`) es **devDependency** y solo lo usa la CLI de ingesta, nunca `api/`.
+- **Dependencias de runtime acotadas**: `pg` (driver PostgreSQL), `@google-cloud/vertexai` y `google-auth-library` (Vertex AI), `csv-parser` (ingesta), `mmdb-lib` (GeoIP local de analítica). El parseo de PDF (`pdfjs-dist`) es **devDependency** y solo lo usa la CLI de ingesta, nunca `api/`.
 
 ### Base de datos (demo/staging: Supabase; final: PostgreSQL/PostGIS/pgvector en VPS)
 
@@ -183,6 +183,7 @@ Limitaciones de esta etapa:
   `db/migrations/000-048`; `000_compat_roles.sql` crea extensiones, roles y
   `search_path`.
 - **Schema `admin.*`**: configuración editable (prompts, settings, mensajes, datos no disponibles), snapshots de config, índice de capas, usuarios admin y auditoría. PostgREST no lo expone; se accede por RPCs `SECURITY DEFINER` o por el servidor con el rol `woll_api`.
+- **Schema `analytics.*`** (Sprint 51): pageviews y eventos de chat crudos por 90 días, sin IP, cookies ni texto de preguntas. Solo `woll_api`; los agregados se calculan al consultar.
 
 ### LLM
 
@@ -322,14 +323,14 @@ get_historical_series	Serie temporal completa (hasta 5.000 puntos) de una estaci
 list_climate_stations	Listado de estaciones meteorológicas disponibles.
 get_arclim_forecast	Proyecciones climáticas ARClim por comuna y escenario.
 get_wms_layer_info	Metadatos de capas WMS/Copernicus (leyenda, rango, fechas).
-get_wms_pixel	Píxel Copernicus: color RGB, fecha, nubosidad y escena.
+get_wms_pixel	Píxel Copernicus: color RGB, fecha, nubosidad y escena (la UI usa el valor numérico de `/api/wms-pixel-value`).
 get_wms_available_dates	Fechas con imágenes disponibles en Copernicus para un área.
-get_wms_statistics	Estadísticas numéricas de un índice Copernicus por comuna y fecha.
+get_wms_statistics	Estadísticas numéricas de un índice Copernicus con AOI arbitrario, histograma y umbrales.
 list_documents	Catálogo de documentos `ready` con metadatos (título, año, editor, páginas, chunks y tags).
 search_documents	Fragmentos documentales de `rag.chunks` con cita (Sprint 18-D).
 El registro está en tools/index.js. `getToolDefinitions({documentsEnabled})`
-quita `list_documents` y `search_documents` cuando el RAG está desactivado. _helpers.js contiene
-normalizeArgs y withTimeout.
+quita `list_documents` y `search_documents` cuando el RAG está desactivado.
+_helpers.js contiene normalizeArgs y withTimeout.
 `search_documents` no usa RPC: consulta `rag.*` con `db.query()` y un embedder
 de consulta (`RETRIEVAL_QUERY`). Devuelve pasajes `untrusted`; el orquestador
 los cita vía `buildEvidence()` y el frontend los muestra en **Fuentes**. Sus
@@ -449,14 +450,42 @@ El adapter `api/proxy.js` aplica CORS y escribe la respuesta. El frontend consum
   `?taxonomy=1` o `WOLL_TAXONOMY_API` y, si falla, cae a `/api/config` y al
   archivo local.
 - **Panel:** `admin.html` + `js/admin/*` sin framework. Secciones: Configuración
-  (solo lectura), Capas, RAG, APIs, Taxonomía, Chat IA (CRUD), Demanda (triage)
-  y Auditoría (solo lectura). El chip del encabezado indica `editable` o
-  `solo lectura`.
+  (solo lectura), Capas, RAG, APIs, Taxonomía, Chat IA (CRUD), Demanda (triage),
+  Usuarios (owner) y Auditoría (solo lectura). El chip del encabezado indica
+  `editable` o `solo lectura`.
 - **Auth (ADR 007):** password scrypt, cookie `woll_admin`
-  HttpOnly/SameSite=Strict firmada con HMAC, CSRF y rate limit. El secreto
-  El login no exige TOTP; la lógica queda disponible para flujos sensibles y `ADMIN_TOTP_SECRET` nunca vive en la BD.
+  HttpOnly/SameSite=Strict firmada con HMAC, CSRF y rate limit. El login no
+  exige TOTP; la lógica queda disponible para flujos sensibles y
+  `ADMIN_TOTP_SECRET` nunca vive en la BD.
+- **Sesión versionada (26-M.5):** `admin.admin_users.session_version` se
+  incrementa al cambiar contraseña, rol, correo o estado. El token firmado
+  incluye `ver`; el gate y `/api/admin/session` lo comparan en cada request.
+  Las sesiones antiguas sin `ver` se tratan como versión 1.
 - **Auditoría:** `admin.audit_log` registra login/logout, actor, resultado, IP
   hasheada y detalle. El panel requiere `DB_DRIVER=postgres`.
+
+### 4.2.1. Usuarios del panel (Sprint 26-M.5)
+
+- **Menú:** `Sistema → Usuarios`, solo `owner`; el editor no ve la sección y
+  recibe `403` en `/api/admin/users`.
+- **Datos:** `admin.admin_users` sigue siendo la fuente de verdad
+  (`username`, `email`, `role`, `activo`, `two_factor`, `last_login_at`).
+  `admin.trusted_devices` cuenta los dispositivos activos y
+  `admin.password_resets` marca los enlaces pendientes.
+- **Alta:** `POST /api/admin/users` crea la cuenta con un hash aleatorio
+  inutilizable y envía `account-invite` con un enlace de un solo uso para
+  definir la contraseña. El panel nunca recibe ni muestra contraseñas.
+- **Edición:** `PUT /api/admin/users` cambia correo, rol o estado. Guardas:
+  no se puede desactivar/degradar al último owner ni a la propia cuenta; el
+  `username` es inmutable. Todo cambio de rol/correo/estado revoca
+  dispositivos e invalida sesiones.
+- **Enlace y revocación:** `POST /api/admin/users/access-link` reenvía el
+  enlace (máximo 3/hora por usuario) y `POST /api/admin/users/revoke` revoca
+  dispositivos y sesiones. Ambas acciones se auditan.
+- **CLI:** `npm run admin:user` sigue disponible como recuperación por SSH y
+  también incrementa `session_version`.
+- **Migración:** `081_admin_user_sessions.sql` agrega `session_version` de
+  forma aditiva.
 
 ### 4.2.1. Configuración del chat en el panel (Sprint 48)
 
@@ -687,6 +716,71 @@ raster:publish (CLI offline; GDAL en Podman/Docker)
 - **Brief:** pregunta, tipo, ruta, propuesta de tool/RPC, criterios y caso de
   golden. Se implementa en el sprint destino (18, 19, 40-D.3, 42 o 43).
 
+### 4.10. Valor numérico del píxel Copernicus
+
+- **Ruta:** `GET /api/wms-pixel-value?layer_id=&lat=&lon=&date=&buffer_m=`.
+  Adapter Vercel: `api/wms-pixel-value.js`; ruta Node: `server/routes/wms.js`.
+- **Handler:** `server/handlers/wms-pixel-value.js` valida capa, coordenadas,
+  fecha y buffer (5–100 m; default 10 m), aplica rate limit por IP y consulta
+  `getStatistics()`.
+- **Fuente:** Copernicus Statistical API (`server/copernicus/statistics.js`),
+  no el WMS visual. El WMS devuelve RGB y no permite reconstruir el índice.
+- **AOI:** `pointBufferPolygon()` en `server/copernicus/aoi.js`; el valor es la
+  media del buffer, no un píxel único exacto.
+- **Respuesta:** `{ ok, layer_id, indicator, value, unit, date, min, max, stDev,
+  sampleCount, noDataCount, percentiles, range, description, note }`. Sin dato:
+  `value: null` y `message`.
+- **Frontend:** `js/utils/wmsFeatureInfo.js` consulta `GetFeatureInfo` para
+  obtener la escena visible y luego pide el valor numérico con esa fecha. El
+  segundo endpoint solo aporta el número y sus estadísticas; el panel nunca
+  muestra los componentes RGB.
+- **Rate limit:** `WMS_PIXEL_RATE_LIMIT_PER_MIN` (default 60) y
+  `WMS_PIXEL_RATE_LIMIT_BURST` (default 20), en memoria; sustituible por
+  `limit_req` de Nginx en el VPS.
+- **Caché:** `server/copernicus/pixel-cache.js` guarda respuestas por
+  `layer_id`, coordenada redondeada a 5 decimales (~1,1 m), fecha y buffer.
+  TTL `WMS_PIXEL_CACHE_TTL_MS` (default 5 min) y máximo
+  `WMS_PIXEL_CACHE_MAX` (default 500). Evita repetir Statistical API ante
+  clics repetidos; en Vercel es por instancia y en el VPS es de proceso.
+  Responde `X-Pixel-Cache: HIT|MISS`.
+- **Credenciales:** `COPERNICUS_CLIENT_ID` y `COPERNICUS_CLIENT_SECRET`.
+- **Smoke:** `npm run smoke:pixel -- --layer copernicus_ndvi --lat -27.36 --lon -70.33`.
+- **Decisión:** ADR 028; el WMS IDE por píxel queda descartado.
+
+### 4.11. Analítica de uso y decisiones (Sprint 51)
+
+- **Captura de pageviews:** `js/analytics.js` envía `POST
+  /api/analytics/pageview` con path, sesión de pestaña y referrer. No usa
+  cookies; respeta `DNT`, ignora bots y solo acepta páginas de una allowlist.
+  Si el endpoint o la BD fallan, el visor no se afecta.
+- **Captura del chat:** `recordChatEvent()` en
+  `server/analytics/chat-events.js` se invoca al cerrar una respuesta 200 y
+  escribe ruta, tier, dominio, intent, pipeline, tools, latencia, estado y
+  abstención. No guarda pregunta, historial ni argumentos.
+- **Privacidad:** `server/analytics/hash.js` calcula un HMAC diario de
+  IP + user-agent con `ANALYTICS_SALT` en `America/Santiago`; la sesión se
+  hashea por separado. Nunca se persiste la IP ni el user-agent.
+- **GeoIP:** `server/analytics/geo.js` lee un MMDB local
+  (`data/geoip/city.mmdb`) con `mmdb-lib`. Por defecto DB-IP Lite City; MaxMind
+  GeoLite2 es opcional. Si no hay base o match, conserva el país de los headers
+  y deja región/ciudad nulas. `scripts/update-geoip-city.mjs` descarga y valida
+  el archivo; la base no se versiona.
+- **API de agregados:** `GET /api/admin/analytics?range=24h|7d|30d` exige
+  sesión `owner`. Devuelve totales, serie por hora/día, países, ciudades de
+  Chile (celdas < 5 visitas agrupadas en “otros”), páginas, dominios, intents,
+  pipelines, tools y feedback. Rango máximo: 90 días.
+- **Panel:** `/admin.html` → **Sistema → Métricas**. Tarjetas, serie con
+  Chart.js vendorizado, tablas y exportación CSV de agregados. Incluye la
+  atribución “IP Geolocation by DB-IP” cuando se usa esa base.
+- **Feature flag:** `ANALYTICS_ENABLED=0` apaga captura y endpoint sin
+  migración. Sin `ANALYTICS_SALT`, la captura queda desactivada
+  (fail-closed). El endpoint responde `204` en todos los casos.
+- **Retención:** 90 días para eventos crudos; la RPC
+  `analytics_purge_retention(90, dry_run)` se ejecuta con
+  `npm run retention:run`. Ver `docs/RETENTION.md`.
+- **Decisión:** ADR 029. El MVP no materializa agregados ni usa servicios
+  externos de analítica.
+
 ---
 
 5. Base de datos — schemas chat, admin y rag
@@ -804,6 +898,21 @@ rag_writer	SELECT/INSERT/UPDATE/DELETE en las tres tablas; secuencias.
 chat_ro	SELECT solo de documentos `ready` y sus chunks; lectura de ingestion_runs.
 
 La ingesta calcula los embeddings antes de abrir la transacción y reemplaza la versión anterior en un único COMMIT. El chat consulta con `search_documents` (18-D): embeddings de consulta `RETRIEVAL_QUERY`, retrieval híbrido, pasajes `untrusted` y citas documento/página/sección (CONTRACT §6.6). El rol `chat_ro` queda disponible para un cliente de solo lectura; la API del VPS usa el rol de servicio. La migración `063_chat_documents.sql` agrega el prompt y las settings del bloque documental.
+
+5.7. Schema analytics — uso agregado (Sprint 51)
+Migración `083_analytics.sql`. No se expone por PostgREST; solo `woll_api`
+tiene grants de lectura/escritura. Sin RLS porque el schema no es público.
+
+Tabla	Propósito
+analytics.page_views	Pageviews públicos con página, host de referencia, dispositivo, país/región/ciudad, hash diario de visitante, hash de sesión y request_id. Sin IP ni user-agent.
+analytics.chat_events	Respuestas del chat con ruta, tier, dominio, intent, pipeline, tools, latencia, estado y abstención. Sin pregunta ni historial.
+
+Índices: `created_at DESC`, página, país, visitante+fecha, dominio, intent,
+ruta y `response_id` único parcial. La RPC
+`public.analytics_purge_retention(p_days, p_dry_run)` borra eventos crudos por
+`created_at` y devuelve conteos; es `SECURITY DEFINER` y no toca otros schemas.
+El panel calcula los agregados al consultar; no hay tablas materializadas en
+el MVP.
 
 6. Frontend
 6.1. Entry point
