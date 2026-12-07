@@ -7,7 +7,7 @@ function fakeDb(rows = [], onQuery = null) {
   return {
     async query(sql, params) {
       if (onQuery) onQuery(sql, params);
-      return { rows };
+      return rows;
     },
   };
 }

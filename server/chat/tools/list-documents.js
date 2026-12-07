@@ -51,7 +51,7 @@ export async function runListDocuments(args = {}, deps = {}) {
     const db = deps.db || (await getDB());
     if (!db || typeof db.query !== "function") return unavailable(tag);
 
-    const { rows } = await db.query(
+    const result = await db.query(
       `WITH latest AS (
          SELECT DISTINCT ON (d.slug)
                 d.document_id, d.slug, d.title, d.publisher, d.published_at,
@@ -71,6 +71,7 @@ export async function runListDocuments(args = {}, deps = {}) {
         LIMIT $1`,
       [limit, tag]
     );
+    const rows = Array.isArray(result) ? result : result?.rows || [];
 
     const documents = rows.map((row) => ({
       slug: row.slug,
