@@ -45,6 +45,17 @@ La extensión agrega **16 indicadores** con ficha divulgativa, leyenda y selecto
 - Comparador lado a lado o “swipe” de dos fechas. Queda como mejora futura.
 - Cambios en la allowlist del proxy o nuevos servicios upstream.
 
+> **Actualización 2026-11-27 (post-cierre).** Se implementó el valor numérico
+> por píxel con Copernicus Statistical API en
+> `server/copernicus/statistics.js` y el endpoint público
+> `GET /api/wms-pixel-value`. El panel de clic (`js/utils/wmsFeatureInfo.js`)
+> ya no muestra los componentes RGB: pide el valor del indicador sobre un
+> buffer de 10 m y muestra media, mínimo, máximo, desviación y cantidad de
+> píxeles. La fecha del WMS (`TIME`) se usa como fecha del dato. La tool
+> `get_wms_statistics` amplía el mismo camino a comuna, GeoJSON, bbox,
+> histograma y umbrales. Requiere `COPERNICUS_CLIENT_ID/SECRET`. Decisión
+> completa en ADR 028.
+
 ## 3. Reglas del CONTRACT que aplican
 
 | Regla | Implicancia |

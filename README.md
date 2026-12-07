@@ -162,6 +162,8 @@ El mapa completo de carpetas y responsabilidades está en `docs/ARCHITECTURE.md`
 | `api/chat.js` | Vercel Function del chat (adapter delgado) | Cambios de CORS/método del endpoint, no de lógica |
 | `api/proxy.js` | Proxy cerrado de servicios externos | Agregar un servicio o ajustar CORS/timeout |
 | `api/arclim-geojson.js`, `api/stations-*.js`, `api/variable-*.js` | Adapters Vercel de datos climáticos/estaciones | Cambios de CORS/método, no de lógica |
+| `api/wms-pixel-value.js`, `server/handlers/wms-pixel-value.js`, `server/routes/wms.js`, `server/copernicus/pixel-cache.js` | Valor numérico de un indicador Copernicus en un punto (Statistical API, buffer y caché) | Cambiar el contrato del panel de píxel, el rate limit o la caché |
+| `js/utils/wmsFeatureInfo.js`, `js/utils/externalServices.js` | Panel de clic: valor numérico, estadísticas y escena; cliente del endpoint | Cambios de la barra de información satelital |
 | `docker-compose.yml`, `docker-compose.dev.yml`, `docker-compose.prod.yml` | Stack PostgreSQL + API + Nginx + ingest | Cambios de servicios, puertos o volúmenes |
 | `docker/api/Dockerfile`, `docker/postgres/Dockerfile` | Imágenes de API y PostgreSQL/PostGIS/pgvector | Cambios de runtime o versiones |
 | `deploy/nginx/` | TLS, estáticos, caché de proxy y `limit_req` | Cambios de borde, rutas o headers |
@@ -346,7 +348,7 @@ npm test                # tests con node:test
 npm run migrate         # migraciones al PostgreSQL local
 npm run migrate:status  # estado de migraciones
 npm run config:snapshot # valida/publica la config del visor
-npm run admin:user      # alta/rotación del usuario admin
+npm run admin:user      # alta/rotación del usuario admin (respaldo; el panel gestiona usuarios)
 npm run rag:worker      # worker de ingesta RAG
 npm run taxonomy:seed   # siembra dimensiones/grupos/capas desde el snapshot
 npm run taxonomy:compile # compila y publica la taxonomía

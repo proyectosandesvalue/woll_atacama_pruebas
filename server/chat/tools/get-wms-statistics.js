@@ -1,11 +1,11 @@
 /**
  * Tool: get_wms_statistics
  *
- * Estadísticas numéricas de un índice Copernicus para una comuna y un rango
- * de fechas. Usa Copernicus Statistical API (OAuth client credentials).
+ * Estadísticas numéricas de un índice Copernicus para un AOI y un rango de
+ * fechas. Usa Copernicus Statistical API (OAuth client credentials).
  *
- * A diferencia de `get_wms_pixel`, que devuelve RGB, esta tool devuelve
- * mean/min/max/stDev y una serie por intervalo.
+ * Acepta comuna, polígono GeoJSON, bbox o un punto con buffer. Devuelve
+ * media/min/max/stDev, serie por intervalo, histograma y umbrales.
  */
 
 import { getDB } from "../../db/pool.js";
@@ -15,6 +15,11 @@ import {
   getIndexSpec,
   supportsStatistics,
 } from "../../copernicus/statistics.js";
+import {
+  bboxPolygon,
+  pointBufferPolygon,
+  isPolygonGeometry,
+} from "../../copernicus/aoi.js";
 
 function pad(value) {
   return String(value).padStart(2, "0");
@@ -33,50 +38,6 @@ function defaultRange() {
 
 function isValidDate(value) {
   return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value);
-}
-
-/**
- * Convierte un bbox [west,south,east,north] en polígono GeoJSON.
- * @param {number[]} bbox
- */
-export function bboxPolygon(bbox) {
-  const [west, south, east, north] = bbox.map(Number);
-  return {
-    type: "Polygon",
-    coordinates: [
-      [
-        [west, south],
-        [east, south],
-        [east, north],
-        [west, north],
-        [west, south],
-      ],
-    ],
-  };
-}
-
-/**
- * Crea un cuadrado aproximado alrededor de un punto.
- * @param {number} lat
- * @param {number} lon
- * @param {number} meters
- */
-export function pointBufferPolygon(lat, lon, meters) {
-  const dLat = meters / 111320;
-  const dLon = meters / (111320 * Math.max(0.01, Math.cos((lat * Math.PI) / 180)));
-  return {
-    geometry: bboxPolygon([lon - dLon, lat - dLat, lon + dLon, lat + dLat]),
-    bbox: [lon - dLon, lat - dLat, lon + dLon, lat + dLat],
-  };
-}
-
-function isPolygonGeometry(geometry) {
-  return (
-    geometry &&
-    typeof geometry === "object" &&
-    (geometry.type === "Polygon" || geometry.type === "MultiPolygon") &&
-    Array.isArray(geometry.coordinates)
-  );
 }
 
 async function resolveAoi({
@@ -150,8 +111,9 @@ export default {
       name: "get_wms_statistics",
       description:
         "Calcula estadísticas numéricas de un índice Copernicus (NDVI, NDWI, " +
-        "NDCI, EVI, SAVI, etc.) para una comuna y un rango de fechas. " +
-        "Devuelve media, mínimo, máximo, desviación estándar y serie temporal. " +
+        "NDCI, EVI, SAVI, etc.) para un AOI y un rango de fechas. Acepta " +
+        "comuna, polígono GeoJSON, bbox o punto con buffer. Devuelve media, " +
+        "mínimo, máximo, desviación, serie temporal, histograma y umbrales. " +
         "Requiere COPERNICUS_CLIENT_ID/SECRET en el servidor.",
       parameters: {
         type: "object",

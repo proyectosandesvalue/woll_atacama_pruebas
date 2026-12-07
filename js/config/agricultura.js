@@ -811,7 +811,7 @@ const agriculturaConfig = {
       range: {
         text: "No es un índice numérico: es una composición de bandas que resalta cultivos, suelo desnudo y vegetación. Los colores no tienen un rango único.",
       },
-      note: "El mapa usa una combinación de bandas para resaltar cultivos y suelo. Rojo, Verde y Azul son las partes del color del píxel; no representan un índice numérico.",
+      note: "El mapa usa una combinación de bandas para resaltar cultivos y suelo. Al hacer clic, el visor intenta mostrar el valor numérico del indicador; si la composición no tiene fórmula, informa que no está disponible.",
       legend: {
         type: "note",
         text: "Composición de bandas 11 (SWIR), 8A (NIR) y 2 (azul).",
@@ -825,7 +825,7 @@ const agriculturaConfig = {
       range: {
         text: "No es un índice numérico: es una imagen de color natural. Los valores RGB representan la intensidad de la luz reflejada en las bandas roja, verde y azul.",
       },
-      note: "Imagen de color natural. Los valores de abajo son las intensidades de rojo, verde y azul.",
+      note: "Imagen de color natural. No tiene un índice numérico asociado; el visor informa esa limitación al hacer clic.",
       collection: "DSS2",
       legend: {
         type: "note",

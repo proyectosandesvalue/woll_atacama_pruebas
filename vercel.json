@@ -8,6 +8,10 @@
     "api/proxy.js": {
       "maxDuration": 60,
       "excludeFiles": "{geojson/**,db/**,scripts/**,docs/**,rag/**,js/**,css/**,assets/**,help.html,index.html,session_export.md,skills-lock.json}"
+    },
+    "api/wms-pixel-value.js": {
+      "maxDuration": 30,
+      "excludeFiles": "{geojson/**,db/**,scripts/**,docs/**,rag/**,help.html,session_export.md,skills-lock.json}"
     }
   },
   "rewrites": [

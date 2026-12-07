@@ -3,26 +3,29 @@
  *
  * Al hacer clic en el mapa:
  *   1. Busca capas WMS visibles con `wmsFeatureInfo` en su configuración.
- *   2. Consulta GetFeatureInfo JSON para el píxel clickeado.
- *   3. Muestra nombre del indicador, descripción, valores y metadatos de la
+ *   2. Consulta `GetFeatureInfo` para obtener la escena visible (fecha,
+ *      nubosidad, ID) y luego pide el valor numérico a
+ *      `/api/wms-pixel-value`, que usa Statistical API sobre un buffer de
+ *      10 m. Así el número corresponde a la fecha de la imagen mostrada.
+ *   3. Muestra el valor numérico, sus estadísticas y los metadatos de la
  *      escena en `#sidebarInfo`.
  *
- * Los valores de las capas de visualización (NDVI, Agriculture, Moisture)
- * son RGB; para un índice numérico hace falta una capa de 1 banda.
+ * El WMS visual devuelve RGB (`out1/out2/out3`), no el índice. Por eso el
+ * valor numérico no se deduce del color: se calcula con el evalscript de
+ * `server/copernicus/statistics.js`.
  */
 
 import { appState } from "../store/appState.js";
-import { fetchCopernicusFeatureInfo } from "./externalServices.js";
+import {
+  fetchCopernicusFeatureInfo,
+  fetchWmsPixelValue,
+} from "./externalServices.js";
 import { escapeHtml } from "./helpers.js";
 import { createContextLogger } from "./logger.js";
 
 const log = createContextLogger("WmsFeatureInfo");
 
 let activeController = null;
-
-function clamp(value, min, max) {
-  return Math.min(max, Math.max(min, value));
-}
 
 function getDisplayName(config, fallback) {
   return config?.wmsFeatureInfo?.title || config?.nombrePersonalizado || fallback;
@@ -51,11 +54,13 @@ function getMaxcc(layer) {
   return new URLSearchParams(query).get("MAXCC");
 }
 
-function formatValue(value, config) {
+function formatValue(value, config, { integer = false } = {}) {
   const number = Number(value);
   if (!Number.isFinite(number)) return escapeHtml(String(value ?? "—"));
-  const decimals = config?.wmsFeatureInfo?.decimals;
-  return Number.isInteger(decimals) ? number.toFixed(decimals) : String(number);
+  if (integer) return escapeHtml(String(Math.round(number)));
+  const configured = config?.wmsFeatureInfo?.decimals;
+  const decimals = Number.isInteger(configured) ? configured : 3;
+  return escapeHtml(String(Number(number.toFixed(decimals))));
 }
 
 function showInfo(title, html) {
@@ -102,37 +107,31 @@ function buildRangeBar(legend) {
   `;
 }
 
-function renderFeature(name, config, feature, { showHeader }) {
-  const props = feature?.properties || {};
-  const bands = config?.wmsFeatureInfo?.bands || {};
-  const outEntries = Object.entries(props).filter(
-    ([key, value]) => /^out\d+$/i.test(key) && value !== null && value !== undefined
+function hasNumericValue(numeric) {
+  return (
+    numeric !== null &&
+    numeric !== undefined &&
+    numeric.value !== null &&
+    numeric.value !== undefined &&
+    numeric.value !== "" &&
+    Number.isFinite(Number(numeric.value))
   );
+}
 
-  const primaryKey =
-    config?.wmsFeatureInfo?.primary ||
-    (config?.wmsFeatureInfo?.kind === "value" ? outEntries[0]?.[0] : null);
-  const primaryValue = primaryKey ? props[primaryKey] : null;
-  const primaryLabel =
-    config?.wmsFeatureInfo?.primaryLabel || bands[primaryKey] || "Valor";
-
+export function renderFeature(name, config, feature, { showHeader, numeric = null } = {}) {
+  const props = feature?.properties || {};
   const displayName = getDisplayName(config, name);
   const description = config?.wmsFeatureInfo?.description || "";
+  const hasNumeric = hasNumericValue(numeric);
 
-  const headerHtml = showHeader
-    ? `
-      <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
-        <span class="material-symbols-outlined" style="font-size: 18px; color: var(--color-brand-text);">satellite_alt</span>
-        <strong style="font-size: 0.95rem;">${escapeHtml(displayName)}</strong>
-      </div>
-    `
-    : "";
+  if (!hasNumeric) {
+    const reason =
+      numeric?.message ||
+      "No hay valor numérico para este indicador en el punto y la fecha seleccionados.";
+    return renderError(name, config, reason, { showHeader });
+  }
 
-  const descriptionHtml = description
-    ? `<p style="margin: 0 0 14px; font-size: 0.82rem; color: var(--text-secondary); line-height: 1.55;">${escapeHtml(description)}</p>`
-    : "";
-
-  const range = config?.wmsFeatureInfo?.range;
+  const range = numeric.range || config?.wmsFeatureInfo?.range;
   const rangeHtml = range?.text
     ? `
       <div style="background: var(--bg-surface-2); padding: 10px 12px; border-radius: 8px; margin-bottom: 14px;">
@@ -147,73 +146,82 @@ function renderFeature(name, config, feature, { showHeader }) {
     `
     : "";
 
-  const primaryHtml =
-    primaryValue !== null && primaryValue !== undefined
-      ? `
-        <div style="background: var(--bg-surface-2); padding: 14px 16px; border-radius: 8px; border-left: 4px solid var(--color-brand-text); margin-bottom: 14px;">
-          <span style="display: block; font-size: 0.7rem; text-transform: uppercase; color: var(--text-tertiary); font-weight: 700; letter-spacing: 0.05em; margin-bottom: 2px;">
-            ${escapeHtml(primaryLabel)}
-          </span>
-          <span style="font-size: 1.7rem; font-weight: 800; color: var(--color-brand-text);">
-            ${formatValue(primaryValue, config)}
-          </span>
-        </div>
-      `
-      : "";
-
-  const rows = outEntries
-    .map(([key, value]) => {
-      const label = bands[key] || key.replace(/^out/i, "Valor ");
-      return `
-        <tr>
-          <td style="padding: 3px 0; color: var(--text-secondary);">${escapeHtml(label)}</td>
-          <td style="padding: 3px 0; text-align: right; font-variant-numeric: tabular-nums;">${formatValue(value, config)}</td>
-        </tr>
-      `;
-    })
-    .join("");
-
-  const rgb = ["out1", "out2", "out3"].map((key) => Number(props[key]));
-  const hasRgb = rgb.every((value) => Number.isFinite(value));
-  const colorHtml = hasRgb
-    ? (() => {
-        const channels = rgb.map((value) => Math.round(clamp(value, 0, 1) * 255));
-        const hex = `#${channels
-          .map((channel) => channel.toString(16).padStart(2, "0"))
-          .join("")}`;
-        return `
-          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
-            <span style="display: inline-block; width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--border-subtle); background: ${hex};"></span>
-            <span style="font-size: 0.8rem; color: var(--text-secondary);">Color del píxel <code style="font-size: 0.75rem;">${hex}</code></span>
-          </div>
-        `;
-      })()
+  const headerHtml = showHeader
+    ? `
+      <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+        <span class="material-symbols-outlined" style="font-size: 18px; color: var(--color-brand-text);">satellite_alt</span>
+        <strong style="font-size: 0.95rem;">${escapeHtml(displayName)}</strong>
+      </div>
+    `
     : "";
 
-  const valueHeading =
-    config?.wmsFeatureInfo?.kind === "rgb"
-      ? "Componentes del color del píxel"
-      : "Valor del píxel";
+  const descriptionHtml = description
+    ? `<p style="margin: 0 0 14px; font-size: 0.82rem; color: var(--text-secondary); line-height: 1.55;">${escapeHtml(description)}</p>`
+    : "";
 
-  const valueTableHtml =
-    rows && !(config?.wmsFeatureInfo?.kind === "value" && outEntries.length === 1)
-      ? `
-      <div style="font-size: 0.7rem; text-transform: uppercase; color: var(--text-tertiary); font-weight: 700; letter-spacing: 0.05em; margin-bottom: 4px;">
-        ${valueHeading}
+  const valueHtml = `
+    <div style="background: var(--bg-surface-2); padding: 14px 16px; border-radius: 8px; border-left: 4px solid var(--color-brand-text); margin-bottom: 14px;">
+      <span style="display: block; font-size: 0.7rem; text-transform: uppercase; color: var(--text-tertiary); font-weight: 700; letter-spacing: 0.05em; margin-bottom: 2px;">
+        ${escapeHtml(numeric.indicator || "Valor del indicador")}
+      </span>
+      <span style="font-size: 1.7rem; font-weight: 800; color: var(--color-brand-text);">
+        ${formatValue(numeric.value, config)}
+      </span>
+      <span style="font-size: 0.8rem; color: var(--text-secondary); margin-left: 4px;">
+        ${numeric.unit && numeric.unit !== "índice" ? escapeHtml(numeric.unit) : ""}
+      </span>
+      <div style="margin-top: 4px; font-size: 0.72rem; color: var(--text-tertiary);">
+        Media del buffer de ${escapeHtml(String(numeric.buffer_m ?? 10))} m
+        ${numeric.sampleCount ? `· ${escapeHtml(String(numeric.sampleCount))} píxeles` : ""}
       </div>
-      <table style="width: 100%; font-size: 0.8rem; border-collapse: collapse; margin-bottom: 14px;">${rows}</table>
-    `
-      : "";
+    </div>
+  `;
 
-  const date = props.date ? escapeHtml(String(props.date)) : "—";
-  const time = props.time ? escapeHtml(String(props.time)) : "";
-  const cloud =
-    props.cloudCoverPercentage !== undefined && props.cloudCoverPercentage !== null
-      ? `${escapeHtml(String(props.cloudCoverPercentage))}%`
-      : "—";
-  const sceneId = props.id ? escapeHtml(String(props.id)) : "—";
-  const note = config?.wmsFeatureInfo?.note
-    ? `<p style="margin: 10px 0 0; font-size: 0.72rem; color: var(--text-tertiary); line-height: 1.4;">${escapeHtml(config.wmsFeatureInfo.note)}</p>`
+  const statsRows = [
+    ["Mínimo", numeric.min, false],
+    ["Máximo", numeric.max, false],
+    ["Desviación", numeric.stDev, false],
+    ["Píxeles válidos", numeric.sampleCount, true],
+  ]
+    .filter(([, value]) => value !== null && value !== undefined)
+    .map(
+      ([label, value, integer]) => `
+        <tr>
+          <td style="padding: 3px 0; color: var(--text-secondary);">${escapeHtml(label)}</td>
+          <td style="padding: 3px 0; text-align: right; font-variant-numeric: tabular-nums;">${formatValue(value, config, { integer })}</td>
+        </tr>
+      `
+    )
+    .join("");
+
+  const statsHtml = statsRows
+    ? `
+      <div style="font-size: 0.7rem; text-transform: uppercase; color: var(--text-tertiary); font-weight: 700; letter-spacing: 0.05em; margin-bottom: 4px;">
+        Estadísticas del buffer
+      </div>
+      <table style="width: 100%; font-size: 0.8rem; border-collapse: collapse; margin-bottom: 14px;">${statsRows}</table>
+    `
+    : "";
+
+  const date = numeric.date || props.date || "—";
+  const time = props.time ? ` · ${escapeHtml(String(props.time))}` : "";
+  const hasScene = Boolean(props.id || props.date || props.time);
+  const sceneHtml = hasScene
+    ? `
+      <div style="font-size: 0.78rem; color: var(--text-secondary); line-height: 1.5; border-top: 1px solid var(--border-subtle); padding-top: 8px;">
+        <div style="font-size: 0.7rem; text-transform: uppercase; color: var(--text-tertiary); font-weight: 700; letter-spacing: 0.05em; margin-bottom: 4px;">Escena</div>
+        <div><strong>Fecha:</strong> ${escapeHtml(String(date))}${time}</div>
+        <div><strong>Nubosidad:</strong> ${escapeHtml(String(props.cloudCoverPercentage ?? "—"))}${props.cloudCoverPercentage !== undefined && props.cloudCoverPercentage !== null ? "%" : ""}</div>
+        <div style="word-break: break-all;"><strong>Escena:</strong> ${props.id ? escapeHtml(String(props.id)) : "—"}</div>
+      </div>
+    `
+    : `
+      <div style="font-size: 0.78rem; color: var(--text-secondary); line-height: 1.5; border-top: 1px solid var(--border-subtle); padding-top: 8px;">
+        <div><strong>Fecha del dato:</strong> ${escapeHtml(String(date))}</div>
+      </div>
+    `;
+  const note = numeric.note
+    ? `<p style="margin: 10px 0 0; font-size: 0.72rem; color: var(--text-tertiary); line-height: 1.4;">${escapeHtml(numeric.note)}</p>`
     : "";
 
   return `
@@ -221,15 +229,9 @@ function renderFeature(name, config, feature, { showHeader }) {
       ${headerHtml}
       ${descriptionHtml}
       ${rangeHtml}
-      ${primaryHtml}
-      ${colorHtml}
-      ${valueTableHtml}
-      <div style="font-size: 0.78rem; color: var(--text-secondary); line-height: 1.5; border-top: 1px solid var(--border-subtle); padding-top: 8px;">
-        <div style="font-size: 0.7rem; text-transform: uppercase; color: var(--text-tertiary); font-weight: 700; letter-spacing: 0.05em; margin-bottom: 4px;">Escena</div>
-        <div><strong>Fecha:</strong> ${date}${time ? ` · ${time}` : ""}</div>
-        <div><strong>Nubosidad:</strong> ${cloud}</div>
-        <div style="word-break: break-all;"><strong>Escena:</strong> ${sceneId}</div>
-      </div>
+      ${valueHtml}
+      ${statsHtml}
+      ${sceneHtml}
       ${note}
     </div>
   `;
@@ -253,6 +255,11 @@ function renderError(name, config, message, { showHeader }) {
 }
 
 async function handleMapClick(map, event) {
+  if (activeController) {
+    activeController.abort();
+    activeController = null;
+  }
+
   const layers = getVisibleCopernicusLayers(map);
   if (layers.length === 0) return;
 
@@ -261,13 +268,12 @@ async function handleMapClick(map, event) {
     ? getDisplayName(layers[0].config, layers[0].name)
     : "Información del píxel";
 
-  if (activeController) activeController.abort();
   activeController = new AbortController();
   const { signal } = activeController;
 
   showInfo(
     panelTitle,
-    `<p class="text-muted small" style="margin: 0;">Consultando ${layers.length} capa(s)…</p>`
+    `<p class="text-muted small" style="margin: 0;">Calculando el valor del indicador para ${layers.length} capa(s)…</p>`
   );
 
   const size = map.getSize();
@@ -292,20 +298,63 @@ async function handleMapClick(map, event) {
       point.y + halfY,
     ].join(",");
 
-    const data = await fetchCopernicusFeatureInfo({
-      layer: layer.wmsParams.layers,
-      bbox,
-      width: 1,
-      height: 1,
-      i: 0,
-      j: 0,
-      time: layer.wmsParams.TIME || null,
-      crs: layer.wmsParams.crs || crs.code || "EPSG:3857",
-      maxcc: getMaxcc(layer) ?? config.wmsMaxcc ?? 30,
-      signal,
-    });
+    const selectedTime = layer.wmsParams.TIME || config.wmsTime || "";
+    const selectedDate = selectedTime
+      ? String(selectedTime).split("/")[0].slice(0, 10)
+      : null;
+    const layerId = layer._layerName || config.layerId || name;
 
-    return { name, config, data };
+    // GetFeatureInfo es rápido y entrega la fecha de la escena que el WMS
+    // está mostrando. Si el usuario no eligió fecha, usamos esa fecha para
+    // que el valor numérico corresponda a la imagen visible.
+    let feature = null;
+    let featureError = null;
+    try {
+      const data = await fetchCopernicusFeatureInfo({
+        layer: layer.wmsParams.layers,
+        bbox,
+        width: 1,
+        height: 1,
+        i: 0,
+        j: 0,
+        time: layer.wmsParams.TIME || null,
+        crs: layer.wmsParams.crs || crs.code || "EPSG:3857",
+        maxcc: getMaxcc(layer) ?? config.wmsMaxcc ?? 30,
+        signal,
+      });
+      feature = data?.data?.features?.[0] || null;
+    } catch (err) {
+      featureError = err;
+    }
+
+    const sceneDate = feature?.properties?.date
+      ? String(feature.properties.date).slice(0, 10)
+      : null;
+    const numericDate = selectedDate || sceneDate || null;
+
+    let numeric = null;
+    let numericError = null;
+    try {
+      numeric = await fetchWmsPixelValue({
+        layerId,
+        lat: event.latlng.lat,
+        lon: event.latlng.lng,
+        date: numericDate,
+        bufferM: 10,
+        signal,
+      });
+    } catch (err) {
+      numericError = err;
+    }
+
+    return {
+      name,
+      config,
+      feature,
+      numeric,
+      featureError,
+      numericError,
+    };
   });
 
   let results;
@@ -328,25 +377,59 @@ async function handleMapClick(map, event) {
       const layerInfo = layers[index] || {};
       const config = layerInfo.config;
       const name = layerInfo.name || "Capa";
+      const showHeader = !singleLayer;
 
       if (result.status === "rejected") {
         if (result.reason?.name === "AbortError") return "";
-        return renderError(name, config, "No se pudo obtener información de esta capa.", {
-          showHeader: !singleLayer,
+        return renderError(
+          name,
+          config,
+          "No se pudo obtener información de esta capa.",
+          { showHeader }
+        );
+      }
+
+      const { feature, numeric, numericError } = result.value || {};
+      const hasNumeric = hasNumericValue(numeric);
+
+      if (hasNumeric) {
+        // El valor numérico es el dato principal; la escena (fecha,
+        // nubosidad, id) es contexto opcional de GetFeatureInfo.
+        return renderFeature(name, config, feature || {}, {
+          showHeader,
+          numeric,
         });
       }
 
-      const feature = result.value?.data?.features?.[0];
+      if (numeric && numeric.message) {
+        return renderFeature(name, config, feature || {}, {
+          showHeader,
+          numeric,
+        });
+      }
+
+      if (numericError) {
+        if (numericError.name === "AbortError") return "";
+        log.warn("Sin valor numérico del píxel:", numericError.message || numericError);
+        return renderError(
+          name,
+          config,
+          numericError.message ||
+            "No se pudo calcular el valor numérico del indicador.",
+          { showHeader }
+        );
+      }
+
       if (!feature) {
         return renderError(
           name,
           config,
           "Sin datos en este píxel para el área y fecha consultadas.",
-          { showHeader: !singleLayer }
+          { showHeader }
         );
       }
 
-      return renderFeature(name, config, feature, { showHeader: !singleLayer });
+      return renderFeature(name, config, feature, { showHeader, numeric });
     })
     .filter(Boolean);
 

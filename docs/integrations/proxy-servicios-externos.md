@@ -152,26 +152,25 @@ algún día del extremo más antiguo. Si se necesita precisión total, aumentar
 1. Calcula un `BBOX` de un píxel de pantalla alrededor del clic y consulta
    `GetFeatureInfo` con `WIDTH=1`, `HEIGHT=1`, `I=0`, `J=0`,
    `INFO_FORMAT=application/json`, el `TIME` seleccionado y `MAXCC`. Es más
-   rápido y estable que pedir la imagen completa del viewport.
-2. Muestra en `#sidebarInfo` el nombre del indicador, una descripción
-   breve para usuarios no especialistas, el color/valor del píxel y los
-   metadatos de la escena (fecha, hora, nubosidad e ID). No muestra
-   coordenadas ni el índice I/J.
+   rápido y estable que pedir la imagen completa del viewport. De esta
+   respuesta solo se usan fecha, hora, nubosidad e ID de escena.
+2. Con la fecha de la escena visible (o el `TIME` elegido), pide
+   `GET /api/wms-pixel-value?layer_id=<id>&lat=<lat>&lon=<lon>&date=<YYYY-MM-DD>&buffer_m=10`.
+   El backend ejecuta el evalscript numérico de
+   `server/copernicus/statistics.js` con Copernicus Statistical API sobre un
+   buffer pequeño (10 m por defecto). Devuelve media, mínimo, máximo,
+   desviación, cantidad de píxeles y fecha del dato.
+3. Muestra en `#sidebarInfo` el valor numérico del indicador, su rango,
+   estadísticas del buffer y los metadatos de la escena. No muestra los
+   componentes RGB.
 
 Las capas actuales (`NDVI`, `AGRICULTURE`, `MOISTURE-INDEX`,
 `TRUE-COLOR-S2L2A`) son visualizaciones en color: `out1..out3` son RGB.
-Para mostrar un índice numérico grande se necesita una capa de **1 banda**
-en la instancia y configurar:
-
-```js
-wmsFeatureInfo: {
-  kind: "value",
-  primary: "out1",
-  primaryLabel: "NDVI",
-  decimals: 3,
-  bands: { out1: "NDVI" },
-}
-```
+El WMS no permite reconstruir el índice numérico desde el color. Por eso el
+panel usa Statistical API y no `GetFeatureInfo` para el valor. Si una capa no
+tiene fórmula en `INDEX_SPECS`, el panel informa que no hay valor numérico
+implementado. La tool `get_wms_pixel` conserva el RGB como metadato de escena,
+pero la UI ya no lo usa como valor principal. Decisión completa en ADR 028.
 
 ### Leyenda
 
@@ -204,13 +203,19 @@ También acepta `type: "note"` (texto) o `items: [{ color, label }]`.
 COPERNICUS_INSTANCE_ID=...
 # INSTANCE_ID=...
 
-# Solo si se implementa Statistical API u ODP (no lo usa el proxy OGC).
+# Statistical API: estadísticas y valor numérico del píxel.
 COPERNICUS_CLIENT_ID=...
 COPERNICUS_CLIENT_SECRET=...
 
 PROXY_RATE_LIMIT_PER_MIN=600
 PROXY_RATE_LIMIT_BURST=120
 PROXY_TIMEOUT_MS=25000
+
+# Rate limit del panel de píxel (`/api/wms-pixel-value`).
+WMS_PIXEL_RATE_LIMIT_PER_MIN=60
+WMS_PIXEL_RATE_LIMIT_BURST=20
+WMS_PIXEL_CACHE_TTL_MS=300000
+WMS_PIXEL_CACHE_MAX=500
 ```
 
 El `CLIENT_SECRET` nunca debe llegar al navegador. El `INSTANCE_ID` tampoco
@@ -220,12 +225,14 @@ se envía al cliente: el proxy lo inyecta.
 
 - El frontend usa `/api/proxy` relativo: en producción la Function y el visor
   comparten origen, así que no hay CORS de por medio.
-- `vercel.json` asigna `maxDuration: 60` a `api/proxy.js` y excluye del bundle
-  el frontend, `geojson/`, `db/`, `scripts/`, `docs/` y `rag/`.
+- `vercel.json` asigna `maxDuration: 60` a `api/proxy.js`, `maxDuration: 30`
+  a `api/wms-pixel-value.js` y excluye del bundle el frontend, `geojson/`,
+  `db/`, `scripts/`, `docs/` y `rag/`.
 - Variables mínimas en el proyecto de Vercel (Production y Preview):
   - `COPERNICUS_INSTANCE_ID` (o `INSTANCE_ID` por compatibilidad).
   - `COPERNICUS_CLIENT_ID` / `COPERNICUS_CLIENT_SECRET` solo si se usa
-    Statistical API u ODP desde el backend; el proxy WMS/WFS no las necesita.
+    Statistical API (estadísticas del chat y valor numérico del píxel) u ODP
+    desde el backend; el proxy WMS/WFS no las necesita.
   - `ALLOWED_ORIGINS` es opcional en producción por ser mismo origen; en local
     ya está configurado.
 - Verificación después del deploy:
@@ -304,6 +311,8 @@ reenvía desde el navegador.
   `NDYI`, `ARI_1`, `NDWI`, `NDCI`, `MSI`, `MDMI`, `WIW`.
 - WMS `GetMap`: 200, `image/png`.
 - WMS `GetFeatureInfo`: 200, `application/json`, con `out1..out4`.
+- `GET /api/wms-pixel-value`: valor numérico del indicador vía Statistical API
+  sobre un buffer de 10 m (requiere `COPERNICUS_CLIENT_ID/SECRET`).
 - WFS `GetFeature`: 200, `application/json`, footprints L2A.
 - WFS enero/febrero 2019: 12 fechas por mes en el viewport de prueba.
 - WMS `TIME=2019-01-04/2019-01-04`: 200, `image/png` con imagen histórica.

@@ -2,8 +2,8 @@
  * Ficha común de las capas WMS de Copernicus Data Space Ecosystem.
  *
  * Centraliza los campos que comparten todas las capas satelitales:
- * fecha, nubosidad, bandas RGB y la nota que explica que el panel
- * muestra color, no el valor numérico del índice.
+ * fecha, nubosidad, leyenda y la nota que explica que el color es una
+ * guía visual, mientras el valor numérico se calcula con Statistical API.
  */
 
 const DEFAULT_BANDS = Object.freeze({
@@ -14,7 +14,7 @@ const DEFAULT_BANDS = Object.freeze({
 });
 
 export const COPERNICUS_RGB_NOTE =
-  "El mapa usa colores para representar el índice. Rojo, Verde y Azul son las partes del color del píxel, no el valor del índice. Para obtener un número único se necesita una capa que entregue solo el valor del índice.";
+  "El mapa usa colores para representar el índice. Al hacer clic, el visor calcula el valor numérico del indicador con Copernicus Statistical API sobre un buffer de 10 m. El color de la imagen es solo una guía visual.";
 
 /**
  * Crea la configuración de una capa WMS de Copernicus.

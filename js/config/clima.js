@@ -725,7 +725,7 @@ const climaConfig = {
         max: 1,
         text: "Valores bajo -0.4 indican superficies secas; entre -0.4 y 0.1, humedad intermedia; sobre 0.1, mayor humedad en vegetación o suelo.",
       },
-      note: "El mapa clasifica el índice en tres colores: marrón para seco, beige para humedad intermedia y azul para húmedo. Rojo, Verde y Azul son las partes del color del píxel, no el valor del índice.",
+      note: "El mapa clasifica el índice en tres colores: marrón para seco, beige para humedad intermedia y azul para húmedo. El valor numérico del MDMI se calcula con Statistical API al hacer clic.",
       legend: {
         type: "items",
         items: [

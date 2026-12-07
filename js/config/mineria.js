@@ -614,7 +614,7 @@ const mineriaConfig = {
       range: {
         text: "Es una composición de color RGB, no un valor numérico único: los colores no tienen un rango.",
       },
-      note: "Composición de bandas 12 (SWIR2), 11 (SWIR1) y 4 (rojo). Rojo, Verde y Azul son las partes del color del píxel, no un índice.",
+      note: "Composición de bandas 12 (SWIR2), 11 (SWIR1) y 4 (rojo). No tiene un índice numérico único; el visor informa esa limitación al hacer clic.",
       collection: "DSS2",
       legend: {
         type: "note",

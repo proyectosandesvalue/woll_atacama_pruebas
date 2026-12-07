@@ -8,6 +8,7 @@
  */
 
 import { applyCors } from "../utils/cors.js";
+import { getClientIp } from "../utils/request.js";
 
 /**
  * @param {object} req
@@ -33,7 +34,10 @@ export async function respondWithHandler(req, res, handler, opts = {}) {
   }
 
   try {
-    const result = await handler(req.query || {});
+    const result = await handler(req.query || {}, {
+      ip: getClientIp(req),
+      env: process.env,
+    });
     res.status(result.status);
     for (const [name, value] of Object.entries(result.headers || {})) {
       res.setHeader(name, value);

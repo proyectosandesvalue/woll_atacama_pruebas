@@ -248,6 +248,49 @@ export async function fetchCopernicusFeatureInfo(opts) {
 }
 
 /**
+ * Pide el valor numérico de un indicador Copernicus en un punto.
+ *
+ * Usa el buffer pequeño del servidor (por defecto 10 m) y Statistical API.
+ * No usa GetFeatureInfo: el WMS visual devuelve RGB, no el índice.
+ *
+ * @param {{
+ *   layerId: string,
+ *   lat: number,
+ *   lon: number,
+ *   date?: string|null,
+ *   bufferM?: number,
+ *   signal?: AbortSignal
+ * }} opts
+ * @returns {Promise<object>}
+ */
+export async function fetchWmsPixelValue({
+  layerId,
+  lat,
+  lon,
+  date = null,
+  bufferM = 10,
+  signal,
+}) {
+  const params = new URLSearchParams({
+    layer_id: layerId,
+    lat: String(lat),
+    lon: String(lon),
+    buffer_m: String(bufferM),
+  });
+  if (date) params.set("date", date);
+
+  const response = await fetch(`/api/wms-pixel-value?${params.toString()}`, {
+    signal,
+    headers: { Accept: "application/json" },
+  });
+  const body = await response.json().catch(() => null);
+  if (!response.ok || !body?.ok) {
+    throw new Error(body?.error || `Valor numérico respondió ${response.status}.`);
+  }
+  return body;
+}
+
+/**
  * Construye la URL de un snapshot de NASA Worldview a través del proxy.
  *
  * @param {{

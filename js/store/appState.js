@@ -90,12 +90,15 @@ appState.mapReady = new Promise((resolve, reject) => {
   appState._resolveMapReady = resolve;
   appState._rejectMapReady = reject;
 });
-setTimeout(() => {
+const mapReadyTimeout = setTimeout(() => {
   if (!appState.map) {
     const err = new Error("Timeout: el mapa no se inicializó en 15 segundos.");
     if (appState._rejectMapReady) appState._rejectMapReady(err);
   }
 }, 15000);
+// En Node (tests/scripts) no debe mantener el proceso vivo; en el navegador
+// el valor es un number y `unref` no existe.
+mapReadyTimeout?.unref?.();
 
 // Evitar unhandled rejection si nadie escucha el rechazo del mapReady.
 // `script.js` hace `await appState.mapReady` dentro de un try/catch, pero

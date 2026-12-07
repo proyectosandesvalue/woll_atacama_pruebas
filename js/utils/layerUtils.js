@@ -351,6 +351,7 @@ export async function cargarCapaIndividual(capaNombre, temaKey, temasConfig, isI
           );
         }
         wmsLayer.addTo(appState.map);
+        wmsLayer._layerName = capaNombre;
         addLayer(capaNombre, wmsLayer);
         markLayerAsLoaded(capaNombre);
         applySavedOpacity(capaNombre);
