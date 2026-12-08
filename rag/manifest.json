@@ -1381,5 +1381,222 @@
       "normativa",
       "plantas"
     ]
+  },
+  {
+    "file": "inbox/legal/mineria/ley-18248-codigo-mineria.pdf",
+    "slug": "ley-18248-codigo-mineria",
+    "title": "Ley 18.248, Código de Minería",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=29668",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "1983-10-14",
+    "copyright_cleared": true,
+    "tags": [
+      "bcn",
+      "codigo-de-mineria",
+      "concesiones",
+      "exploracion",
+      "explotacion",
+      "mineria",
+      "normativa"
+    ]
+  },
+  {
+    "file": "inbox/legal/mineria/ley-18097-concesiones-mineras.pdf",
+    "slug": "ley-18097-concesiones-mineras",
+    "title": "Ley 18.097, Ley Orgánica Constitucional sobre Concesiones Mineras",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=29522",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "1982-01-21",
+    "copyright_cleared": true,
+    "tags": [
+      "bcn",
+      "concesiones",
+      "constitucional",
+      "mineria",
+      "normativa",
+      "propiedad-minera"
+    ]
+  },
+  {
+    "file": "inbox/legal/mineria/ley-20551-cierre-faenas.pdf",
+    "slug": "ley-20551-cierre-faenas",
+    "title": "Ley 20.551, regula el cierre de faenas e instalaciones mineras",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1032158",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2011-11-11",
+    "copyright_cleared": true,
+    "tags": [
+      "bcn",
+      "cierre-de-faenas",
+      "garantias",
+      "mineria",
+      "normativa",
+      "relaves",
+      "sernageomin"
+    ]
+  },
+  {
+    "file": "inbox/legal/mineria/ley-21169-cierre-faenas.pdf",
+    "slug": "ley-21169-cierre-faenas",
+    "title": "Ley 21.169, modifica la Ley 20.551 sobre cierre de faenas mineras",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1134002",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2019-07-18",
+    "copyright_cleared": true,
+    "tags": [
+      "bcn",
+      "cierre-de-faenas",
+      "garantias",
+      "mineria",
+      "normativa",
+      "relaves"
+    ]
+  },
+  {
+    "file": "inbox/legal/mineria/ds-248-2007-relaves.pdf",
+    "slug": "ds-248-2007-relaves",
+    "title": "D.S. N° 248 de 2007, reglamento de depósitos de relaves",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=259901",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2007-04-11",
+    "copyright_cleared": true,
+    "tags": [
+      "bcn",
+      "depositos",
+      "mineria",
+      "normativa",
+      "relaves",
+      "seguridad",
+      "sernageomin"
+    ]
+  },
+  {
+    "file": "inbox/legal/mineria/ds-132-2004-seguridad-minera.pdf",
+    "slug": "ds-132-2004-seguridad-minera",
+    "title": "D.S. N° 132 de 2004, Reglamento de Seguridad Minera",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=221064",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2004-02-07",
+    "copyright_cleared": true,
+    "tags": [
+      "bcn",
+      "faenas",
+      "mineria",
+      "normativa",
+      "seguridad",
+      "sernageomin",
+      "trabajo"
+    ]
+  },
+  {
+    "file": "inbox/legal/mineria/ley-21649-codigo-mineria.pdf",
+    "slug": "ley-21649-codigo-mineria",
+    "title": "Ley 21.649, modifica el Código de Minería y la Ley 21.420",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1199624",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2023-12-30",
+    "copyright_cleared": true,
+    "tags": [
+      "amparo",
+      "bcn",
+      "codigo-de-mineria",
+      "mineria",
+      "normativa",
+      "tributacion"
+    ]
+  },
+  {
+    "file": "inbox/legal/mineria/ley-21853-codigo-mineria.pdf",
+    "slug": "ley-21853-codigo-mineria",
+    "title": "Ley 21.853, modifica el Código de Minería y las leyes 21.420 y 21.649",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1229799",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2026-11-05",
+    "copyright_cleared": true,
+    "tags": [
+      "amparo",
+      "bcn",
+      "codigo-de-mineria",
+      "mineria",
+      "normativa",
+      "patentes",
+      "tributacion"
+    ]
+  },
+  {
+    "file": "inbox/legal/mineria/ley-21420-exenciones-tributarias.pdf",
+    "slug": "ley-21420-exenciones-tributarias",
+    "title": "Ley 21.420, reduce o elimina exenciones tributarias que indica",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1172303",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2022-02-04",
+    "copyright_cleared": true,
+    "tags": [
+      "bcn",
+      "exenciones",
+      "inversion",
+      "mineria",
+      "normativa",
+      "royalty",
+      "tributacion"
+    ]
+  },
+  {
+    "file": "inbox/legal/mineria/ley-21770-autorizaciones-sectoriales.pdf",
+    "slug": "ley-21770-autorizaciones-sectoriales",
+    "title": "Ley 21.770, ley marco de autorizaciones sectoriales",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1216930",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2025-09-29",
+    "copyright_cleared": true,
+    "tags": [
+      "autorizaciones",
+      "bcn",
+      "mineria",
+      "normativa",
+      "permisos",
+      "sectores",
+      "seia"
+    ]
+  },
+  {
+    "file": "inbox/legal/mineria/ley-16744-accidentes-trabajo.pdf",
+    "slug": "ley-16744-accidentes-trabajo",
+    "title": "Ley 16.744, normas sobre accidentes del trabajo y enfermedades profesionales",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=28650",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "1968-02-01",
+    "copyright_cleared": true,
+    "tags": [
+      "accidentes",
+      "bcn",
+      "enfermedades-profesionales",
+      "mineria",
+      "normativa",
+      "seguridad",
+      "trabajo"
+    ]
   }
 ]

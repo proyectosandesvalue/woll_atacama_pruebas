@@ -1359,6 +1359,12 @@ y corrigió el `ON CONFLICT` del evento de chat antes del cierre.
 Bitácora cronológica descendente. Se actualiza al cierre de cada sesión.
 
 ### 2026-12-07
+- ✅ **Minería al RAG:** listado `rag/legal/mineria.json` con 11 normas
+  verificadas y 7 transversales reutilizadas desde agua. Cubre Código de
+  Minería, concesiones, cierre de faenas, relaves, seguridad minera,
+  actualizaciones 21.649/21.853, royalty, autorizaciones sectoriales y
+  accidentes del trabajo. Se descargaron y cargaron los 11 PDFs: 11/11
+  `ready`, 1.072 chunks. Checklist en `rag/legal/descarga-mineria.md`.
 - ✅ **Agricultura: exportación, almacenaje y transporte:** el listado de
   agricultura sube de 20 a 26 normas. Se agregaron el Decreto 602/1977
   (calidad y requisitos de exportación de frutas y hortalizas frescas), las

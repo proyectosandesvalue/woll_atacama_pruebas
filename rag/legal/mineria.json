@@ -1,0 +1,397 @@
+{
+  "version": 1,
+  "dimension": "mineria",
+  "updated_at": "2026-12-07",
+  "source": "BCN Ley Chile",
+  "policy": "Solo versión vigente. El ingester reemplaza la entrada del manifiesto cuando cambia el texto; no guarda versiones históricas.",
+  "license": "BCN Ley Chile: contenidos BCN bajo CC BY-NC-ND 4.0; los textos legales están fuera del ámbito de protección del derecho de autor. Atribución: 'Ley Chile – Biblioteca del Congreso Nacional' con fecha de obtención. Uso no comercial.",
+  "notes": [
+    "Listado alineado a las capas de js/config/mineria.js y al detalle de sus GeoJSON.",
+    "yacimientos, distritos_mineros y sonami_mapa_minero se explican con el Código de Minería y la Ley 18.097; relaves se explica con la Ley 20.551 y el D.S. 248/2007.",
+    "puertos y red_ferroviaria son infraestructura de apoyo: no tienen una norma minera específica y se cruzan con planificación, transporte y concesiones marítimas.",
+    "copernicus_swir es un índice satelital; no tiene norma asociada, solo metodología de teledetección.",
+    "Ley 21.853 es la actualización más reciente (noviembre 2026); verificar la consolidación del Código de Minería al descargar.",
+    "Ley 21.420 se incluye como norma tributaria/royalty por validación del usuario; no es una norma de operación minera.",
+    "Las normas transversales (Ley 19.300, D.S. 40/2012, Ley 21.455, Código de Aguas, Ley 21.435, D.S. 90 y D.S. 46) ya están en el listado de agua y no se duplican.",
+    "D.S. 594/1999 sobre condiciones sanitarias en lugares de trabajo queda como candidata pendiente de ID verificado.",
+    "La descarga es manual. Los textos legales están fuera del derecho de autor; la edición/metadatos de BCN están bajo CC BY-NC-ND 4.0. Para el corpus completo o uso comercial, solicitar autorización a la BCN."
+  ],
+  "norms": [
+    {
+      "slug": "ley-18248-codigo-mineria",
+      "title": "Ley 18.248, Código de Minería",
+      "category": "codigo_mineria",
+      "tipo": "Ley",
+      "numero": "18248",
+      "year": 1983,
+      "id_norma": 29668,
+      "bcn_query": "Ley 18248 Ley 18.248, Código de Minería",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=29668",
+      "published_at": "1983-10-14",
+      "tags": [
+        "mineria",
+        "codigo-de-mineria",
+        "concesiones",
+        "exploracion",
+        "explotacion"
+      ],
+      "layers": [
+        "yacimientos",
+        "distritos_mineros",
+        "sonami_mapa_minero"
+      ],
+      "relevance": "Marco general de las concesiones mineras, la exploración y la explotación de yacimientos.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ley-18097-concesiones-mineras",
+      "title": "Ley 18.097, Ley Orgánica Constitucional sobre Concesiones Mineras",
+      "category": "concesiones",
+      "tipo": "Ley",
+      "numero": "18097",
+      "year": 1982,
+      "id_norma": 29522,
+      "bcn_query": "Ley 18097 Ley 18.097, Ley Orgánica Constitucional sobre Concesiones Mineras",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=29522",
+      "published_at": "1982-01-21",
+      "tags": [
+        "mineria",
+        "concesiones",
+        "constitucional",
+        "propiedad-minera"
+      ],
+      "layers": [
+        "yacimientos",
+        "distritos_mineros",
+        "sonami_mapa_minero"
+      ],
+      "relevance": "Define la naturaleza, el alcance y las garantías de las concesiones mineras.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ley-20551-cierre-faenas",
+      "title": "Ley 20.551, regula el cierre de faenas e instalaciones mineras",
+      "category": "cierre_faenas",
+      "tipo": "Ley",
+      "numero": "20551",
+      "year": 2011,
+      "id_norma": 1032158,
+      "bcn_query": "Ley 20551 Ley 20.551, regula el cierre de faenas e instalaciones mineras",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1032158",
+      "published_at": "2011-11-11",
+      "tags": [
+        "mineria",
+        "cierre-de-faenas",
+        "relaves",
+        "garantias",
+        "sernageomin"
+      ],
+      "layers": [
+        "relaves_mineros_sernageomin",
+        "sonami_mapa_minero"
+      ],
+      "relevance": "Exige planes de cierre, garantías financieras y auditorías para faenas e instalaciones mineras.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ley-21169-cierre-faenas",
+      "title": "Ley 21.169, modifica la Ley 20.551 sobre cierre de faenas mineras",
+      "category": "cierre_faenas",
+      "tipo": "Ley",
+      "numero": "21169",
+      "year": 2019,
+      "id_norma": 1134002,
+      "bcn_query": "Ley 21169 Ley 21.169, modifica la Ley 20.551 sobre cierre de faenas mineras",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1134002",
+      "published_at": "2019-07-18",
+      "tags": [
+        "mineria",
+        "cierre-de-faenas",
+        "relaves",
+        "garantias"
+      ],
+      "layers": [
+        "relaves_mineros_sernageomin",
+        "sonami_mapa_minero"
+      ],
+      "relevance": "Actualiza el régimen de cierre de faenas y las exigencias de garantía.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ds-248-2007-relaves",
+      "title": "D.S. N° 248 de 2007, reglamento de depósitos de relaves",
+      "category": "relaves",
+      "tipo": "Decreto Supremo",
+      "numero": "248",
+      "year": 2007,
+      "id_norma": 259901,
+      "bcn_query": "Decreto Supremo 248 D.S. N° 248 de 2007, reglamento de depósitos de relaves",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=259901",
+      "published_at": "2007-04-11",
+      "tags": [
+        "mineria",
+        "relaves",
+        "depositos",
+        "sernageomin",
+        "seguridad"
+      ],
+      "layers": [
+        "relaves_mineros_sernageomin"
+      ],
+      "relevance": "Regula el diseño, construcción, operación, mantención y cierre de los depósitos de relaves.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ds-132-2004-seguridad-minera",
+      "title": "D.S. N° 132 de 2004, Reglamento de Seguridad Minera",
+      "category": "seguridad_minera",
+      "tipo": "Decreto Supremo",
+      "numero": "132",
+      "year": 2004,
+      "id_norma": 221064,
+      "bcn_query": "Decreto Supremo 132 D.S. N° 132 de 2004, Reglamento de Seguridad Minera",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=221064",
+      "published_at": "2004-02-07",
+      "tags": [
+        "mineria",
+        "seguridad",
+        "faenas",
+        "sernageomin",
+        "trabajo"
+      ],
+      "layers": [
+        "sonami_mapa_minero",
+        "relaves_mineros_sernageomin"
+      ],
+      "relevance": "Fija las condiciones de seguridad que deben cumplir las faenas mineras y sus instalaciones.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ley-21649-codigo-mineria",
+      "title": "Ley 21.649, modifica el Código de Minería y la Ley 21.420",
+      "category": "codigo_mineria",
+      "tipo": "Ley",
+      "numero": "21649",
+      "year": 2023,
+      "id_norma": 1199624,
+      "bcn_query": "Ley 21649 Ley 21.649, modifica el Código de Minería y la Ley 21.420",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1199624",
+      "published_at": "2023-12-30",
+      "tags": [
+        "mineria",
+        "codigo-de-mineria",
+        "amparo",
+        "tributacion"
+      ],
+      "layers": [
+        "yacimientos",
+        "distritos_mineros",
+        "sonami_mapa_minero"
+      ],
+      "relevance": "Introduce cambios recientes en el Código de Minería, el amparo y el régimen tributario minero.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ley-21853-codigo-mineria",
+      "title": "Ley 21.853, modifica el Código de Minería y las leyes 21.420 y 21.649",
+      "category": "codigo_mineria",
+      "tipo": "Ley",
+      "numero": "21853",
+      "year": 2026,
+      "id_norma": 1229799,
+      "bcn_query": "Ley 21853 Ley 21.853, modifica el Código de Minería y las leyes 21.420 y 21.649",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1229799",
+      "published_at": "2026-11-05",
+      "tags": [
+        "mineria",
+        "codigo-de-mineria",
+        "amparo",
+        "patentes",
+        "tributacion"
+      ],
+      "layers": [
+        "yacimientos",
+        "distritos_mineros",
+        "sonami_mapa_minero"
+      ],
+      "relevance": "Última actualización del régimen de amparo minero y de patentes, publicada en noviembre de 2026.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ley-21420-exenciones-tributarias",
+      "title": "Ley 21.420, reduce o elimina exenciones tributarias que indica",
+      "category": "tributacion",
+      "tipo": "Ley",
+      "numero": "21420",
+      "year": 2022,
+      "id_norma": 1172303,
+      "bcn_query": "Ley 21420 Ley 21.420, reduce o elimina exenciones tributarias que indica",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1172303",
+      "published_at": "2022-02-04",
+      "tags": [
+        "mineria",
+        "tributacion",
+        "royalty",
+        "exenciones",
+        "inversion"
+      ],
+      "layers": [
+        "sonami_mapa_minero",
+        "yacimientos"
+      ],
+      "relevance": "Norma tributaria asociada al sector minero; se incluye para preguntas de royalty, exenciones e inversión.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ley-21770-autorizaciones-sectoriales",
+      "title": "Ley 21.770, ley marco de autorizaciones sectoriales",
+      "category": "permisos",
+      "tipo": "Ley",
+      "numero": "21770",
+      "year": 2025,
+      "id_norma": 1216930,
+      "bcn_query": "Ley 21770 Ley 21.770, ley marco de autorizaciones sectoriales",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1216930",
+      "published_at": "2025-09-29",
+      "tags": [
+        "mineria",
+        "permisos",
+        "autorizaciones",
+        "seia",
+        "sectores"
+      ],
+      "layers": [
+        "yacimientos",
+        "distritos_mineros",
+        "sonami_mapa_minero",
+        "relaves_mineros_sernageomin"
+      ],
+      "relevance": "Establece un marco general de autorizaciones sectoriales y modifica cuerpos legales aplicables a proyectos mineros.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ley-16744-accidentes-trabajo",
+      "title": "Ley 16.744, normas sobre accidentes del trabajo y enfermedades profesionales",
+      "category": "laboral",
+      "tipo": "Ley",
+      "numero": "16744",
+      "year": 1968,
+      "id_norma": 28650,
+      "bcn_query": "Ley 16744 Ley 16.744, normas sobre accidentes del trabajo y enfermedades profesionales",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=28650",
+      "published_at": "1968-02-01",
+      "tags": [
+        "mineria",
+        "trabajo",
+        "seguridad",
+        "accidentes",
+        "enfermedades-profesionales"
+      ],
+      "layers": [
+        "sonami_mapa_minero",
+        "relaves_mineros_sernageomin"
+      ],
+      "relevance": "Marco de seguridad y salud laboral aplicable a los trabajadores de la minería.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    }
+  ],
+  "cross_refs": [
+    {
+      "slug": "ley-19300-bases-medio-ambiente",
+      "title": "Ley 19.300 sobre Bases Generales del Medio Ambiente",
+      "list": "rag/legal/norms.json",
+      "layers": [
+        "yacimientos",
+        "relaves_mineros_sernageomin",
+        "sonami_mapa_minero",
+        "plantas_desaladoras_puntos"
+      ],
+      "reason": "Evaluación ambiental de proyectos mineros; ya incluida en agua."
+    },
+    {
+      "slug": "ds-40-2012-reglamento-seia",
+      "title": "D.S. N° 40 de 2012, Reglamento del SEIA",
+      "list": "rag/legal/norms.json",
+      "layers": [
+        "yacimientos",
+        "relaves_mineros_sernageomin",
+        "sonami_mapa_minero",
+        "plantas_desaladoras_puntos"
+      ],
+      "reason": "Procedimiento de evaluación de impacto ambiental; ya incluida en agua."
+    },
+    {
+      "slug": "ley-21455-cambio-climatico",
+      "title": "Ley 21.455, Ley Marco de Cambio Climático",
+      "list": "rag/legal/norms.json",
+      "layers": [
+        "yacimientos",
+        "relaves_mineros_sernageomin",
+        "plantas_desaladoras_puntos"
+      ],
+      "reason": "Metas y planes de adaptación/mitigación que afectan proyectos mineros; ya incluida en agua."
+    },
+    {
+      "slug": "codigo-de-aguas",
+      "title": "Código de Aguas (DFL 1.122 de 1981)",
+      "list": "rag/legal/norms.json",
+      "layers": [
+        "plantas_desaladoras_puntos",
+        "desaladoras_acueductos"
+      ],
+      "reason": "Uso de agua y obras de desalinización; ya incluido en agua."
+    },
+    {
+      "slug": "reforma-codigo-de-aguas-2022",
+      "title": "Ley 21.435, reforma al Código de Aguas",
+      "list": "rag/legal/norms.json",
+      "layers": [
+        "plantas_desaladoras_puntos",
+        "desaladoras_acueductos"
+      ],
+      "reason": "Prioridad de uso y condiciones de aprovechamiento; ya incluida en agua."
+    },
+    {
+      "slug": "ds-90-2000-riles",
+      "title": "D.S. N° 90 de 2000, RILes a aguas marinas y continentales",
+      "list": "rag/legal/norms.json",
+      "layers": [
+        "relaves_mineros_sernageomin",
+        "plantas_desaladoras_puntos"
+      ],
+      "reason": "Emisiones líquidas y descargas; ya incluida en agua."
+    },
+    {
+      "slug": "ds-46-2002-riles-subterraneas",
+      "title": "D.S. N° 46 de 2002, RILes a aguas subterráneas",
+      "list": "rag/legal/norms.json",
+      "layers": [
+        "relaves_mineros_sernageomin",
+        "plantas_desaladoras_puntos"
+      ],
+      "reason": "Emisiones a aguas subterráneas; ya incluida en agua."
+    }
+  ]
+}

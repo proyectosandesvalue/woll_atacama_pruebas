@@ -159,6 +159,8 @@ La carga sigue siendo manual y pasa por el manifiesto RAG.
 
 **DGA (43-A.8, 2026-12-06):** catálogo de 124 documentos únicos en `rag/legal/dga-catalogo.json`, checklist `rag/legal/descarga-dga.md` y ampliación del listado de agua a 39 normas. Se corrigió el D.S. 50 de servicios sanitarios rurales (es de 2020, no de 2015) y se detectaron cinco reglamentos escaneados que requieren OCR o la versión BCN. El ZIP de Normativa de Aguas supera los 100 MB; conviene bajar por documento si se corta.
 
+**Minería (2026-12-07):** listado `rag/legal/mineria.json` con 11 normas verificadas, alineado a `yacimientos`, `relaves_mineros_sernageomin`, `sonami_mapa_minero`, `distritos_mineros` y las capas de infraestructura minera. Incluye Código de Minería, Ley 18.097, Ley 20.551/21.169, D.S. 248/2007, D.S. 132/2004, Ley 21.649, Ley 21.853, Ley 21.420, Ley 21.770 y Ley 16.744. Se descargaron y cargaron los 11 PDFs: 11/11 `ready`, 1.072 chunks. Las normas transversales (Ley 19.300, D.S. 40/2012, Ley 21.455, Código de Aguas, Ley 21.435, D.S. 90 y D.S. 46) se reutilizan desde agua y no se duplican.
+
 ## 7. Tests requeridos
 
 - `server/rag/__tests__/extract.test.js`: texto plano, Markdown, HTML, vacío.

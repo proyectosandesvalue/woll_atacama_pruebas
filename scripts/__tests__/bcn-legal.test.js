@@ -49,6 +49,28 @@ test("el listado de agricultura es válido y cubre las capas del visor", async (
   }
 });
 
+test("el listado de minería es válido y cubre las capas del visor", async () => {
+  const raw = await readFile(new URL("../../rag/legal/mineria.json", import.meta.url), "utf8");
+  const data = JSON.parse(raw);
+  const result = validateLegalList(data);
+
+  assert.deepEqual(result.errors, []);
+  assert.equal(result.ok, true);
+  assert.equal(result.stats.total, 11);
+  assert.equal(result.stats.verified, 11);
+  assert.equal(data.cross_refs.length, 7);
+
+  const layers = new Set(data.norms.flatMap((norm) => norm.layers));
+  for (const layer of [
+    "yacimientos",
+    "relaves_mineros_sernageomin",
+    "sonami_mapa_minero",
+    "distritos_mineros",
+  ]) {
+    assert.ok(layers.has(layer), `falta la capa ${layer}`);
+  }
+});
+
 test("normaliza la respuesta JSON de una norma", () => {
   const result = normalizeBcnJson({
     id_norma: 5605,
