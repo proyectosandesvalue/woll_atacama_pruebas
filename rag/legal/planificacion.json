@@ -1,0 +1,1386 @@
+{
+  "version": 1,
+  "dimension": "planificacion",
+  "updated_at": "2026-12-08",
+  "source": "BCN Ley Chile y Ministerio de Vivienda y Urbanismo (MINVU)",
+  "policy": "Solo versión vigente. El ingester reemplaza la entrada del manifiesto cuando cambia el texto; no guarda versiones históricas. Los PRC se cargan desde su decreto/ordenanza vigente y se omiten las copias duplicadas.",
+  "license": "BCN Ley Chile: contenidos BCN bajo CC BY-NC-ND 4.0; los textos legales están fuera del ámbito de protección del derecho de autor. Atribución: 'Ley Chile – Biblioteca del Congreso Nacional' con fecha de obtención. Documentos MINVU y municipales: documentos públicos oficiales, con atribución al organismo. Uso no comercial.",
+  "notes": [
+    "Listado alineado a las capas de js/config/planificacion.js: APRICOST, borde costero, 10 PRC y límites urbanos.",
+    "La OGUC se dividió en dos PDF (partes 1 y 2) porque el worker limita a 300 páginas por documento (RAG_MAX_PAGES).",
+    "La OGUC consolidada es la de octubre 2026 (D.S. 68, D.O. 02-10-2026), publicada por MINVU; BCN no tiene una ficha única consolidada.",
+    "La LGUC se descargó de BCN con la última modificación disponible (Ley 21.770, 29-09-2025).",
+    "Los PRC de Caldera, Chañaral, Copiapó, Diego de Almagro, Freirina y Huasco tienen texto legal. Vallenar solo tiene las enmiendas 2003 y 2013; el PRC base 1981 y la actualización 2019 están escaneados y quedan pendientes de OCR.",
+    "Los límites urbanos no tienen un PDF propio: se explican por la LGUC, la OGUC y los decretos de cada PRC.",
+    "APRICOST: la Resolución 30/2019 de BCN contiene la ordenanza y la zonificación; se omitió la copia escaneada del PDE para no duplicar.",
+    "No se cargaron copias duplicadas del Diario Oficial (Freirina, Diego de Almagro) ni el estudio completo de Huasco.",
+    "La descarga es manual. Los textos legales están fuera del derecho de autor; la edición/metadatos de BCN están bajo CC BY-NC-ND 4.0. Para el corpus completo o uso comercial, solicitar autorización a la BCN."
+  ],
+  "norms": [
+    {
+      "slug": "dfl-458-lguc",
+      "title": "DFL 458 de 1975, Ley General de Urbanismo y Construcciones",
+      "category": "marco_legal",
+      "tipo": "Decreto con Fuerza de Ley",
+      "numero": "458",
+      "year": 1975,
+      "id_norma": 13560,
+      "bcn_query": "Decreto con Fuerza de Ley 458 DFL 458 de 1975, Ley General de Urbanismo y Construcciones",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=13560",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "published_at": "1976-04-13",
+      "tags": [
+        "planificacion",
+        "urbanismo",
+        "lguc",
+        "marco-legal",
+        "limites-urbanos",
+        "prc"
+      ],
+      "layers": [
+        "plan_regulador_intercomunal_costero_norte",
+        "plan_regulador_intercomunal_costero_sur",
+        "borde_costero",
+        "prc_caldera",
+        "prc_chañaral",
+        "prc_chañaral_el_salado",
+        "prc_chañaral_flamenco",
+        "prc_chañaral_portofino",
+        "prc_copiapo",
+        "prc_diego_almagro",
+        "prc_freirina",
+        "prc_huasco",
+        "prc_vallenar",
+        "limites_urbanos"
+      ],
+      "relevance": "Marco general de la planificación urbana, los planes reguladores, los límites urbanos y los permisos de urbanización y edificación.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "oguc",
+      "title": "D.S. 47 de 1992, Ordenanza General de Urbanismo y Construcciones (texto consolidado a octubre 2026)",
+      "category": "marco_legal",
+      "tipo": "Decreto Supremo",
+      "numero": "47",
+      "year": 1992,
+      "id_norma": 8201,
+      "bcn_query": "Decreto Supremo 47 D.S. 47 de 1992, Ordenanza General de Urbanismo y Construcciones (texto consolidado a octubre 2026)",
+      "source_url": "https://www.minvu.gob.cl/wp-content/uploads/2019/05/OGUC-Octubre-2026-D.S.-N%C2%B068-D.O.-02-10-2026_JCB_RLP-22-10-26.pdf",
+      "publisher": "Ministerio de Vivienda y Urbanismo (MINVU)",
+      "published_at": "1992-06-05",
+      "tags": [
+        "planificacion",
+        "urbanismo",
+        "oguc",
+        "marco-legal",
+        "zonificacion",
+        "urbanizacion",
+        "edificacion",
+        "consolidado-2026-10"
+      ],
+      "layers": [
+        "plan_regulador_intercomunal_costero_norte",
+        "plan_regulador_intercomunal_costero_sur",
+        "borde_costero",
+        "prc_caldera",
+        "prc_chañaral",
+        "prc_chañaral_el_salado",
+        "prc_chañaral_flamenco",
+        "prc_chañaral_portofino",
+        "prc_copiapo",
+        "prc_diego_almagro",
+        "prc_freirina",
+        "prc_huasco",
+        "prc_vallenar",
+        "limites_urbanos"
+      ],
+      "relevance": "Reglamento técnico de la LGUC: procedimientos de planificación, zonificación, usos de suelo, urbanización, edificación y estándares. Se usa el texto consolidado oficial de MINVU actualizado por D.S. 68 de 2026.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ley-21078-suelo",
+      "title": "Ley 21.078, transparencia del mercado del suelo e impuesto al aumento de valor por ampliación del límite urbano",
+      "category": "suelo",
+      "tipo": "Ley",
+      "numero": "21078",
+      "year": 2018,
+      "id_norma": 1115067,
+      "bcn_query": "Ley 21078 Ley 21.078, transparencia del mercado del suelo e impuesto al aumento de valor por ampliación del límite urbano",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1115067",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "published_at": "2018-02-15",
+      "tags": [
+        "planificacion",
+        "suelo",
+        "mercado-del-suelo",
+        "limites-urbanos",
+        "plusvalia"
+      ],
+      "layers": [
+        "prc_caldera",
+        "prc_chañaral",
+        "prc_chañaral_el_salado",
+        "prc_chañaral_flamenco",
+        "prc_chañaral_portofino",
+        "prc_copiapo",
+        "prc_diego_almagro",
+        "prc_freirina",
+        "prc_huasco",
+        "prc_vallenar",
+        "limites_urbanos",
+        "plan_regulador_intercomunal_costero_norte",
+        "plan_regulador_intercomunal_costero_sur"
+      ],
+      "relevance": "Regula la transparencia del mercado del suelo, los avalúos y el impuesto al aumento de valor por ampliación de límites urbanos.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ley-20791-utilidad-publica",
+      "title": "Ley 20.791, afectaciones de utilidad pública en los planes reguladores",
+      "category": "planes",
+      "tipo": "Ley",
+      "numero": "20791",
+      "year": 2014,
+      "id_norma": 1068832,
+      "bcn_query": "Ley 20791 Ley 20.791, afectaciones de utilidad pública en los planes reguladores",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1068832",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "published_at": "2014-10-29",
+      "tags": [
+        "planificacion",
+        "planes-reguladores",
+        "utilidad-publica",
+        "afectaciones",
+        "vialidad"
+      ],
+      "layers": [
+        "prc_caldera",
+        "prc_chañaral",
+        "prc_chañaral_el_salado",
+        "prc_chañaral_flamenco",
+        "prc_chañaral_portofino",
+        "prc_copiapo",
+        "prc_diego_almagro",
+        "prc_freirina",
+        "prc_huasco",
+        "prc_vallenar",
+        "limites_urbanos",
+        "plan_regulador_intercomunal_costero_norte",
+        "plan_regulador_intercomunal_costero_sur"
+      ],
+      "relevance": "Regula las declaratorias de utilidad pública de circulaciones, parques y plazas en los planes reguladores y su desafectación.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ley-21450-integracion-social",
+      "title": "Ley 21.450, integración social en la planificación urbana y gestión de suelo",
+      "category": "integracion",
+      "tipo": "Ley",
+      "numero": "21450",
+      "year": 2022,
+      "id_norma": 1176603,
+      "bcn_query": "Ley 21450 Ley 21.450, integración social en la planificación urbana y gestión de suelo",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1176603",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "published_at": "2022-05-27",
+      "tags": [
+        "planificacion",
+        "integracion-social",
+        "suelo",
+        "vivienda",
+        "plan-de-emergencia-habitacional"
+      ],
+      "layers": [
+        "prc_caldera",
+        "prc_chañaral",
+        "prc_chañaral_el_salado",
+        "prc_chañaral_flamenco",
+        "prc_chañaral_portofino",
+        "prc_copiapo",
+        "prc_diego_almagro",
+        "prc_freirina",
+        "prc_huasco",
+        "prc_vallenar",
+        "limites_urbanos",
+        "plan_regulador_intercomunal_costero_norte",
+        "plan_regulador_intercomunal_costero_sur"
+      ],
+      "relevance": "Promueve la integración social en los planes reguladores, la gestión de suelo y el plan de emergencia habitacional.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ley-20958-espacio-publico",
+      "title": "Ley 20.958, sistema de aportes al espacio público",
+      "category": "espacio_publico",
+      "tipo": "Ley",
+      "numero": "20958",
+      "year": 2016,
+      "id_norma": 1095541,
+      "bcn_query": "Ley 20958 Ley 20.958, sistema de aportes al espacio público",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1095541",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "published_at": "2016-10-15",
+      "tags": [
+        "planificacion",
+        "espacio-publico",
+        "aportes",
+        "mitigaciones",
+        "desarrollo-inmobiliario"
+      ],
+      "layers": [
+        "prc_caldera",
+        "prc_chañaral",
+        "prc_chañaral_el_salado",
+        "prc_chañaral_flamenco",
+        "prc_chañaral_portofino",
+        "prc_copiapo",
+        "prc_diego_almagro",
+        "prc_freirina",
+        "prc_huasco",
+        "prc_vallenar",
+        "limites_urbanos",
+        "plan_regulador_intercomunal_costero_norte",
+        "plan_regulador_intercomunal_costero_sur"
+      ],
+      "relevance": "Establece aportes al espacio público y mitigaciones asociadas al desarrollo inmobiliario.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "decreto-475-borde-costero",
+      "title": "Decreto 475 de 1994, Política Nacional de Uso del Borde Costero",
+      "category": "borde_costero",
+      "tipo": "Decreto Supremo",
+      "numero": "475",
+      "year": 1994,
+      "id_norma": 13662,
+      "bcn_query": "Decreto Supremo 475 Decreto 475 de 1994, Política Nacional de Uso del Borde Costero",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=13662",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "published_at": "1995-01-11",
+      "tags": [
+        "planificacion",
+        "borde-costero",
+        "litoral",
+        "macrozonificacion",
+        "uso-preferente"
+      ],
+      "layers": [
+        "plan_regulador_intercomunal_costero_norte",
+        "plan_regulador_intercomunal_costero_sur",
+        "borde_costero"
+      ],
+      "relevance": "Fija la Política Nacional de Uso del Borde Costero y la macrozonificación del litoral; base de la capa de borde costero.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "decreto-469-2021-pnot",
+      "title": "Decreto 469 de 2021, Política Nacional de Ordenamiento Territorial",
+      "category": "ordenamiento",
+      "tipo": "Decreto Supremo",
+      "numero": "469",
+      "year": 2021,
+      "id_norma": 1162254,
+      "bcn_query": "Decreto Supremo 469 Decreto 469 de 2021, Política Nacional de Ordenamiento Territorial",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1162254",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "published_at": "2021-07-05",
+      "tags": [
+        "planificacion",
+        "ordenamiento-territorial",
+        "pnot",
+        "politica-nacional"
+      ],
+      "layers": [
+        "plan_regulador_intercomunal_costero_norte",
+        "plan_regulador_intercomunal_costero_sur",
+        "borde_costero",
+        "limites_urbanos"
+      ],
+      "relevance": "Aprueba la Política Nacional de Ordenamiento Territorial, marco de los instrumentos regionales y comunales.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "decreto-243-2026-prot",
+      "title": "Decreto 243 de 2026, reglamento de los planes regionales de ordenamiento territorial",
+      "category": "ordenamiento",
+      "tipo": "Decreto Supremo",
+      "numero": "243",
+      "year": 2026,
+      "id_norma": 1221939,
+      "bcn_query": "Decreto Supremo 243 Decreto 243 de 2026, reglamento de los planes regionales de ordenamiento territorial",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1221939",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "published_at": "2026-03-04",
+      "tags": [
+        "planificacion",
+        "ordenamiento-territorial",
+        "prot",
+        "gobiernos-regionales",
+        "reglamento"
+      ],
+      "layers": [
+        "plan_regulador_intercomunal_costero_norte",
+        "plan_regulador_intercomunal_costero_sur",
+        "borde_costero",
+        "limites_urbanos"
+      ],
+      "relevance": "Reglamenta la elaboración, evaluación y actualización de los planes regionales de ordenamiento territorial (PROT).",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "decreto-152-2025-borde-costero",
+      "title": "Decreto 152 de 2025, modifica la Política Nacional de Uso del Borde Costero",
+      "category": "borde_costero",
+      "tipo": "Decreto Supremo",
+      "numero": "152",
+      "year": 2025,
+      "id_norma": 1216773,
+      "bcn_query": "Decreto Supremo 152 Decreto 152 de 2025, modifica la Política Nacional de Uso del Borde Costero",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1216773",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "published_at": "2025-09-17",
+      "tags": [
+        "planificacion",
+        "borde-costero",
+        "litoral",
+        "actualizacion",
+        "macrozonificacion"
+      ],
+      "layers": [
+        "plan_regulador_intercomunal_costero_norte",
+        "plan_regulador_intercomunal_costero_sur",
+        "borde_costero"
+      ],
+      "relevance": "Actualiza la Política Nacional de Uso del Borde Costero y sus criterios de macrozonificación.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ley-21202-humedales",
+      "title": "Ley 21.202, protección de humedales urbanos",
+      "category": "humedales",
+      "tipo": "Ley",
+      "numero": "21202",
+      "year": 2020,
+      "id_norma": 1141461,
+      "bcn_query": "Ley 21202 Ley 21.202, protección de humedales urbanos",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1141461",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "published_at": "2020-01-23",
+      "tags": [
+        "planificacion",
+        "humedales-urbanos",
+        "proteccion",
+        "medio-ambiente",
+        "suelo"
+      ],
+      "layers": [
+        "prc_caldera",
+        "prc_chañaral",
+        "prc_chañaral_el_salado",
+        "prc_chañaral_flamenco",
+        "prc_chañaral_portofino",
+        "prc_copiapo",
+        "prc_diego_almagro",
+        "prc_freirina",
+        "prc_huasco",
+        "prc_vallenar",
+        "limites_urbanos",
+        "plan_regulador_intercomunal_costero_norte",
+        "plan_regulador_intercomunal_costero_sur",
+        "borde_costero"
+      ],
+      "relevance": "Protege los humedales urbanos y los incorpora a la planificación territorial y a la evaluación ambiental.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ley-21763-espacios-publicos",
+      "title": "Ley 21.763, espacios públicos seguros y accesibles en la planificación urbana",
+      "category": "espacio_publico",
+      "tipo": "Ley",
+      "numero": "21763",
+      "year": 2025,
+      "id_norma": 1216300,
+      "bcn_query": "Ley 21763 Ley 21.763, espacios públicos seguros y accesibles en la planificación urbana",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1216300",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "published_at": "2025-09-03",
+      "tags": [
+        "planificacion",
+        "espacio-publico",
+        "seguridad",
+        "accesibilidad",
+        "lguc"
+      ],
+      "layers": [
+        "prc_caldera",
+        "prc_chañaral",
+        "prc_chañaral_el_salado",
+        "prc_chañaral_flamenco",
+        "prc_chañaral_portofino",
+        "prc_copiapo",
+        "prc_diego_almagro",
+        "prc_freirina",
+        "prc_huasco",
+        "prc_vallenar",
+        "limites_urbanos",
+        "plan_regulador_intercomunal_costero_norte",
+        "plan_regulador_intercomunal_costero_sur"
+      ],
+      "relevance": "Modifica la LGUC para exigir que la planificación urbana contemple espacios públicos seguros y accesibles.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ley-21798-integracion",
+      "title": "Ley 21.798, modifica la Ley 21.450 sobre integración social",
+      "category": "integracion",
+      "tipo": "Ley",
+      "numero": "21798",
+      "year": 2025,
+      "id_norma": 1219906,
+      "bcn_query": "Ley 21798 Ley 21.798, modifica la Ley 21.450 sobre integración social",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1219906",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "published_at": "2025-12-31",
+      "tags": [
+        "planificacion",
+        "integracion-social",
+        "suelo",
+        "vivienda",
+        "actualizacion"
+      ],
+      "layers": [
+        "prc_caldera",
+        "prc_chañaral",
+        "prc_chañaral_el_salado",
+        "prc_chañaral_flamenco",
+        "prc_chañaral_portofino",
+        "prc_copiapo",
+        "prc_diego_almagro",
+        "prc_freirina",
+        "prc_huasco",
+        "prc_vallenar",
+        "limites_urbanos",
+        "plan_regulador_intercomunal_costero_norte",
+        "plan_regulador_intercomunal_costero_sur"
+      ],
+      "relevance": "Actualiza el artículo cuarto de la Ley 21.450 sobre integración social en la planificación urbana.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ley-21284-espacio-publico",
+      "title": "Ley 21.284, modifica la Ley 20.958 sobre aportes al espacio público",
+      "category": "espacio_publico",
+      "tipo": "Ley",
+      "numero": "21284",
+      "year": 2020,
+      "id_norma": 1151532,
+      "bcn_query": "Ley 21284 Ley 21.284, modifica la Ley 20.958 sobre aportes al espacio público",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1151532",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "published_at": "2020-11-12",
+      "tags": [
+        "planificacion",
+        "espacio-publico",
+        "aportes",
+        "mitigaciones",
+        "actualizacion"
+      ],
+      "layers": [
+        "prc_caldera",
+        "prc_chañaral",
+        "prc_chañaral_el_salado",
+        "prc_chañaral_flamenco",
+        "prc_chañaral_portofino",
+        "prc_copiapo",
+        "prc_diego_almagro",
+        "prc_freirina",
+        "prc_huasco",
+        "prc_vallenar",
+        "limites_urbanos",
+        "plan_regulador_intercomunal_costero_norte",
+        "plan_regulador_intercomunal_costero_sur"
+      ],
+      "relevance": "Modifica la Ley 20.958 en materia de aportes al espacio público.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "apricost-atacama",
+      "title": "Resolución 30 de 2019, actualización del Plan Regulador Intercomunal Costero de Atacama (APRICOST)",
+      "category": "instrumentos",
+      "tipo": "Resolución",
+      "numero": "30",
+      "year": 2019,
+      "id_norma": 1135392,
+      "bcn_query": "Resolución 30 Resolución 30 de 2019, actualización del Plan Regulador Intercomunal Costero de Atacama (APRICOST)",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1135392",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "published_at": "2019-08-27",
+      "tags": [
+        "planificacion",
+        "apricost",
+        "plan-intercomunal",
+        "borde-costero",
+        "atacama"
+      ],
+      "layers": [
+        "plan_regulador_intercomunal_costero_norte",
+        "plan_regulador_intercomunal_costero_sur",
+        "borde_costero"
+      ],
+      "relevance": "Aprueba la actualización del APRICOST de Chañaral, Caldera, Copiapó, Huasco y Freirina; contiene la ordenanza y la zonificación intercomunal.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    }
+  ],
+  "local_instruments": [
+    {
+      "slug": "prc-caldera-ordenanza",
+      "title": "Ordenanza Local del Plan Regulador Comunal de Caldera (texto refundido 2021)",
+      "commune": "Caldera",
+      "instrument": "Plan Regulador Comunal",
+      "tipo": "Ordenanza",
+      "numero": "",
+      "year": 2021,
+      "id_norma": 1165446,
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1165446",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "published_at": "2021-09-21",
+      "tags": [
+        "planificacion",
+        "prc",
+        "caldera",
+        "ordenanza",
+        "atacama"
+      ],
+      "layers": [
+        "prc_caldera",
+        "limites_urbanos"
+      ],
+      "relevance": "Ordenanza local vigente del PRC de Caldera, con zonas, usos y normas urbanísticas.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "prc-chanaral-decreto-373",
+      "title": "Plan Regulador y Seccional Comunal de Chañaral (Decreto 373 de 2004)",
+      "commune": "Chañaral",
+      "instrument": "Plan Regulador Comunal",
+      "tipo": "Decreto Alcaldicio",
+      "numero": "373",
+      "year": 2004,
+      "id_norma": 237011,
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=237011",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "published_at": "2005-04-13",
+      "tags": [
+        "planificacion",
+        "prc",
+        "chanaral",
+        "el-salado",
+        "flamenco",
+        "portofino",
+        "atacama"
+      ],
+      "layers": [
+        "prc_chañaral",
+        "prc_chañaral_el_salado",
+        "prc_chañaral_flamenco",
+        "prc_chañaral_portofino",
+        "limites_urbanos"
+      ],
+      "relevance": "Decreto que aprueba el PRC y el plan seccional de Chañaral; incluye la ordenanza local.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "prc-copiapo-ordenanza",
+      "title": "Ordenanza Local del Plan Regulador Comunal de Copiapó (Decreto 3.381 de 2002)",
+      "commune": "Copiapó",
+      "instrument": "Plan Regulador Comunal",
+      "tipo": "Decreto Alcaldicio",
+      "numero": "3381",
+      "year": 2002,
+      "id_norma": null,
+      "source_url": "https://drive.google.com/file/d/16Bk2_E-Fwr7dy3rO_r4yNkP9AkBHHXkI/view",
+      "publisher": "Municipalidad de Copiapó",
+      "published_at": "2002-12-17",
+      "tags": [
+        "planificacion",
+        "prc",
+        "copiapo",
+        "ordenanza",
+        "atacama"
+      ],
+      "layers": [
+        "prc_copiapo",
+        "limites_urbanos"
+      ],
+      "relevance": "Ordenanza local del PRC de Copiapó publicada en el Diario Oficial; base del plan vigente.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "prc-copiapo-modificacion-2012",
+      "title": "Modificación del Plan Regulador Comunal de Copiapó, sector Río Copiapó (texto consolidado a 2024)",
+      "commune": "Copiapó",
+      "instrument": "Plan Regulador Comunal",
+      "tipo": "Decreto Alcaldicio",
+      "numero": "3598",
+      "year": 2012,
+      "id_norma": 1043657,
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1043657",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "published_at": "2012-09-12",
+      "tags": [
+        "planificacion",
+        "prc",
+        "copiapo",
+        "rio-copiapo",
+        "modificacion",
+        "atacama"
+      ],
+      "layers": [
+        "prc_copiapo",
+        "limites_urbanos"
+      ],
+      "relevance": "Modificación del PRC de Copiapó para el sector Río Copiapó; el texto BCN está consolidado con la enmienda 2024.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "prc-diego-almagro-decreto",
+      "title": "Plan Regulador Comunal de Diego de Almagro (Resolución 1 de 2011)",
+      "commune": "Diego de Almagro",
+      "instrument": "Plan Regulador Comunal",
+      "tipo": "Resolución",
+      "numero": "1",
+      "year": 2011,
+      "id_norma": 1031605,
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1031605",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "published_at": "2011-10-27",
+      "tags": [
+        "planificacion",
+        "prc",
+        "diego-de-almagro",
+        "ordenanza",
+        "atacama"
+      ],
+      "layers": [
+        "prc_diego_almagro",
+        "limites_urbanos"
+      ],
+      "relevance": "Resolución que promulga el PRC de Diego de Almagro; incluye la ordenanza local.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "prc-freirina-ordenanza",
+      "title": "Plan Regulador Comunal de Freirina (Decreto 2.932 de 2008)",
+      "commune": "Freirina",
+      "instrument": "Plan Regulador Comunal",
+      "tipo": "Decreto Alcaldicio",
+      "numero": "2932",
+      "year": 2008,
+      "id_norma": 1008963,
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1008963",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "published_at": "2009-12-14",
+      "tags": [
+        "planificacion",
+        "prc",
+        "freirina",
+        "ordenanza",
+        "atacama"
+      ],
+      "layers": [
+        "prc_freirina",
+        "limites_urbanos"
+      ],
+      "relevance": "Decreto que promulga el PRC de Freirina; incluye la ordenanza local.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "prc-huasco-decreto-2021",
+      "title": "Actualización del Plan Regulador Comunal de Huasco (Decreto 172 de 2021)",
+      "commune": "Huasco",
+      "instrument": "Plan Regulador Comunal",
+      "tipo": "Decreto Alcaldicio",
+      "numero": "172",
+      "year": 2021,
+      "id_norma": null,
+      "source_url": "https://www.imhuasco.cl/transparencia2014/municipalidad/secpla/DIARIO%20OFICIAL%20PLAN%20REGULADOR%201893191.pdf",
+      "publisher": "Municipalidad de Huasco",
+      "published_at": "2021-02-13",
+      "tags": [
+        "planificacion",
+        "prc",
+        "huasco",
+        "ordenanza",
+        "atacama"
+      ],
+      "layers": [
+        "prc_huasco",
+        "limites_urbanos"
+      ],
+      "relevance": "Publicación en el Diario Oficial de la actualización del PRC de Huasco; incluye la ordenanza local.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "prc-vallenar-enmienda-00-2003",
+      "title": "Enmienda 00 al Plan Regulador Comunal de Vallenar (Decreto 3.595 de 2003)",
+      "commune": "Vallenar",
+      "instrument": "Plan Regulador Comunal",
+      "tipo": "Decreto Alcaldicio",
+      "numero": "3595",
+      "year": 2003,
+      "id_norma": 217101,
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=217101",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "published_at": "2003-11-13",
+      "tags": [
+        "planificacion",
+        "prc",
+        "vallenar",
+        "enmienda",
+        "atacama"
+      ],
+      "layers": [
+        "prc_vallenar",
+        "limites_urbanos"
+      ],
+      "relevance": "Enmienda 00 del PRC de Vallenar: cambio de uso de suelo para equipamiento hospitalario.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "prc-vallenar-enmienda-01-2013",
+      "title": "Enmienda 01 al Plan Regulador Comunal de Vallenar (Decreto 812 de 2013)",
+      "commune": "Vallenar",
+      "instrument": "Plan Regulador Comunal",
+      "tipo": "Decreto Alcaldicio",
+      "numero": "812",
+      "year": 2013,
+      "id_norma": 1049234,
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1049234",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "published_at": "2013-03-05",
+      "tags": [
+        "planificacion",
+        "prc",
+        "vallenar",
+        "enmienda",
+        "atacama"
+      ],
+      "layers": [
+        "prc_vallenar",
+        "limites_urbanos"
+      ],
+      "relevance": "Enmienda 01 del PRC de Vallenar: modifica la zona ZD y sus usos de equipamiento.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    }
+  ],
+  "cross_refs": [
+    {
+      "slug": "ley-19300-bases-medio-ambiente",
+      "title": "Ley 19.300 sobre Bases Generales del Medio Ambiente",
+      "list": "rag/legal/norms.json",
+      "layers": [
+        "prc_chañaral",
+        "prc_caldera",
+        "prc_copiapo",
+        "prc_freirina",
+        "prc_huasco",
+        "plan_regulador_intercomunal_costero_norte",
+        "plan_regulador_intercomunal_costero_sur",
+        "borde_costero"
+      ],
+      "reason": "Evaluación ambiental estratégica y SEIA de los planes reguladores; ya incluida en agua."
+    },
+    {
+      "slug": "ds-40-2012-reglamento-seia",
+      "title": "D.S. N° 40 de 2012, Reglamento del SEIA",
+      "list": "rag/legal/norms.json",
+      "layers": [
+        "prc_chañaral",
+        "prc_caldera",
+        "prc_copiapo",
+        "prc_freirina",
+        "prc_huasco",
+        "plan_regulador_intercomunal_costero_norte",
+        "plan_regulador_intercomunal_costero_sur",
+        "borde_costero"
+      ],
+      "reason": "Procedimiento de evaluación de impacto ambiental de los instrumentos y proyectos; ya incluido en agua."
+    },
+    {
+      "slug": "ley-21455-cambio-climatico",
+      "title": "Ley 21.455, Ley Marco de Cambio Climático",
+      "list": "rag/legal/norms.json",
+      "layers": [
+        "prc_chañaral",
+        "prc_caldera",
+        "prc_copiapo",
+        "prc_freirina",
+        "prc_huasco",
+        "plan_regulador_intercomunal_costero_norte",
+        "plan_regulador_intercomunal_costero_sur",
+        "borde_costero"
+      ],
+      "reason": "Metas y planificación climática que condicionan el ordenamiento territorial; ya incluida en agua."
+    },
+    {
+      "slug": "ley-21364-sinapred",
+      "title": "Ley 21.364, Sistema Nacional de Prevención y Respuesta ante Desastres",
+      "list": "rag/legal/riesgos.json",
+      "layers": [
+        "prc_chañaral",
+        "prc_caldera",
+        "prc_copiapo",
+        "prc_freirina",
+        "prc_huasco",
+        "prc_vallenar",
+        "plan_regulador_intercomunal_costero_norte",
+        "plan_regulador_intercomunal_costero_sur",
+        "borde_costero"
+      ],
+      "reason": "Gestión del riesgo en la planificación territorial; ya incluida en riesgos."
+    }
+  ],
+  "documents": [
+    {
+      "slug": "dfl-458-lguc",
+      "file": "inbox/legal/planificacion/dfl-458-lguc.pdf",
+      "title": "DFL 458 de 1975, Ley General de Urbanismo y Construcciones",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=13560",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+      "language": "es",
+      "published_at": "1976-04-13",
+      "copyright_cleared": true,
+      "tags": [
+        "planificacion",
+        "normativa",
+        "bcn",
+        "lguc",
+        "urbanismo"
+      ]
+    },
+    {
+      "slug": "ley-21078-suelo",
+      "file": "inbox/legal/planificacion/ley-21078-suelo.pdf",
+      "title": "Ley 21.078, transparencia del mercado del suelo e impuesto al aumento de valor",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1115067",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+      "language": "es",
+      "published_at": "2018-02-15",
+      "copyright_cleared": true,
+      "tags": [
+        "planificacion",
+        "normativa",
+        "bcn",
+        "suelo",
+        "limites-urbanos"
+      ]
+    },
+    {
+      "slug": "ley-20791-utilidad-publica",
+      "file": "inbox/legal/planificacion/ley-20791-utilidad-publica.pdf",
+      "title": "Ley 20.791, afectaciones de utilidad pública en los planes reguladores",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1068832",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+      "language": "es",
+      "published_at": "2014-10-29",
+      "copyright_cleared": true,
+      "tags": [
+        "planificacion",
+        "normativa",
+        "bcn",
+        "planes-reguladores",
+        "utilidad-publica"
+      ]
+    },
+    {
+      "slug": "ley-21450-integracion-social",
+      "file": "inbox/legal/planificacion/ley-21450-integracion-social.pdf",
+      "title": "Ley 21.450, integración social en la planificación urbana y gestión de suelo",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1176603",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+      "language": "es",
+      "published_at": "2022-05-27",
+      "copyright_cleared": true,
+      "tags": [
+        "planificacion",
+        "normativa",
+        "bcn",
+        "integracion-social",
+        "vivienda"
+      ]
+    },
+    {
+      "slug": "ley-20958-espacio-publico",
+      "file": "inbox/legal/planificacion/ley-20958-espacio-publico.pdf",
+      "title": "Ley 20.958, sistema de aportes al espacio público",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1095541",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+      "language": "es",
+      "published_at": "2016-10-15",
+      "copyright_cleared": true,
+      "tags": [
+        "planificacion",
+        "normativa",
+        "bcn",
+        "espacio-publico",
+        "aportes"
+      ]
+    },
+    {
+      "slug": "decreto-475-borde-costero",
+      "file": "inbox/legal/planificacion/decreto-475-borde-costero.pdf",
+      "title": "Decreto 475 de 1994, Política Nacional de Uso del Borde Costero",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=13662",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+      "language": "es",
+      "published_at": "1995-01-11",
+      "copyright_cleared": true,
+      "tags": [
+        "planificacion",
+        "normativa",
+        "bcn",
+        "borde-costero",
+        "macrozonificacion"
+      ]
+    },
+    {
+      "slug": "decreto-469-2021-pnot",
+      "file": "inbox/legal/planificacion/decreto-469-2021-pnot.pdf",
+      "title": "Decreto 469 de 2021, Política Nacional de Ordenamiento Territorial",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1162254",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+      "language": "es",
+      "published_at": "2021-07-05",
+      "copyright_cleared": true,
+      "tags": [
+        "planificacion",
+        "normativa",
+        "bcn",
+        "ordenamiento-territorial",
+        "pnot"
+      ]
+    },
+    {
+      "slug": "decreto-243-2026-prot",
+      "file": "inbox/legal/planificacion/decreto-243-2026-prot.pdf",
+      "title": "Decreto 243 de 2026, reglamento de los planes regionales de ordenamiento territorial",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1221939",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+      "language": "es",
+      "published_at": "2026-03-04",
+      "copyright_cleared": true,
+      "tags": [
+        "planificacion",
+        "normativa",
+        "bcn",
+        "ordenamiento-territorial",
+        "prot"
+      ]
+    },
+    {
+      "slug": "decreto-152-2025-borde-costero",
+      "file": "inbox/legal/planificacion/decreto-152-2025-borde-costero.pdf",
+      "title": "Decreto 152 de 2025, modifica la Política Nacional de Uso del Borde Costero",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1216773",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+      "language": "es",
+      "published_at": "2025-09-17",
+      "copyright_cleared": true,
+      "tags": [
+        "planificacion",
+        "normativa",
+        "bcn",
+        "borde-costero",
+        "actualizacion"
+      ]
+    },
+    {
+      "slug": "ley-21202-humedales",
+      "file": "inbox/legal/planificacion/ley-21202-humedales.pdf",
+      "title": "Ley 21.202, protección de humedales urbanos",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1141461",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+      "language": "es",
+      "published_at": "2020-01-23",
+      "copyright_cleared": true,
+      "tags": [
+        "planificacion",
+        "normativa",
+        "bcn",
+        "humedales-urbanos",
+        "medio-ambiente"
+      ]
+    },
+    {
+      "slug": "ley-21763-espacios-publicos",
+      "file": "inbox/legal/planificacion/ley-21763-espacios-publicos.pdf",
+      "title": "Ley 21.763, espacios públicos seguros y accesibles en la planificación urbana",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1216300",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+      "language": "es",
+      "published_at": "2025-09-03",
+      "copyright_cleared": true,
+      "tags": [
+        "planificacion",
+        "normativa",
+        "bcn",
+        "espacio-publico",
+        "accesibilidad"
+      ]
+    },
+    {
+      "slug": "ley-21798-integracion",
+      "file": "inbox/legal/planificacion/ley-21798-integracion.pdf",
+      "title": "Ley 21.798, modifica la Ley 21.450 sobre integración social",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1219906",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+      "language": "es",
+      "published_at": "2025-12-31",
+      "copyright_cleared": true,
+      "tags": [
+        "planificacion",
+        "normativa",
+        "bcn",
+        "integracion-social",
+        "actualizacion"
+      ]
+    },
+    {
+      "slug": "ley-21284-espacio-publico",
+      "file": "inbox/legal/planificacion/ley-21284-espacio-publico.pdf",
+      "title": "Ley 21.284, modifica la Ley 20.958 sobre aportes al espacio público",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1151532",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+      "language": "es",
+      "published_at": "2020-11-12",
+      "copyright_cleared": true,
+      "tags": [
+        "planificacion",
+        "normativa",
+        "bcn",
+        "espacio-publico",
+        "actualizacion"
+      ]
+    },
+    {
+      "slug": "apricost-atacama",
+      "file": "inbox/legal/planificacion/apricost-atacama-comp.pdf",
+      "title": "Resolución 30 de 2019, actualización del Plan Regulador Intercomunal Costero de Atacama (APRICOST)",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1135392",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+      "language": "es",
+      "published_at": "2019-08-27",
+      "copyright_cleared": true,
+      "tags": [
+        "planificacion",
+        "normativa",
+        "bcn",
+        "apricost",
+        "plan-intercomunal",
+        "borde-costero"
+      ]
+    },
+    {
+      "slug": "oguc-parte-1",
+      "file": "inbox/legal/planificacion/oguc-parte-1.pdf",
+      "title": "OGUC, texto consolidado octubre 2026 — Parte 1 (páginas 1-300)",
+      "source_url": "https://www.minvu.gob.cl/wp-content/uploads/2019/05/OGUC-Octubre-2026-D.S.-N%C2%B068-D.O.-02-10-2026_JCB_RLP-22-10-26.pdf",
+      "publisher": "Ministerio de Vivienda y Urbanismo (MINVU)",
+      "license": "Documento público oficial del Ministerio de Vivienda y Urbanismo (MINVU); atribución al MINVU.",
+      "language": "es",
+      "published_at": "1992-06-05",
+      "copyright_cleared": true,
+      "tags": [
+        "planificacion",
+        "normativa",
+        "minvu",
+        "oguc",
+        "parte-1",
+        "consolidado-2026-10"
+      ]
+    },
+    {
+      "slug": "oguc-parte-2",
+      "file": "inbox/legal/planificacion/oguc-parte-2.pdf",
+      "title": "OGUC, texto consolidado octubre 2026 — Parte 2 (páginas 301-581)",
+      "source_url": "https://www.minvu.gob.cl/wp-content/uploads/2019/05/OGUC-Octubre-2026-D.S.-N%C2%B068-D.O.-02-10-2026_JCB_RLP-22-10-26.pdf",
+      "publisher": "Ministerio de Vivienda y Urbanismo (MINVU)",
+      "license": "Documento público oficial del Ministerio de Vivienda y Urbanismo (MINVU); atribución al MINVU.",
+      "language": "es",
+      "published_at": "1992-06-05",
+      "copyright_cleared": true,
+      "tags": [
+        "planificacion",
+        "normativa",
+        "minvu",
+        "oguc",
+        "parte-2",
+        "consolidado-2026-10"
+      ]
+    },
+    {
+      "slug": "prc-caldera-ordenanza",
+      "file": "inbox/legal/planificacion/prc-caldera-ordenanza-comp.pdf",
+      "title": "Ordenanza Local del Plan Regulador Comunal de Caldera (texto refundido 2021)",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1165446",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+      "language": "es",
+      "published_at": "2021-09-21",
+      "copyright_cleared": true,
+      "tags": [
+        "planificacion",
+        "prc",
+        "caldera",
+        "ordenanza",
+        "atacama"
+      ]
+    },
+    {
+      "slug": "prc-chanaral-decreto-373",
+      "file": "inbox/legal/planificacion/prc-chanaral-decreto-373.pdf",
+      "title": "Plan Regulador y Seccional Comunal de Chañaral (Decreto 373 de 2004)",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=237011",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+      "language": "es",
+      "published_at": "2005-04-13",
+      "copyright_cleared": true,
+      "tags": [
+        "planificacion",
+        "prc",
+        "chanaral",
+        "el-salado",
+        "flamenco",
+        "portofino",
+        "atacama"
+      ]
+    },
+    {
+      "slug": "prc-copiapo-ordenanza",
+      "file": "inbox/legal/planificacion/prc-copiapo-ordenanza.pdf",
+      "title": "Ordenanza Local del Plan Regulador Comunal de Copiapó (Decreto 3.381 de 2002)",
+      "source_url": "https://drive.google.com/file/d/16Bk2_E-Fwr7dy3rO_r4yNkP9AkBHHXkI/view",
+      "publisher": "Municipalidad de Copiapó",
+      "license": "Documento público oficial municipal; atribución a la Municipalidad respectiva.",
+      "language": "es",
+      "published_at": "2002-12-17",
+      "copyright_cleared": true,
+      "tags": [
+        "planificacion",
+        "prc",
+        "copiapo",
+        "ordenanza",
+        "atacama"
+      ]
+    },
+    {
+      "slug": "prc-copiapo-modificacion-2012",
+      "file": "inbox/legal/planificacion/copiapo-modificacion-2012.pdf",
+      "title": "Modificación del Plan Regulador Comunal de Copiapó, sector Río Copiapó (texto consolidado a 2024)",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1043657",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+      "language": "es",
+      "published_at": "2012-09-12",
+      "copyright_cleared": true,
+      "tags": [
+        "planificacion",
+        "prc",
+        "copiapo",
+        "rio-copiapo",
+        "modificacion",
+        "atacama"
+      ]
+    },
+    {
+      "slug": "prc-diego-almagro-decreto",
+      "file": "inbox/legal/planificacion/prc-diego-almagro-decreto-comp.pdf",
+      "title": "Plan Regulador Comunal de Diego de Almagro (Resolución 1 de 2011)",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1031605",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+      "language": "es",
+      "published_at": "2011-10-27",
+      "copyright_cleared": true,
+      "tags": [
+        "planificacion",
+        "prc",
+        "diego-de-almagro",
+        "ordenanza",
+        "atacama"
+      ]
+    },
+    {
+      "slug": "prc-freirina-ordenanza",
+      "file": "inbox/legal/planificacion/prc-freirina-ordenanza.pdf",
+      "title": "Plan Regulador Comunal de Freirina (Decreto 2.932 de 2008)",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1008963",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+      "language": "es",
+      "published_at": "2009-12-14",
+      "copyright_cleared": true,
+      "tags": [
+        "planificacion",
+        "prc",
+        "freirina",
+        "ordenanza",
+        "atacama"
+      ]
+    },
+    {
+      "slug": "prc-huasco-decreto-2021",
+      "file": "inbox/legal/planificacion/prc-huasco-decreto-comp.pdf",
+      "title": "Actualización del Plan Regulador Comunal de Huasco (Decreto 172 de 2021)",
+      "source_url": "https://www.imhuasco.cl/transparencia2014/municipalidad/secpla/DIARIO%20OFICIAL%20PLAN%20REGULADOR%201893191.pdf",
+      "publisher": "Municipalidad de Huasco",
+      "license": "Documento público oficial municipal; atribución a la Municipalidad respectiva.",
+      "language": "es",
+      "published_at": "2021-02-13",
+      "copyright_cleared": true,
+      "tags": [
+        "planificacion",
+        "prc",
+        "huasco",
+        "ordenanza",
+        "atacama"
+      ]
+    },
+    {
+      "slug": "prc-vallenar-enmienda-00-2003",
+      "file": "inbox/legal/planificacion/vallenar-enmienda-00-2003.pdf",
+      "title": "Enmienda 00 al Plan Regulador Comunal de Vallenar (Decreto 3.595 de 2003)",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=217101",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+      "language": "es",
+      "published_at": "2003-11-13",
+      "copyright_cleared": true,
+      "tags": [
+        "planificacion",
+        "prc",
+        "vallenar",
+        "enmienda",
+        "atacama"
+      ]
+    },
+    {
+      "slug": "prc-vallenar-enmienda-01-2013",
+      "file": "inbox/legal/planificacion/vallenar-enmienda-01-2013.pdf",
+      "title": "Enmienda 01 al Plan Regulador Comunal de Vallenar (Decreto 812 de 2013)",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1049234",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+      "language": "es",
+      "published_at": "2013-03-05",
+      "copyright_cleared": true,
+      "tags": [
+        "planificacion",
+        "prc",
+        "vallenar",
+        "enmienda",
+        "atacama"
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "slug": "prc-vallenar-plan-base",
+      "reason": "El PRC base de Vallenar (Decreto 324 de 1981) y la actualización 2019 están escaneados sin capa de texto; el pipeline no hace OCR. Quedan pendientes de OCR.",
+      "action": "pendiente_ocr"
+    },
+    {
+      "slug": "prc-caldera-decreto-2010",
+      "reason": "El enlace Link_Decreto de la capa apunta al Decreto 225 de 2010, anterior al texto refundido de 2021. Se usó la ordenanza BCN 1165446 vigente.",
+      "action": "reemplazado"
+    },
+    {
+      "slug": "prc-huasco-ordenanza-estudio",
+      "reason": "El estudio completo de Huasco (81 páginas) duplica la ordenanza publicada en el Diario Oficial; se cargó solo el decreto 172/2021.",
+      "action": "duplicado"
+    },
+    {
+      "slug": "prc-freirina-decreto-do",
+      "reason": "La copia del Diario Oficial coincide con el Decreto 2.932/2008 de BCN; se cargó una sola vez.",
+      "action": "duplicado"
+    },
+    {
+      "slug": "prc-diego-almagro-ordenanza-do",
+      "reason": "La copia del Diario Oficial coincide con la Resolución 1/2011 de BCN; se cargó una sola vez.",
+      "action": "duplicado"
+    },
+    {
+      "slug": "apricost-ordenanza-escaneada",
+      "reason": "La ordenanza APRICOST escaneada (39 páginas) duplica el texto de la Resolución 30/2019 de BCN, que sí tiene capa de texto.",
+      "action": "duplicado"
+    },
+    {
+      "slug": "limites-urbanos",
+      "reason": "La capa de límites urbanos no tiene un PDF legal único; se explica con la LGUC, la OGUC y los decretos de cada PRC.",
+      "action": "sin_documento_propio"
+    }
+  ]
+}

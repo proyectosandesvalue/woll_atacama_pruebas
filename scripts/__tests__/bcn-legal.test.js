@@ -10,6 +10,7 @@ import {
   resolveIdFromSearchXml,
   validateLegalList,
 } from "../lib/bcn.mjs";
+import { validateEntry } from "../../server/rag/manifest.js";
 
 test("el listado de agua es válido y tiene normas verificadas", async () => {
   const raw = await readFile(new URL("../../rag/legal/norms.json", import.meta.url), "utf8");
@@ -116,6 +117,62 @@ test("el listado de riesgos es válido y cubre las capas del visor", async () =>
   ]) {
     assert.ok(layers.has(layer), `falta la capa ${layer}`);
   }
+});
+
+test("el listado de planificación es válido y cubre las capas del visor", async () => {
+  const raw = await readFile(
+    new URL("../../rag/legal/planificacion.json", import.meta.url),
+    "utf8"
+  );
+  const data = JSON.parse(raw);
+  const result = validateLegalList(data);
+
+  assert.deepEqual(result.errors, []);
+  assert.equal(result.ok, true);
+  assert.equal(result.stats.total, 15);
+  assert.equal(result.stats.verified, 15);
+  assert.equal(result.stats.unresolved, 0);
+  assert.equal(data.local_instruments.length, 9);
+  assert.equal(data.documents.length, 25);
+  assert.equal(data.cross_refs.length, 4);
+
+  const layers = new Set([
+    ...data.norms.flatMap((norm) => norm.layers),
+    ...data.local_instruments.flatMap((item) => item.layers),
+  ]);
+  for (const layer of [
+    "plan_regulador_intercomunal_costero_norte",
+    "plan_regulador_intercomunal_costero_sur",
+    "borde_costero",
+    "prc_caldera",
+    "prc_chañaral",
+    "prc_chañaral_el_salado",
+    "prc_chañaral_flamenco",
+    "prc_chañaral_portofino",
+    "prc_copiapo",
+    "prc_diego_almagro",
+    "prc_freirina",
+    "prc_huasco",
+    "prc_vallenar",
+    "limites_urbanos",
+  ]) {
+    assert.ok(layers.has(layer), `falta la capa ${layer}`);
+  }
+
+  const slugs = new Set();
+  for (const document of data.documents) {
+    validateEntry(document);
+    assert.ok(!slugs.has(document.slug), `slug duplicado: ${document.slug}`);
+    slugs.add(document.slug);
+  }
+  assert.ok(slugs.has("oguc-parte-1"));
+  assert.ok(slugs.has("oguc-parte-2"));
+
+  const pending = data.skipped.find(
+    (item) => item.slug === "prc-vallenar-plan-base"
+  );
+  assert.ok(pending, "debe quedar registrada la brecha de Vallenar");
+  assert.equal(pending.action, "pendiente_ocr");
 });
 
 test("normaliza la respuesta JSON de una norma", () => {

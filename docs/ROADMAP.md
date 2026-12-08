@@ -1359,6 +1359,15 @@ y corrigió el `ON CONFLICT` del evento de chat antes del cierre.
 Bitácora cronológica descendente. Se actualiza al cierre de cada sesión.
 
 ### 2026-12-08
+- ✅ **Planificación al RAG:** listado `rag/legal/planificacion.json` con 15
+  normas nacionales y 9 instrumentos locales. Cubre LGUC, OGUC consolidada
+  octubre 2026, Leyes 21.078, 20.791, 21.450, 20.958, 21.202, 21.763, 21.798
+  y 21.284, Decretos 475/1994, 469/2021, 243/2026 y 152/2025, APRICOST, los
+  PRC de Caldera, Chañaral, Copiapó, Diego de Almagro, Freirina y Huasco, y
+  las enmiendas 2003/2013 de Vallenar. Se cargaron 25 documentos: 25/25
+  `ready`, 1.963 chunks; corpus total 137 documentos y 8.376 chunks. La OGUC
+  se dividió en dos partes por el límite de 300 páginas; Vallenar queda
+  pendiente de OCR. Checklist en `rag/legal/descarga-planificacion.md`.
 - ✅ **Riesgos al RAG:** listado `rag/legal/riesgos.json` con 10 normas
   verificadas y 7 transversales reutilizadas. Cubre SINAPRED, organismos
   técnicos de monitoreo, programa de gestión del riesgo, Plan Nacional de
