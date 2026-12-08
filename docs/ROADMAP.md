@@ -1358,6 +1358,15 @@ y corrigió el `ON CONFLICT` del evento de chat antes del cierre.
 
 Bitácora cronológica descendente. Se actualiza al cierre de cada sesión.
 
+### 2026-12-08
+- ✅ **Energía al RAG:** listado `rag/legal/energia.json` con 19 normas
+  verificadas y 8 transversales reutilizadas. Cubre LGSE, reglamento,
+  transmisión, sistemas medianos, almacenamiento, eficiencia, ERNC,
+  generación distribuida, seguridad de consumo, combustibles, SEC,
+  Ministerio de Energía, operación del SEN, tarifas, hidrógeno y lugares de
+  trabajo. Se cargaron 19 normas y el estudio MINENERGÍA 2021 de potenciales:
+  20/20 `ready`, 1.439 chunks. Checklist en `rag/legal/descarga-energia.md`.
+
 ### 2026-12-07
 - ✅ **Minería al RAG:** listado `rag/legal/mineria.json` con 11 normas
   verificadas y 7 transversales reutilizadas desde agua. Cubre Código de

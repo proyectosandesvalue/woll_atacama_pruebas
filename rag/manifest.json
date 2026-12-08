@@ -1598,5 +1598,394 @@
       "seguridad",
       "trabajo"
     ]
+  },
+  {
+    "file": "inbox/legal/energia/dfl-4-2006-lgse.pdf",
+    "slug": "dfl-4-2006-lgse",
+    "title": "DFL N° 4 de 2006, Ley General de Servicios Eléctricos",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=258171",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2007-02-05",
+    "copyright_cleared": true,
+    "tags": [
+      "bcn",
+      "distribucion",
+      "energia",
+      "generacion",
+      "lgse",
+      "mercado-electrico",
+      "normativa",
+      "transmision"
+    ]
+  },
+  {
+    "file": "inbox/legal/energia/decreto-327-1997-reglamento-lgse.pdf",
+    "slug": "decreto-327-1997-reglamento-lgse",
+    "title": "Decreto N° 327 de 1997, Reglamento de la Ley General de Servicios Eléctricos",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=124102",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "1998-09-10",
+    "copyright_cleared": true,
+    "tags": [
+      "bcn",
+      "distribucion",
+      "energia",
+      "lgse",
+      "normativa",
+      "reglamento",
+      "transmision"
+    ]
+  },
+  {
+    "file": "inbox/legal/energia/ley-20936-transmision.pdf",
+    "slug": "ley-20936-transmision",
+    "title": "Ley 20.936, nuevo sistema de transmisión eléctrica",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1092695",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2016-07-20",
+    "copyright_cleared": true,
+    "tags": [
+      "bcn",
+      "coordinador-electrico",
+      "energia",
+      "normativa",
+      "sen",
+      "transmision"
+    ]
+  },
+  {
+    "file": "inbox/legal/energia/ley-21721-transmision.pdf",
+    "slug": "ley-21721-transmision",
+    "title": "Ley 21.721, modifica la LGSE en materia de transmisión eléctrica",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1209692",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2024-12-27",
+    "copyright_cleared": true,
+    "tags": [
+      "bcn",
+      "energia",
+      "lgse",
+      "normativa",
+      "reforma",
+      "transmision"
+    ]
+  },
+  {
+    "file": "inbox/legal/energia/ley-21804-sistemas-medianos.pdf",
+    "slug": "ley-21804-sistemas-medianos",
+    "title": "Ley 21.804, perfecciona los sistemas medianos en la LGSE",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1221363",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2026-02-13",
+    "copyright_cleared": true,
+    "tags": [
+      "bcn",
+      "distribucion",
+      "energia",
+      "lgse",
+      "normativa",
+      "sistemas-medianos"
+    ]
+  },
+  {
+    "file": "inbox/legal/energia/ley-21505-almacenamiento.pdf",
+    "slug": "ley-21505-almacenamiento",
+    "title": "Ley 21.505, promueve el almacenamiento de energía eléctrica y la electromovilidad",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1184572",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2022-11-21",
+    "copyright_cleared": true,
+    "tags": [
+      "almacenamiento",
+      "baterias",
+      "bcn",
+      "electromovilidad",
+      "energia",
+      "normativa"
+    ]
+  },
+  {
+    "file": "inbox/legal/energia/ley-21305-eficiencia-energetica.pdf",
+    "slug": "ley-21305-eficiencia-energetica",
+    "title": "Ley 21.305, sobre eficiencia energética",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1155887",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2021-02-13",
+    "copyright_cleared": true,
+    "tags": [
+      "bcn",
+      "demanda",
+      "eficiencia",
+      "energia",
+      "gestion-energetica",
+      "normativa"
+    ]
+  },
+  {
+    "file": "inbox/legal/energia/ley-20257-ernc.pdf",
+    "slug": "ley-20257-ernc",
+    "title": "Ley 20.257, generación eléctrica con energías renovables no convencionales",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=270212",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2008-04-01",
+    "copyright_cleared": true,
+    "tags": [
+      "bcn",
+      "energia",
+      "ernc",
+      "generacion",
+      "normativa",
+      "renovables"
+    ]
+  },
+  {
+    "file": "inbox/legal/energia/ley-20698-ernc.pdf",
+    "slug": "ley-20698-ernc",
+    "title": "Ley 20.698, amplía la matriz energética mediante ERNC",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1055402",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2013-10-22",
+    "copyright_cleared": true,
+    "tags": [
+      "bcn",
+      "energia",
+      "ernc",
+      "matriz-energetica",
+      "normativa",
+      "renovables"
+    ]
+  },
+  {
+    "file": "inbox/legal/energia/ley-21118-generacion-distribuida.pdf",
+    "slug": "ley-21118-generacion-distribuida",
+    "title": "Ley 21.118, incentiva el desarrollo de generadoras residenciales",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1125560",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2018-11-17",
+    "copyright_cleared": true,
+    "tags": [
+      "autoconsumo",
+      "bcn",
+      "energia",
+      "generacion-distribuida",
+      "normativa",
+      "residencial"
+    ]
+  },
+  {
+    "file": "inbox/legal/energia/decreto-8-2020-seguridad-consumo.pdf",
+    "slug": "decreto-8-2020-seguridad-consumo",
+    "title": "Decreto N° 8 de 2020, reglamento de seguridad de instalaciones de consumo de energía eléctrica",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1143069",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2020-03-05",
+    "copyright_cleared": true,
+    "tags": [
+      "bcn",
+      "consumo",
+      "distribucion",
+      "energia",
+      "instalaciones",
+      "normativa",
+      "seguridad"
+    ]
+  },
+  {
+    "file": "inbox/legal/energia/decreto-160-2009-combustibles.pdf",
+    "slug": "decreto-160-2009-combustibles",
+    "title": "Decreto N° 160 de 2009, reglamento de seguridad de combustibles líquidos",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1004120",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2009-07-07",
+    "copyright_cleared": true,
+    "tags": [
+      "almacenamiento",
+      "bcn",
+      "combustibles",
+      "energia",
+      "normativa",
+      "terminales",
+      "transporte"
+    ]
+  },
+  {
+    "file": "inbox/legal/energia/ley-18410-sec.pdf",
+    "slug": "ley-18410-sec",
+    "title": "Ley 18.410, crea la Superintendencia de Electricidad y Combustibles",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=29819",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "1985-05-22",
+    "copyright_cleared": true,
+    "tags": [
+      "bcn",
+      "combustibles",
+      "electricidad",
+      "energia",
+      "fiscalizacion",
+      "normativa",
+      "sec"
+    ]
+  },
+  {
+    "file": "inbox/legal/energia/ley-20402-ministerio-energia.pdf",
+    "slug": "ley-20402-ministerio-energia",
+    "title": "Ley 20.402, crea el Ministerio de Energía",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1008692",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2009-12-03",
+    "copyright_cleared": true,
+    "tags": [
+      "bcn",
+      "energia",
+      "institucionalidad",
+      "ministerio-de-energia",
+      "normativa",
+      "politica-energetica"
+    ]
+  },
+  {
+    "file": "inbox/legal/energia/decreto-125-2019-coordinacion-sen.pdf",
+    "slug": "decreto-125-2019-coordinacion-sen",
+    "title": "Decreto N° 125 de 2019, reglamento de coordinación y operación del Sistema Eléctrico Nacional",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1140253",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2019-12-20",
+    "copyright_cleared": true,
+    "tags": [
+      "bcn",
+      "coordinador-electrico",
+      "energia",
+      "normativa",
+      "operacion",
+      "sen"
+    ]
+  },
+  {
+    "file": "inbox/legal/energia/ley-21472-tarifas.pdf",
+    "slug": "ley-21472-tarifas",
+    "title": "Ley 21.472, crea un fondo de estabilización de tarifas eléctricas",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1179524",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2022-08-02",
+    "copyright_cleared": true,
+    "tags": [
+      "bcn",
+      "electricidad",
+      "energia",
+      "estabilizacion",
+      "normativa",
+      "tarifas"
+    ]
+  },
+  {
+    "file": "inbox/legal/energia/ley-21833-proteccion-tarifaria.pdf",
+    "slug": "ley-21833-proteccion-tarifaria",
+    "title": "Ley 21.833, ley de protección tarifaria eléctrica",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1226550",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2026-07-31",
+    "copyright_cleared": true,
+    "tags": [
+      "bcn",
+      "electricidad",
+      "energia",
+      "normativa",
+      "proteccion",
+      "tarifas"
+    ]
+  },
+  {
+    "file": "inbox/legal/energia/decreto-13-2024-hidrogeno.pdf",
+    "slug": "decreto-13-2024-hidrogeno",
+    "title": "Decreto N° 13 de 2024, reglamento de seguridad de instalaciones de hidrógeno",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1204465",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2024-06-24",
+    "copyright_cleared": true,
+    "tags": [
+      "bcn",
+      "energia",
+      "hidrogeno",
+      "instalaciones",
+      "normativa",
+      "seguridad"
+    ]
+  },
+  {
+    "file": "inbox/legal/energia/ds-594-1999-lugares-trabajo.pdf",
+    "slug": "ds-594-1999-lugares-trabajo",
+    "title": "D.S. N° 594 de 1999, condiciones sanitarias y ambientales básicas en los lugares de trabajo",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=167766",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2000-04-29",
+    "copyright_cleared": true,
+    "tags": [
+      "bcn",
+      "condiciones-sanitarias",
+      "energia",
+      "normativa",
+      "prevencion",
+      "seguridad",
+      "trabajo"
+    ]
+  },
+  {
+    "file": "inbox/legal/energia/estudio-potenciales-energias-renovables-2021.pdf",
+    "slug": "estudio-potenciales-energias-renovables-2021",
+    "title": "Identificación y cuantificación de potenciales de energías renovables 2021, Chile continental",
+    "source_url": "https://energia.gob.cl/sites/default/files/documentos/mine-2021_identificacion_y_cuantificacion_de_potenciales_de_energias_renovables_v2.pdf",
+    "publisher": "Ministerio de Energía",
+    "license": "Documento público MINENERGÍA; uso institucional con atribución.",
+    "language": "es",
+    "published_at": "2021-12-01",
+    "copyright_cleared": true,
+    "tags": [
+      "energia",
+      "potencial",
+      "fotovoltaico",
+      "solar-csp",
+      "eolico",
+      "hidrobombeo",
+      "minenergia",
+      "estudio"
+    ]
   }
 ]

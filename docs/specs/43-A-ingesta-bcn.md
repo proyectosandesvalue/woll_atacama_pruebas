@@ -161,6 +161,8 @@ La carga sigue siendo manual y pasa por el manifiesto RAG.
 
 **Minería (2026-12-07):** listado `rag/legal/mineria.json` con 11 normas verificadas, alineado a `yacimientos`, `relaves_mineros_sernageomin`, `sonami_mapa_minero`, `distritos_mineros` y las capas de infraestructura minera. Incluye Código de Minería, Ley 18.097, Ley 20.551/21.169, D.S. 248/2007, D.S. 132/2004, Ley 21.649, Ley 21.853, Ley 21.420, Ley 21.770 y Ley 16.744. Se descargaron y cargaron los 11 PDFs: 11/11 `ready`, 1.072 chunks. Las normas transversales (Ley 19.300, D.S. 40/2012, Ley 21.455, Código de Aguas, Ley 21.435, D.S. 90 y D.S. 46) se reutilizan desde agua y no se duplican.
 
+**Energía (2026-12-08):** listado `rag/legal/energia.json` con 19 normas verificadas, alineado a las capas de transmisión, distribución, subestaciones, plantas solares/eólicas/hidro/térmicas, combustibles, terminales marítimos y potenciales. Incluye LGSE (DFL 4/2006), su reglamento (D.S. 327/1997), Ley 20.936, Ley 21.721, Ley 21.804, Ley 21.505, Ley 21.305, Leyes 20.257/20.698, Ley 21.118, D.S. 8/2020, D.S. 160/2009, Ley 18.410, Ley 20.402, D.S. 125/2019, Leyes 21.472/21.833, D.S. 13/2024 y D.S. 594/1999. Se cargaron 20 documentos: 19 normas y el estudio MINENERGÍA 2021 de potenciales. Resultado: 20/20 `ready`, 1.439 chunks. Las transversales se reutilizan desde agua y minería (Ley 21.770).
+
 ## 7. Tests requeridos
 
 - `server/rag/__tests__/extract.test.js`: texto plano, Markdown, HTML, vacío.

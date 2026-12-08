@@ -1,0 +1,646 @@
+{
+  "version": 1,
+  "dimension": "energia",
+  "updated_at": "2026-12-08",
+  "source": "BCN Ley Chile",
+  "policy": "Solo versión vigente. El ingester reemplaza la entrada del manifiesto cuando cambia el texto; no guarda versiones históricas.",
+  "license": "BCN Ley Chile: contenidos BCN bajo CC BY-NC-ND 4.0; los textos legales están fuera del ámbito de protección del derecho de autor. Atribución: 'Ley Chile – Biblioteca del Congreso Nacional' con fecha de obtención. Uso no comercial.",
+  "notes": [
+    "Listado alineado a las capas de js/config/energia.js y al detalle de sus GeoJSON.",
+    "Las capas de potencial (fotovoltaico, CSP, hidrobombeo y eólico) no tienen una ley específica; se explican con la LGSE, las leyes ERNC, la Ley 21.505 y el estudio MINENERGÍA 2021.",
+    "energia_linea_media_transmision es distribución; se priorizan Ley 21.804, Decreto 8/2020 y Ley 21.118.",
+    "energia_almacenamiento_combustibles y energia_terminales_maritimos se cubren con el Decreto 160/2009 y la Ley 18.410; las concesiones marítimas son un tema separado.",
+    "El Decreto 128/2016 sobre centrales de bombeo fue derogado en junio de 2026; la regulación específica está en revisión. Por ahora aplica la Ley 21.505.",
+    "No hay una ley de hidrógeno verde vigente; se incluye el Decreto 13/2024 de seguridad de instalaciones.",
+    "Las normas transversales (Ley 19.300, D.S. 40/2012, Ley 21.455, Código de Aguas, Ley 21.435, D.S. 90 y D.S. 46) ya están en agua; la Ley 21.770 ya está en minería.",
+    "La descarga es manual. Los textos legales están fuera del derecho de autor; la edición/metadatos de BCN están bajo CC BY-NC-ND 4.0. Para el corpus completo o uso comercial, solicitar autorización a la BCN."
+  ],
+  "norms": [
+    {
+      "slug": "dfl-4-2006-lgse",
+      "title": "DFL N° 4 de 2006, Ley General de Servicios Eléctricos",
+      "category": "mercado_electrico",
+      "tipo": "Decreto con Fuerza de Ley",
+      "numero": "4",
+      "year": 2006,
+      "id_norma": 258171,
+      "bcn_query": "Decreto con Fuerza de Ley 4 DFL N° 4 de 2006, Ley General de Servicios Eléctricos",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=258171",
+      "published_at": "2007-02-05",
+      "tags": [
+        "energia",
+        "lgse",
+        "generacion",
+        "transmision",
+        "distribucion",
+        "mercado-electrico"
+      ],
+      "layers": [
+        "energia_linea_transmision",
+        "energia_linea_media_transmision",
+        "subestaciones",
+        "energia_plantas_solares",
+        "energia_plantas_eolicas",
+        "energia_hidroelectricas",
+        "energia_termoelectricas"
+      ],
+      "relevance": "Texto refundido de la LGSE: generación, transmisión, distribución, tarifas y mercado eléctrico.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "decreto-327-1997-reglamento-lgse",
+      "title": "Decreto N° 327 de 1997, Reglamento de la Ley General de Servicios Eléctricos",
+      "category": "mercado_electrico",
+      "tipo": "Decreto Supremo",
+      "numero": "327",
+      "year": 1997,
+      "id_norma": 124102,
+      "bcn_query": "Decreto Supremo 327 Decreto N° 327 de 1997, Reglamento de la Ley General de Servicios Eléctricos",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=124102",
+      "published_at": "1998-09-10",
+      "tags": [
+        "energia",
+        "lgse",
+        "reglamento",
+        "transmision",
+        "distribucion"
+      ],
+      "layers": [
+        "energia_linea_transmision",
+        "energia_linea_media_transmision",
+        "subestaciones"
+      ],
+      "relevance": "Reglamento técnico y operativo de la LGSE; condiciones de instalaciones y servicios eléctricos.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ley-20936-transmision",
+      "title": "Ley 20.936, nuevo sistema de transmisión eléctrica",
+      "category": "transmision",
+      "tipo": "Ley",
+      "numero": "20936",
+      "year": 2016,
+      "id_norma": 1092695,
+      "bcn_query": "Ley 20936 Ley 20.936, nuevo sistema de transmisión eléctrica",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1092695",
+      "published_at": "2016-07-20",
+      "tags": [
+        "energia",
+        "transmision",
+        "coordinador-electrico",
+        "sen"
+      ],
+      "layers": [
+        "energia_linea_transmision",
+        "subestaciones"
+      ],
+      "relevance": "Establece el sistema de transmisión y el Coordinador Eléctrico Nacional.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ley-21721-transmision",
+      "title": "Ley 21.721, modifica la LGSE en materia de transmisión eléctrica",
+      "category": "transmision",
+      "tipo": "Ley",
+      "numero": "21721",
+      "year": 2024,
+      "id_norma": 1209692,
+      "bcn_query": "Ley 21721 Ley 21.721, modifica la LGSE en materia de transmisión eléctrica",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1209692",
+      "published_at": "2024-12-27",
+      "tags": [
+        "energia",
+        "transmision",
+        "lgse",
+        "reforma"
+      ],
+      "layers": [
+        "energia_linea_transmision",
+        "subestaciones"
+      ],
+      "relevance": "Actualiza el régimen de transmisión eléctrica y la planificación de la red.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ley-21804-sistemas-medianos",
+      "title": "Ley 21.804, perfecciona los sistemas medianos en la LGSE",
+      "category": "distribucion",
+      "tipo": "Ley",
+      "numero": "21804",
+      "year": 2026,
+      "id_norma": 1221363,
+      "bcn_query": "Ley 21804 Ley 21.804, perfecciona los sistemas medianos en la LGSE",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1221363",
+      "published_at": "2026-02-13",
+      "tags": [
+        "energia",
+        "distribucion",
+        "sistemas-medianos",
+        "lgse"
+      ],
+      "layers": [
+        "energia_linea_media_transmision",
+        "subestaciones"
+      ],
+      "relevance": "Perfecciona la regulación de los sistemas eléctricos medianos y la distribución.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ley-21505-almacenamiento",
+      "title": "Ley 21.505, promueve el almacenamiento de energía eléctrica y la electromovilidad",
+      "category": "generacion",
+      "tipo": "Ley",
+      "numero": "21505",
+      "year": 2022,
+      "id_norma": 1184572,
+      "bcn_query": "Ley 21505 Ley 21.505, promueve el almacenamiento de energía eléctrica y la electromovilidad",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1184572",
+      "published_at": "2022-11-21",
+      "tags": [
+        "energia",
+        "almacenamiento",
+        "electromovilidad",
+        "baterias"
+      ],
+      "layers": [
+        "energia_potencial_hidrobombeo",
+        "energia_plantas_solares",
+        "energia_plantas_eolicas"
+      ],
+      "relevance": "Promueve el almacenamiento de energía y la electromovilidad; aplica a proyectos de baterías e hidrobombeo.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ley-21305-eficiencia-energetica",
+      "title": "Ley 21.305, sobre eficiencia energética",
+      "category": "eficiencia",
+      "tipo": "Ley",
+      "numero": "21305",
+      "year": 2021,
+      "id_norma": 1155887,
+      "bcn_query": "Ley 21305 Ley 21.305, sobre eficiencia energética",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1155887",
+      "published_at": "2021-02-13",
+      "tags": [
+        "energia",
+        "eficiencia",
+        "demanda",
+        "gestion-energetica"
+      ],
+      "layers": [
+        "energia_linea_transmision",
+        "energia_linea_media_transmision",
+        "energia_plantas_solares",
+        "energia_plantas_eolicas"
+      ],
+      "relevance": "Marco de eficiencia energética y gestión de la demanda.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ley-20257-ernc",
+      "title": "Ley 20.257, generación eléctrica con energías renovables no convencionales",
+      "category": "generacion",
+      "tipo": "Ley",
+      "numero": "20257",
+      "year": 2008,
+      "id_norma": 270212,
+      "bcn_query": "Ley 20257 Ley 20.257, generación eléctrica con energías renovables no convencionales",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=270212",
+      "published_at": "2008-04-01",
+      "tags": [
+        "energia",
+        "ernc",
+        "renovables",
+        "generacion"
+      ],
+      "layers": [
+        "energia_plantas_solares",
+        "energia_plantas_eolicas",
+        "energia_hidroelectricas"
+      ],
+      "relevance": "Introduce obligaciones de generación con ERNC en la LGSE.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ley-20698-ernc",
+      "title": "Ley 20.698, amplía la matriz energética mediante ERNC",
+      "category": "generacion",
+      "tipo": "Ley",
+      "numero": "20698",
+      "year": 2013,
+      "id_norma": 1055402,
+      "bcn_query": "Ley 20698 Ley 20.698, amplía la matriz energética mediante ERNC",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1055402",
+      "published_at": "2013-10-22",
+      "tags": [
+        "energia",
+        "ernc",
+        "renovables",
+        "matriz-energetica"
+      ],
+      "layers": [
+        "energia_plantas_solares",
+        "energia_plantas_eolicas",
+        "energia_hidroelectricas"
+      ],
+      "relevance": "Eleva la meta de participación de ERNC en la matriz eléctrica.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ley-21118-generacion-distribuida",
+      "title": "Ley 21.118, incentiva el desarrollo de generadoras residenciales",
+      "category": "distribucion",
+      "tipo": "Ley",
+      "numero": "21118",
+      "year": 2018,
+      "id_norma": 1125560,
+      "bcn_query": "Ley 21118 Ley 21.118, incentiva el desarrollo de generadoras residenciales",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1125560",
+      "published_at": "2018-11-17",
+      "tags": [
+        "energia",
+        "generacion-distribuida",
+        "autoconsumo",
+        "residencial"
+      ],
+      "layers": [
+        "energia_linea_media_transmision",
+        "energia_plantas_solares"
+      ],
+      "relevance": "Incentiva la generación distribuida y el autoconsumo residencial.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "decreto-8-2020-seguridad-consumo",
+      "title": "Decreto N° 8 de 2020, reglamento de seguridad de instalaciones de consumo de energía eléctrica",
+      "category": "distribucion",
+      "tipo": "Decreto Supremo",
+      "numero": "8",
+      "year": 2020,
+      "id_norma": 1143069,
+      "bcn_query": "Decreto Supremo 8 Decreto N° 8 de 2020, reglamento de seguridad de instalaciones de consumo de energía eléctrica",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1143069",
+      "published_at": "2020-03-05",
+      "tags": [
+        "energia",
+        "seguridad",
+        "instalaciones",
+        "consumo",
+        "distribucion"
+      ],
+      "layers": [
+        "energia_linea_media_transmision",
+        "subestaciones"
+      ],
+      "relevance": "Fija condiciones de seguridad de las instalaciones de consumo eléctrico.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "decreto-160-2009-combustibles",
+      "title": "Decreto N° 160 de 2009, reglamento de seguridad de combustibles líquidos",
+      "category": "combustibles",
+      "tipo": "Decreto Supremo",
+      "numero": "160",
+      "year": 2009,
+      "id_norma": 1004120,
+      "bcn_query": "Decreto Supremo 160 Decreto N° 160 de 2009, reglamento de seguridad de combustibles líquidos",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1004120",
+      "published_at": "2009-07-07",
+      "tags": [
+        "energia",
+        "combustibles",
+        "almacenamiento",
+        "transporte",
+        "terminales"
+      ],
+      "layers": [
+        "energia_almacenamiento_combustibles",
+        "energia_terminales_maritimos"
+      ],
+      "relevance": "Regula producción, refinación, transporte, almacenamiento, distribución y abastecimiento de combustibles líquidos.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ley-18410-sec",
+      "title": "Ley 18.410, crea la Superintendencia de Electricidad y Combustibles",
+      "category": "institucional",
+      "tipo": "Ley",
+      "numero": "18410",
+      "year": 1985,
+      "id_norma": 29819,
+      "bcn_query": "Ley 18410 Ley 18.410, crea la Superintendencia de Electricidad y Combustibles",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=29819",
+      "published_at": "1985-05-22",
+      "tags": [
+        "energia",
+        "sec",
+        "fiscalizacion",
+        "electricidad",
+        "combustibles"
+      ],
+      "layers": [
+        "energia_linea_transmision",
+        "energia_linea_media_transmision",
+        "subestaciones",
+        "energia_almacenamiento_combustibles",
+        "energia_terminales_maritimos"
+      ],
+      "relevance": "Crea la SEC y define sus facultades de fiscalización y certificación.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ley-20402-ministerio-energia",
+      "title": "Ley 20.402, crea el Ministerio de Energía",
+      "category": "institucional",
+      "tipo": "Ley",
+      "numero": "20402",
+      "year": 2009,
+      "id_norma": 1008692,
+      "bcn_query": "Ley 20402 Ley 20.402, crea el Ministerio de Energía",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1008692",
+      "published_at": "2009-12-03",
+      "tags": [
+        "energia",
+        "ministerio-de-energia",
+        "institucionalidad",
+        "politica-energetica"
+      ],
+      "layers": [
+        "energia_linea_transmision",
+        "energia_linea_media_transmision",
+        "subestaciones",
+        "energia_plantas_solares",
+        "energia_plantas_eolicas",
+        "energia_potencial_fotovoltaico",
+        "energia_potencial_eolico"
+      ],
+      "relevance": "Crea el Ministerio de Energía y fija sus atribuciones de política energética.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "decreto-125-2019-coordinacion-sen",
+      "title": "Decreto N° 125 de 2019, reglamento de coordinación y operación del Sistema Eléctrico Nacional",
+      "category": "transmision",
+      "tipo": "Decreto Supremo",
+      "numero": "125",
+      "year": 2019,
+      "id_norma": 1140253,
+      "bcn_query": "Decreto Supremo 125 Decreto N° 125 de 2019, reglamento de coordinación y operación del Sistema Eléctrico Nacional",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1140253",
+      "published_at": "2019-12-20",
+      "tags": [
+        "energia",
+        "coordinador-electrico",
+        "operacion",
+        "sen"
+      ],
+      "layers": [
+        "energia_linea_transmision",
+        "subestaciones",
+        "energia_plantas_solares",
+        "energia_plantas_eolicas",
+        "energia_hidroelectricas",
+        "energia_termoelectricas"
+      ],
+      "relevance": "Regula la coordinación y operación del Sistema Eléctrico Nacional.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ley-21472-tarifas",
+      "title": "Ley 21.472, crea un fondo de estabilización de tarifas eléctricas",
+      "category": "tarifas",
+      "tipo": "Ley",
+      "numero": "21472",
+      "year": 2022,
+      "id_norma": 1179524,
+      "bcn_query": "Ley 21472 Ley 21.472, crea un fondo de estabilización de tarifas eléctricas",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1179524",
+      "published_at": "2022-08-02",
+      "tags": [
+        "energia",
+        "tarifas",
+        "estabilizacion",
+        "electricidad"
+      ],
+      "layers": [
+        "energia_linea_transmision",
+        "energia_linea_media_transmision"
+      ],
+      "relevance": "Crea un mecanismo transitorio de estabilización de precios de la electricidad.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ley-21833-proteccion-tarifaria",
+      "title": "Ley 21.833, ley de protección tarifaria eléctrica",
+      "category": "tarifas",
+      "tipo": "Ley",
+      "numero": "21833",
+      "year": 2026,
+      "id_norma": 1226550,
+      "bcn_query": "Ley 21833 Ley 21.833, ley de protección tarifaria eléctrica",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1226550",
+      "published_at": "2026-07-31",
+      "tags": [
+        "energia",
+        "tarifas",
+        "proteccion",
+        "electricidad"
+      ],
+      "layers": [
+        "energia_linea_transmision",
+        "energia_linea_media_transmision"
+      ],
+      "relevance": "Establece protección tarifaria eléctrica y medidas de estabilización de precios.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "decreto-13-2024-hidrogeno",
+      "title": "Decreto N° 13 de 2024, reglamento de seguridad de instalaciones de hidrógeno",
+      "category": "hidrogeno",
+      "tipo": "Decreto Supremo",
+      "numero": "13",
+      "year": 2024,
+      "id_norma": 1204465,
+      "bcn_query": "Decreto Supremo 13 Decreto N° 13 de 2024, reglamento de seguridad de instalaciones de hidrógeno",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1204465",
+      "published_at": "2024-06-24",
+      "tags": [
+        "energia",
+        "hidrogeno",
+        "seguridad",
+        "instalaciones"
+      ],
+      "layers": [
+        "energia_almacenamiento_combustibles"
+      ],
+      "relevance": "Regula la seguridad de las instalaciones de hidrógeno y modifica el reglamento de instaladores de gas.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ds-594-1999-lugares-trabajo",
+      "title": "D.S. N° 594 de 1999, condiciones sanitarias y ambientales básicas en los lugares de trabajo",
+      "category": "laboral",
+      "tipo": "Decreto Supremo",
+      "numero": "594",
+      "year": 1999,
+      "id_norma": 167766,
+      "bcn_query": "Decreto Supremo 594 D.S. N° 594 de 1999, condiciones sanitarias y ambientales básicas en los lugares de trabajo",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=167766",
+      "published_at": "2000-04-29",
+      "tags": [
+        "energia",
+        "trabajo",
+        "seguridad",
+        "condiciones-sanitarias",
+        "prevencion"
+      ],
+      "layers": [
+        "energia_linea_transmision",
+        "energia_linea_media_transmision",
+        "subestaciones",
+        "energia_plantas_solares",
+        "energia_plantas_eolicas",
+        "energia_hidroelectricas",
+        "energia_termoelectricas",
+        "energia_almacenamiento_combustibles",
+        "energia_terminales_maritimos"
+      ],
+      "relevance": "Fija condiciones sanitarias y ambientales básicas en los lugares de trabajo; aplica a faenas e instalaciones energéticas.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    }
+  ],
+  "cross_refs": [
+    {
+      "slug": "ley-19300-bases-medio-ambiente",
+      "title": "Ley 19.300 sobre Bases Generales del Medio Ambiente",
+      "list": "rag/legal/norms.json",
+      "layers": [
+        "energia_linea_transmision",
+        "subestaciones",
+        "energia_plantas_solares",
+        "energia_plantas_eolicas",
+        "energia_hidroelectricas",
+        "energia_termoelectricas",
+        "energia_terminales_maritimos"
+      ],
+      "reason": "Evaluación ambiental de proyectos eléctricos; ya incluida en agua."
+    },
+    {
+      "slug": "ds-40-2012-reglamento-seia",
+      "title": "D.S. N° 40 de 2012, Reglamento del SEIA",
+      "list": "rag/legal/norms.json",
+      "layers": [
+        "energia_linea_transmision",
+        "subestaciones",
+        "energia_plantas_solares",
+        "energia_plantas_eolicas",
+        "energia_hidroelectricas",
+        "energia_termoelectricas",
+        "energia_terminales_maritimos"
+      ],
+      "reason": "Procedimiento de evaluación de impacto ambiental; ya incluida en agua."
+    },
+    {
+      "slug": "ley-21455-cambio-climatico",
+      "title": "Ley 21.455, Ley Marco de Cambio Climático",
+      "list": "rag/legal/norms.json",
+      "layers": [
+        "energia_plantas_solares",
+        "energia_plantas_eolicas",
+        "energia_potencial_fotovoltaico",
+        "energia_potencial_eolico"
+      ],
+      "reason": "Metas y planificación climática; ya incluida en agua."
+    },
+    {
+      "slug": "codigo-de-aguas",
+      "title": "Código de Aguas (DFL 1.122 de 1981)",
+      "list": "rag/legal/norms.json",
+      "layers": [
+        "energia_hidroelectricas",
+        "energia_potencial_hidrobombeo"
+      ],
+      "reason": "Derechos de agua para centrales hidroeléctricas y bombeo; ya incluido en agua."
+    },
+    {
+      "slug": "reforma-codigo-de-aguas-2022",
+      "title": "Ley 21.435, reforma al Código de Aguas",
+      "list": "rag/legal/norms.json",
+      "layers": [
+        "energia_hidroelectricas",
+        "energia_potencial_hidrobombeo"
+      ],
+      "reason": "Prioridad y condiciones de uso del agua; ya incluida en agua."
+    },
+    {
+      "slug": "ds-90-2000-riles",
+      "title": "D.S. N° 90 de 2000, RILes a aguas marinas y continentales",
+      "list": "rag/legal/norms.json",
+      "layers": [
+        "energia_termoelectricas",
+        "energia_terminales_maritimos"
+      ],
+      "reason": "Emisiones líquidas de centrales y terminales; ya incluida en agua."
+    },
+    {
+      "slug": "ds-46-2002-riles-subterraneas",
+      "title": "D.S. N° 46 de 2002, RILes a aguas subterráneas",
+      "list": "rag/legal/norms.json",
+      "layers": [
+        "energia_termoelectricas",
+        "energia_terminales_maritimos"
+      ],
+      "reason": "Emisiones a aguas subterráneas; ya incluida en agua."
+    },
+    {
+      "slug": "ley-21770-autorizaciones-sectoriales",
+      "title": "Ley 21.770, ley marco de autorizaciones sectoriales",
+      "list": "rag/legal/mineria.json",
+      "layers": [
+        "energia_linea_transmision",
+        "subestaciones",
+        "energia_plantas_solares",
+        "energia_plantas_eolicas"
+      ],
+      "reason": "Permisos sectoriales de proyectos; ya incluida en minería."
+    }
+  ]
+}
