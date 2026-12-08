@@ -60,9 +60,9 @@ test("el listado de agua incorpora el núcleo DGA y corrige el D.S. 50", async (
   const norms = JSON.parse(await readFile(normsUrl, "utf8"));
   const bySlug = new Map(norms.norms.map((norm) => [norm.slug, norm]));
 
-  assert.equal(norms.norms.length, 39);
-  assert.equal(norms.norms.filter((norm) => norm.verified === true).length, 35);
-  assert.equal(norms.norms.filter((norm) => !norm.id_norma).length, 4);
+  assert.equal(norms.norms.length, 40);
+  assert.equal(norms.norms.filter((norm) => norm.verified === true).length, 38);
+  assert.equal(norms.norms.filter((norm) => !norm.id_norma).length, 2);
 
   assert.ok(!bySlug.has("ds-50-2015-reglamento-servicios-sanitarios-rurales"));
   const ds50 = bySlug.get("ds-50-2020-reglamento-servicios-sanitarios-rurales");
@@ -90,6 +90,7 @@ test("el listado de agua incorpora el núcleo DGA y corrige el D.S. 50", async (
     "ds-138-2009-embalses",
     "ds-51-2023-fondo-investigacion",
     "ds-52-2023-coordinacion-investigacion",
+    "res-dga-4000-2023",
   ]) {
     assert.ok(bySlug.has(slug), `falta ${slug} en norms.json`);
   }
