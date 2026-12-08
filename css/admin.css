@@ -1510,6 +1510,17 @@ details.prompt[open] summary::before { content: "−"; }
   max-width: 100%;
 }
 
+.config-panel-head,
+.layers-panel-head { flex-wrap: wrap; }
+
+.config-head-actions { flex: 1 1 520px; }
+
+.layers-search {
+  flex: 1 1 220px;
+  width: 240px;
+  max-width: 100%;
+}
+
 .users-table { min-width: 1040px; }
 .users-table .row-actions { min-width: 220px; }
 .users-table .badge { margin-left: 0; }
@@ -1523,6 +1534,7 @@ details.prompt[open] summary::before { content: "−"; }
   }
   .users-head-actions { flex-basis: 100%; }
   .users-search { width: 100%; }
+  .layers-search { flex-basis: 100%; width: 100%; }
 }
 
 @media (max-width: 560px) {

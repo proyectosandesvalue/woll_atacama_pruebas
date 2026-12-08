@@ -9,7 +9,7 @@
 
   <link rel="stylesheet" href="css/fonts.css" />
   <link rel="stylesheet" href="css/base.css" />
-  <link rel="stylesheet" href="css/admin.css?v=20261207g" />
+  <link rel="stylesheet" href="css/admin.css?v=20261208a" />
   <link rel="icon" href="assets/img/cropped-logo2-192x192.png" type="image/x-icon" />
 </head>
 
@@ -232,58 +232,112 @@
 
       <!-- CONFIG -->
       <section id="view-config" class="view" aria-labelledby="viewTitle">
-        <div class="metrics" id="configMetrics">
+        <div class="metrics metrics-strip metrics-strip-4" id="configMetrics">
           <article class="metric">
-            <span class="metric-label">Snapshot activo</span>
+            <div class="metric-head">
+              <span class="metric-label">Snapshot activo</span>
+              <div class="help-wrap metric-help">
+                <button class="help-btn" type="button" data-help="help-config-snapshot"
+                        aria-label="Qué significa Snapshot activo" aria-expanded="false"
+                        aria-controls="help-config-snapshot">
+                  <span class="material-symbols-outlined" aria-hidden="true">help</span>
+                </button>
+                <div id="help-config-snapshot" class="help-popover help-popover-floating" hidden>
+                  <strong>Snapshot activo</strong>
+                  <p>Versión de la configuración del visor que está publicada. La fecha indica cuándo se publicó y es la que leen el visor y el panel.</p>
+                </div>
+              </div>
+            </div>
             <strong class="metric-value" id="metricVersion">—</strong>
             <small id="metricDate">—</small>
           </article>
           <article class="metric">
-            <span class="metric-label">Capas maestras</span>
+            <div class="metric-head">
+              <span class="metric-label">Capas maestras</span>
+              <div class="help-wrap metric-help">
+                <button class="help-btn" type="button" data-help="help-config-layers-count"
+                        aria-label="Qué significa Capas maestras" aria-expanded="false"
+                        aria-controls="help-config-layers-count">
+                  <span class="material-symbols-outlined" aria-hidden="true">help</span>
+                </button>
+                <div id="help-config-layers-count" class="help-popover help-popover-floating" hidden>
+                  <strong>Capas maestras</strong>
+                  <p>Cantidad de capas del índice maestro del tema. Una capa puede reutilizarse en varios grupos y subgrupos sin duplicar su definición.</p>
+                </div>
+              </div>
+            </div>
             <strong class="metric-value" id="metricLayers">—</strong>
             <small>índice del visor</small>
           </article>
           <article class="metric">
-            <span class="metric-label">Filas indexadas</span>
+            <div class="metric-head">
+              <span class="metric-label">Filas indexadas</span>
+              <div class="help-wrap metric-help">
+                <button class="help-btn" type="button" data-help="help-config-rows"
+                        aria-label="Qué significa Filas indexadas" aria-expanded="false"
+                        aria-controls="help-config-rows">
+                  <span class="material-symbols-outlined" aria-hidden="true">help</span>
+                </button>
+                <div id="help-config-rows" class="help-popover help-popover-floating" hidden>
+                  <strong>Filas indexadas</strong>
+                  <p>Filas del índice de configuración: dimensiones, grupos, subgrupos y capas. Sirve para comprobar que el snapshot se publicó completo.</p>
+                </div>
+              </div>
+            </div>
             <strong class="metric-value" id="metricRows">—</strong>
             <small>incluye grupos y subgrupos</small>
           </article>
-          <article class="metric metric-wide">
-            <span class="metric-label">Checksum</span>
+          <article class="metric">
+            <div class="metric-head">
+              <span class="metric-label">Checksum</span>
+              <div class="help-wrap metric-help">
+                <button class="help-btn" type="button" data-help="help-config-checksum"
+                        aria-label="Qué significa Checksum" aria-expanded="false"
+                        aria-controls="help-config-checksum">
+                  <span class="material-symbols-outlined" aria-hidden="true">help</span>
+                </button>
+                <div id="help-config-checksum" class="help-popover help-popover-floating" hidden>
+                  <strong>Checksum</strong>
+                  <p>Huella SHA-256 del JSON canónico del snapshot. Si cambia, cambió la configuración publicada; permite comparar local y VPS sin revisar todo el archivo.</p>
+                </div>
+              </div>
+            </div>
             <strong class="metric-hash" id="metricChecksum">—</strong>
             <small>SHA-256 del JSON canónico</small>
           </article>
         </div>
 
         <div class="panel">
-          <div class="panel-head">
+          <div class="panel-head config-panel-head">
             <div>
               <h2>Capas del snapshot</h2>
               <p class="muted">Dimensión → grupo → subgrupo. Sin edición en esta versión.</p>
             </div>
-            <div class="field-inline">
-              <label class="sr-only" for="layerSearch">Buscar capa</label>
-              <input id="layerSearch" type="search" placeholder="Buscar por capa, nombre o dimensión…" />
-              <select id="dimensionFilter" aria-label="Filtrar por dimensión">
-                <option value="">Todas las dimensiones</option>
-              </select>
-            </div>
-            <div class="help-wrap">
-              <button class="help-btn" type="button" data-help="help-config-layers"
-                      aria-label="Ayuda sobre las capas del snapshot" aria-expanded="false"
-                      aria-controls="help-config-layers">
-                <span class="material-symbols-outlined">help</span>
-              </button>
-              <div id="help-config-layers" class="help-popover" hidden>
-                <strong>Qué estás viendo</strong>
-                <p>Este listado es de <b>solo lectura</b> y sale del snapshot activo de configuración.</p>
-                <ul>
-                  <li><b>Dimensión:</b> tema del visor (Agua, Clima, etc.).</li>
-                  <li><b>Ubicación:</b> master, grupo o subgrupo donde se muestra la capa.</li>
-                  <li><b>Capa:</b> clave técnica estable.</li>
-                  <li><b>Fuente:</b> GeoJSON, PostGIS o WMS; “tiles” indica MVT pregenerado.</li>
-                </ul>
-                <p>Usa el buscador y el filtro para encontrar una capa. La edición llega con el gestor de capas.</p>
+            <div class="panel-head-actions config-head-actions">
+              <div class="field-inline">
+                <label class="sr-only" for="configLayerSearch">Buscar capa</label>
+                <input id="configLayerSearch" type="search" placeholder="Buscar por capa, nombre o dimensión…" />
+                <select id="dimensionFilter" aria-label="Filtrar por dimensión">
+                  <option value="">Todas las dimensiones</option>
+                </select>
+              </div>
+              <div class="help-wrap">
+                <button class="help-btn" type="button" data-help="help-config-layers"
+                        aria-label="Ayuda sobre las capas del snapshot" aria-expanded="false"
+                        aria-controls="help-config-layers">
+                  <span class="material-symbols-outlined">help</span>
+                </button>
+                <div id="help-config-layers" class="help-popover" hidden>
+                  <strong>Qué estás viendo</strong>
+                  <p>Este listado es de <b>solo lectura</b> y sale del snapshot activo de configuración.</p>
+                  <ul>
+                    <li><b>Dimensión:</b> tema del visor (Agua, Clima, etc.).</li>
+                    <li><b>Ubicación:</b> master, grupo o subgrupo donde se muestra la capa.</li>
+                    <li><b>Capa:</b> clave técnica estable.</li>
+                    <li><b>Fuente:</b> GeoJSON, PostGIS o WMS; “tiles” indica MVT pregenerado.</li>
+                  </ul>
+                  <p>Usa el buscador y el filtro para encontrar una capa. La edición llega con el gestor de capas.</p>
+                </div>
               </div>
             </div>
           </div>
@@ -308,31 +362,83 @@
 
       <!-- CAPAS -->
       <section id="view-layers" class="view" aria-labelledby="viewTitle" hidden>
-        <div class="metrics">
+        <div class="metrics metrics-strip metrics-strip-4">
           <article class="metric">
-            <span class="metric-label">Capas</span>
+            <div class="metric-head">
+              <span class="metric-label">Capas</span>
+              <div class="help-wrap metric-help">
+                <button class="help-btn" type="button" data-help="help-layers-total"
+                        aria-label="Qué significa Capas" aria-expanded="false"
+                        aria-controls="help-layers-total">
+                  <span class="material-symbols-outlined" aria-hidden="true">help</span>
+                </button>
+                <div id="help-layers-total" class="help-popover help-popover-floating" hidden>
+                  <strong>Capas registradas</strong>
+                  <p>Capas de la taxonomía normalizada, estén activas o no. No todas se publican en el visor.</p>
+                </div>
+              </div>
+            </div>
             <strong class="metric-value" id="layersMetricTotal">—</strong>
             <small>registradas en la taxonomía</small>
           </article>
           <article class="metric">
-            <span class="metric-label">Activas</span>
+            <div class="metric-head">
+              <span class="metric-label">Activas</span>
+              <div class="help-wrap metric-help">
+                <button class="help-btn" type="button" data-help="help-layers-active"
+                        aria-label="Qué significa Activas" aria-expanded="false"
+                        aria-controls="help-layers-active">
+                  <span class="material-symbols-outlined" aria-hidden="true">help</span>
+                </button>
+                <div id="help-layers-active" class="help-popover help-popover-floating" hidden>
+                  <strong>Capas activas</strong>
+                  <p>Capas marcadas como activas y disponibles para publicar en el snapshot del visor.</p>
+                </div>
+              </div>
+            </div>
             <strong class="metric-value" id="layersMetricActive">—</strong>
             <small>visibles para publicar</small>
           </article>
           <article class="metric">
-            <span class="metric-label">Con tiles</span>
+            <div class="metric-head">
+              <span class="metric-label">Con tiles</span>
+              <div class="help-wrap metric-help">
+                <button class="help-btn" type="button" data-help="help-layers-tiles"
+                        aria-label="Qué significa Con tiles" aria-expanded="false"
+                        aria-controls="help-layers-tiles">
+                  <span class="material-symbols-outlined" aria-hidden="true">help</span>
+                </button>
+                <div id="help-layers-tiles" class="help-popover help-popover-floating" hidden>
+                  <strong>Capas con tiles</strong>
+                  <p>Capas que tienen tiles MVT pregenerados. Los tiles se sirven desde Nginx y no consultan PostgreSQL en cada visita.</p>
+                </div>
+              </div>
+            </div>
             <strong class="metric-value" id="layersMetricTiles">—</strong>
             <small>MVT pregenerados</small>
           </article>
-          <article class="metric metric-wide">
-            <span class="metric-label">Trabajos activos</span>
+          <article class="metric">
+            <div class="metric-head">
+              <span class="metric-label">Trabajos activos</span>
+              <div class="help-wrap metric-help">
+                <button class="help-btn" type="button" data-help="help-layers-jobs-metric"
+                        aria-label="Qué significa Trabajos activos" aria-expanded="false"
+                        aria-controls="help-layers-jobs-metric">
+                  <span class="material-symbols-outlined" aria-hidden="true">help</span>
+                </button>
+                <div id="help-layers-jobs-metric" class="help-popover help-popover-floating" hidden>
+                  <strong>Trabajos activos</strong>
+                  <p>Importaciones en cola o ejecutándose. El texto inferior muestra el último heartbeat del worker; si no hay heartbeat, el worker puede estar detenido.</p>
+                </div>
+              </div>
+            </div>
             <strong class="metric-value metric-value-sm" id="layersMetricJobs">—</strong>
             <small id="layersWorkerSeen">sin heartbeat</small>
           </article>
         </div>
 
         <div class="panel">
-          <div class="panel-head">
+          <div class="panel-head layers-panel-head">
             <div>
               <h2>Gestor de capas geográficas</h2>
               <p class="muted">GeoJSON o Shapefile (ZIP) → PostGIS → tiles → snapshot del visor.</p>
@@ -356,6 +462,9 @@
                   <p>GeoJSON o ZIP con Shapefile (.shp/.dbf/.shx/.prj). El GeoJSON de respaldo queda como fallback. La versión de tiles es inmutable.</p>
                 </div>
               </div>
+              <label class="sr-only" for="layerSearch">Buscar capa</label>
+              <input id="layerSearch" class="layers-search" type="search"
+                     placeholder="Buscar por clave, nombre o tipo…" />
               <button id="layerAddToggle" class="btn btn-secondary" type="button"
                       data-form-toggle="layerFormDrawer" aria-expanded="false"
                       aria-controls="layerFormDrawer">
@@ -460,9 +569,6 @@
             </form>
           </div>
 
-          <div class="field-inline" style="padding: 12px 20px; border-bottom: 1px solid var(--border-subtle);">
-            <input id="layerSearch" type="search" placeholder="Buscar por clave, nombre o tipo…" />
-          </div>
           <div class="table-wrap">
             <table class="data-table">
               <thead>
@@ -488,6 +594,20 @@
             <div>
               <h2>Trabajos de importación</h2>
               <p class="muted">Cola procesada por <code>layer-worker</code>.</p>
+            </div>
+            <div class="panel-head-actions">
+              <div class="help-wrap">
+                <button class="help-btn" type="button" data-help="help-layer-jobs"
+                        aria-label="Ayuda sobre los trabajos de importación" aria-expanded="false"
+                        aria-controls="help-layer-jobs">
+                  <span class="material-symbols-outlined" aria-hidden="true">help</span>
+                </button>
+                <div id="help-layer-jobs" class="help-popover help-popover-floating" hidden>
+                  <strong>Trabajos de importación</strong>
+                  <p>Cada carga de GeoJSON o Shapefile crea un trabajo. <b>En cola</b> espera al worker; <b>ejecutando</b> está cargando la tabla y generando tiles; <b>completado</b> indica que la capa quedó disponible.</p>
+                  <p>Si un trabajo falla, revisa el resultado y los logs de <code>layer-worker</code>. La capa anterior no se borra hasta publicar un snapshot nuevo.</p>
+                </div>
+              </div>
             </div>
           </div>
           <div class="table-wrap">
@@ -640,36 +760,79 @@
 
       <!-- RAG -->
       <section id="view-rag" class="view" aria-labelledby="viewTitle" hidden>
-        <div class="metrics">
+        <div class="metrics metrics-strip metrics-strip-4">
           <article class="metric">
-            <span class="metric-label">Documentos</span>
+            <div class="metric-head">
+              <span class="metric-label">Documentos</span>
+              <div class="help-wrap metric-help">
+                <button class="help-btn" type="button" data-help="help-rag-total"
+                        aria-label="Qué significa Documentos" aria-expanded="false"
+                        aria-controls="help-rag-total">
+                  <span class="material-symbols-outlined" aria-hidden="true">help</span>
+                </button>
+                <div id="help-rag-total" class="help-popover help-popover-floating" hidden>
+                  <strong>Documentos</strong>
+                  <p>Documentos del manifiesto RAG. Se cuenta solo la última versión de cada slug; las versiones antiguas quedan como historial.</p>
+                </div>
+              </div>
+            </div>
             <strong class="metric-value" id="ragMetricDocs">—</strong>
             <small>última versión por slug</small>
           </article>
           <article class="metric">
-            <span class="metric-label">Chunks</span>
+            <div class="metric-head">
+              <span class="metric-label">Chunks</span>
+              <div class="help-wrap metric-help">
+                <button class="help-btn" type="button" data-help="help-rag-chunks-metric"
+                        aria-label="Qué significa Chunks" aria-expanded="false"
+                        aria-controls="help-rag-chunks-metric">
+                  <span class="material-symbols-outlined" aria-hidden="true">help</span>
+                </button>
+                <div id="help-rag-chunks-metric" class="help-popover help-popover-floating" hidden>
+                  <strong>Chunks</strong>
+                  <p>Fragmentos indexados en <code>rag.chunks</code>. Cada chunk es una unidad que el chat puede recuperar y citar; más chunks no siempre significan mejor calidad.</p>
+                </div>
+              </div>
+            </div>
             <strong class="metric-value" id="ragMetricChunks">—</strong>
             <small>fragmentos indexados</small>
           </article>
           <article class="metric">
-            <span class="metric-label">Trabajos activos</span>
+            <div class="metric-head">
+              <span class="metric-label">Trabajos activos</span>
+              <div class="help-wrap metric-help">
+                <button class="help-btn" type="button" data-help="help-rag-jobs-metric"
+                        aria-label="Qué significa Trabajos activos" aria-expanded="false"
+                        aria-controls="help-rag-jobs-metric">
+                  <span class="material-symbols-outlined" aria-hidden="true">help</span>
+                </button>
+                <div id="help-rag-jobs-metric" class="help-popover help-popover-floating" hidden>
+                  <strong>Trabajos activos</strong>
+                  <p>Ingestas en cola o ejecutándose. Los trabajos terminados, cancelados o fallidos no se cuentan.</p>
+                </div>
+              </div>
+            </div>
             <strong class="metric-value" id="ragMetricJobs">—</strong>
             <small>en cola o ejecutando</small>
           </article>
-          <article class="metric metric-wide">
-            <span class="metric-label">Worker</span>
+          <article class="metric">
+            <div class="metric-head">
+              <span class="metric-label">Worker</span>
+              <div class="help-wrap metric-help">
+                <button class="help-btn" type="button" data-help="help-rag-worker-metric"
+                        aria-label="Qué significa Worker" aria-expanded="false"
+                        aria-controls="help-rag-worker-metric">
+                  <span class="material-symbols-outlined" aria-hidden="true">help</span>
+                </button>
+                <div id="help-rag-worker-metric" class="help-popover help-popover-floating" hidden>
+                  <strong>Worker</strong>
+                  <p>Estado de <code>rag-worker</code> según su último heartbeat. Si no hay heartbeat, la ingesta queda en cola hasta que el worker vuelva a estar activo.</p>
+                </div>
+              </div>
+            </div>
             <strong class="metric-value metric-value-sm" id="ragMetricWorker">—</strong>
             <small id="ragWorkerSeen">sin heartbeat</small>
           </article>
-        </div>
-
-        <div class="view-toolbar">
-          <button id="ragAddToggle" class="btn btn-primary" type="button"
-                  data-form-toggle="ragFormPanel" data-drawer-layout="ragLayout"
-                  aria-expanded="false" aria-controls="ragFormPanel">
-            <span class="material-symbols-outlined">add</span>
-            Agregar documento
-          </button>
         </div>
 
         <div id="ragLayout" class="rag-layout is-single">
@@ -761,6 +924,12 @@
                 <p class="muted">Manifiesto y estado en <code>rag.documents</code>.</p>
               </div>
               <div class="panel-head-actions">
+                <button id="ragAddToggle" class="btn btn-primary" type="button"
+                        data-form-toggle="ragFormPanel" data-drawer-layout="ragLayout"
+                        aria-expanded="false" aria-controls="ragFormPanel">
+                  <span class="material-symbols-outlined">add</span>
+                  Agregar documento
+                </button>
                 <div class="help-wrap">
                   <button class="help-btn" type="button" data-help="help-rag-docs"
                           aria-label="Ayuda sobre los documentos RAG" aria-expanded="false"
@@ -854,7 +1023,21 @@
               <h2 id="ragChunksTitle">Chunks</h2>
               <p class="muted" id="ragChunksMeta">—</p>
             </div>
-            <button id="ragChunksClose" class="btn btn-secondary" type="button">Cerrar</button>
+            <div class="panel-head-actions">
+              <div class="help-wrap">
+                <button class="help-btn" type="button" data-help="help-rag-chunks"
+                        aria-label="Ayuda sobre los chunks del documento" aria-expanded="false"
+                        aria-controls="help-rag-chunks">
+                  <span class="material-symbols-outlined" aria-hidden="true">help</span>
+                </button>
+                <div id="help-rag-chunks" class="help-popover help-popover-floating" hidden>
+                  <strong>Chunks del documento</strong>
+                  <p>Cada fila es un fragmento indexado: número, páginas de origen, sección detectada, tokens y contenido. El chat recupera estos fragmentos y cita documento, página y sección.</p>
+                  <p>El contenido es de solo lectura. Para corregirlo, actualiza el PDF o la metadata y vuelve a ingestar el documento.</p>
+                </div>
+              </div>
+              <button id="ragChunksClose" class="btn btn-secondary" type="button">Cerrar</button>
+            </div>
           </div>
           <div class="table-wrap">
             <table class="data-table">
@@ -875,24 +1058,76 @@
 
       <!-- APIS -->
       <section id="view-apis" class="view" aria-labelledby="viewTitle" hidden>
-        <div class="metrics">
+        <div class="metrics metrics-strip metrics-strip-4">
           <article class="metric">
-            <span class="metric-label">Conexiones</span>
+            <div class="metric-head">
+              <span class="metric-label">Conexiones</span>
+              <div class="help-wrap metric-help">
+                <button class="help-btn" type="button" data-help="help-apis-total"
+                        aria-label="Qué significa Conexiones" aria-expanded="false"
+                        aria-controls="help-apis-total">
+                  <span class="material-symbols-outlined" aria-hidden="true">help</span>
+                </button>
+                <div id="help-apis-total" class="help-popover help-popover-floating" hidden>
+                  <strong>Conexiones</strong>
+                  <p>Conexiones externas registradas en el backend. No todas están activas ni tienen sus variables configuradas.</p>
+                </div>
+              </div>
+            </div>
             <strong class="metric-value" id="apisMetricTotal">—</strong>
             <small>registradas en el backend</small>
           </article>
           <article class="metric">
-            <span class="metric-label">Activas</span>
+            <div class="metric-head">
+              <span class="metric-label">Activas</span>
+              <div class="help-wrap metric-help">
+                <button class="help-btn" type="button" data-help="help-apis-active"
+                        aria-label="Qué significa Activas" aria-expanded="false"
+                        aria-controls="help-apis-active">
+                  <span class="material-symbols-outlined" aria-hidden="true">help</span>
+                </button>
+                <div id="help-apis-active" class="help-popover help-popover-floating" hidden>
+                  <strong>Conexiones activas</strong>
+                  <p>Conexiones habilitadas para que el backend las use. Una conexión activa sin variables de entorno puede fallar al probarla.</p>
+                </div>
+              </div>
+            </div>
             <strong class="metric-value" id="apisMetricActive">—</strong>
             <small>habilitadas para operar</small>
           </article>
           <article class="metric">
-            <span class="metric-label">Entorno listo</span>
+            <div class="metric-head">
+              <span class="metric-label">Entorno listo</span>
+              <div class="help-wrap metric-help">
+                <button class="help-btn" type="button" data-help="help-apis-env"
+                        aria-label="Qué significa Entorno listo" aria-expanded="false"
+                        aria-controls="help-apis-env">
+                  <span class="material-symbols-outlined" aria-hidden="true">help</span>
+                </button>
+                <div id="help-apis-env" class="help-popover help-popover-floating" hidden>
+                  <strong>Entorno listo</strong>
+                  <p>Indica si las variables de entorno requeridas están presentes. El panel solo muestra nombres y presencia: nunca lee ni guarda los valores.</p>
+                </div>
+              </div>
+            </div>
             <strong class="metric-value" id="apisMetricEnv">—</strong>
             <small>variables requeridas presentes</small>
           </article>
-          <article class="metric metric-wide">
-            <span class="metric-label">Último resultado</span>
+          <article class="metric">
+            <div class="metric-head">
+              <span class="metric-label">Último resultado</span>
+              <div class="help-wrap metric-help">
+                <button class="help-btn" type="button" data-help="help-apis-result"
+                        aria-label="Qué significa Último resultado" aria-expanded="false"
+                        aria-controls="help-apis-result">
+                  <span class="material-symbols-outlined" aria-hidden="true">help</span>
+                </button>
+                <div id="help-apis-result" class="help-popover help-popover-floating" hidden>
+                  <strong>Último resultado</strong>
+                  <p>Resultado de la prueba más reciente que falló. Sirve para detectar credenciales vencidas, endpoints caídos o timeouts. El detalle completo está en la tabla.</p>
+                </div>
+              </div>
+            </div>
             <strong class="metric-value metric-value-sm" id="apisMetricError">—</strong>
             <small>prueba más reciente con error</small>
           </article>
@@ -1398,6 +1633,18 @@
               </p>
             </div>
             <div class="panel-head-actions">
+              <div class="help-wrap">
+                <button class="help-btn" type="button" data-help="help-chat-feedback"
+                        aria-label="Ayuda sobre la valoración del chat" aria-expanded="false"
+                        aria-controls="help-chat-feedback">
+                  <span class="material-symbols-outlined" aria-hidden="true">help</span>
+                </button>
+                <div id="help-chat-feedback" class="help-popover help-popover-floating" hidden>
+                  <strong>Valoración del chat</strong>
+                  <p>Resumen anónimo de las valoraciones de los últimos 30 días. Muestra positivas, negativas y motivos; guarda ruta y tier, nunca la pregunta ni la respuesta.</p>
+                  <p>Sirve para detectar respuestas incompletas o incorrectas. Un motivo negativo repetido es una señal para revisar prompts, tools o documentos.</p>
+                </div>
+              </div>
               <button id="feedbackRefresh" class="btn btn-secondary" type="button">
                 <span class="material-symbols-outlined">refresh</span>
                 Actualizar
@@ -2514,7 +2761,7 @@
   </div>
 
   <script src="js/lib/chart.js/chart.umd.min.js"></script>
-  <script type="module" src="js/admin/main.js?v=20261207g"></script>
+  <script type="module" src="js/admin/main.js?v=20261208a"></script>
 </body>
 
 </html>

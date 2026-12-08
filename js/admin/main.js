@@ -573,7 +573,7 @@ function renderLayers() {
   const empty = $("#layersEmpty");
   if (!body || !empty) return;
 
-  const term = ($("#layerSearch")?.value || "").trim().toLowerCase();
+  const term = ($("#configLayerSearch")?.value || "").trim().toLowerCase();
   const dimension = $("#dimensionFilter")?.value || "";
 
   const rows = state.layers.filter((layer) => {
@@ -4221,7 +4221,7 @@ function bindEvents() {
     }
   });
 
-  $("#layerSearch")?.addEventListener("input", renderLayers);
+  $("#configLayerSearch")?.addEventListener("input", renderLayers);
   $("#dimensionFilter")?.addEventListener("change", renderLayers);
   $("#auditRefresh")?.addEventListener("click", loadAudit);
 
