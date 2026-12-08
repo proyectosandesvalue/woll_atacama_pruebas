@@ -1496,12 +1496,40 @@ details.prompt[open] summary::before { content: "−"; }
 
 /* ── Usuarios (26-M.5) ─────────────────────────────────── */
 
+.metrics.metrics-strip.metrics-strip-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.users-panel-head { flex-wrap: wrap; }
+.users-head-actions {
+  flex: 1 1 320px;
+  justify-content: flex-end;
+}
+.users-search {
+  width: 320px;
+  max-width: 100%;
+}
+
 .users-table { min-width: 1040px; }
 .users-table .row-actions { min-width: 220px; }
 .users-table .badge { margin-left: 0; }
 .users-table .badge + .badge,
 .users-table code + .badge { margin-left: 6px; }
 .users-table td:nth-child(6) { white-space: nowrap; }
+
+@media (max-width: 900px) {
+  .metrics.metrics-strip.metrics-strip-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .users-head-actions { flex-basis: 100%; }
+  .users-search { width: 100%; }
+}
+
+@media (max-width: 560px) {
+  .metrics.metrics-strip.metrics-strip-4 {
+    grid-template-columns: 1fr;
+  }
+}
 
 /* ── Métricas (Sprint 51) ──────────────────────────────── */
 

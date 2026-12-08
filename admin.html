@@ -2287,25 +2287,77 @@
 
       <!-- USUARIOS -->
       <section id="view-users" class="view" aria-labelledby="viewTitle" hidden>
-        <div class="metrics">
+        <div class="metrics metrics-strip metrics-strip-4">
           <article class="metric">
-            <span class="metric-label">Usuarios</span>
+            <div class="metric-head">
+              <span class="metric-label">Usuarios</span>
+              <div class="help-wrap metric-help">
+                <button class="help-btn" type="button" data-help="help-user-total"
+                        aria-label="Qué significa Usuarios" aria-expanded="false"
+                        aria-controls="help-user-total">
+                  <span class="material-symbols-outlined" aria-hidden="true">help</span>
+                </button>
+                <div id="help-user-total" class="help-popover help-popover-floating" hidden>
+                  <strong>Usuarios</strong>
+                  <p>Total de cuentas creadas en el panel, incluyendo owners, editores y cuentas inactivas.</p>
+                </div>
+              </div>
+            </div>
             <strong class="metric-value" id="usersMetricTotal">—</strong>
             <small>cuentas del panel</small>
           </article>
           <article class="metric">
-            <span class="metric-label">Owners</span>
+            <div class="metric-head">
+              <span class="metric-label">Owners</span>
+              <div class="help-wrap metric-help">
+                <button class="help-btn" type="button" data-help="help-user-owners"
+                        aria-label="Qué significa Owners" aria-expanded="false"
+                        aria-controls="help-user-owners">
+                  <span class="material-symbols-outlined" aria-hidden="true">help</span>
+                </button>
+                <div id="help-user-owners" class="help-popover help-popover-floating" hidden>
+                  <strong>Owners</strong>
+                  <p>Cuentas con control total del panel. Pueden administrar usuarios, configuración, APIs, auditoría y el resto de las secciones.</p>
+                </div>
+              </div>
+            </div>
             <strong class="metric-value" id="usersMetricOwners">—</strong>
             <small>control total</small>
           </article>
           <article class="metric">
-            <span class="metric-label">Editores</span>
+            <div class="metric-head">
+              <span class="metric-label">Editores</span>
+              <div class="help-wrap metric-help">
+                <button class="help-btn" type="button" data-help="help-user-editors"
+                        aria-label="Qué significa Editores" aria-expanded="false"
+                        aria-controls="help-user-editors">
+                  <span class="material-symbols-outlined" aria-hidden="true">help</span>
+                </button>
+                <div id="help-user-editors" class="help-popover help-popover-floating" hidden>
+                  <strong>Editores</strong>
+                  <p>Cuentas que pueden operar contenido, capas, RAG, taxonomía y demanda. No pueden administrar usuarios, configuración sensible ni auditoría.</p>
+                </div>
+              </div>
+            </div>
             <strong class="metric-value" id="usersMetricEditors">—</strong>
             <small>contenido y operación</small>
           </article>
-          <article class="metric metric-wide">
-            <span class="metric-label">Inactivos</span>
-            <strong class="metric-value metric-value-sm" id="usersMetricInactive">—</strong>
+          <article class="metric">
+            <div class="metric-head">
+              <span class="metric-label">Inactivos</span>
+              <div class="help-wrap metric-help">
+                <button class="help-btn" type="button" data-help="help-user-inactive"
+                        aria-label="Qué significa Inactivos" aria-expanded="false"
+                        aria-controls="help-user-inactive">
+                  <span class="material-symbols-outlined" aria-hidden="true">help</span>
+                </button>
+                <div id="help-user-inactive" class="help-popover help-popover-floating" hidden>
+                  <strong>Inactivos</strong>
+                  <p>Cuentas desactivadas. No pueden iniciar sesión ni acceder al panel hasta que un owner las reactive.</p>
+                </div>
+              </div>
+            </div>
+            <strong class="metric-value" id="usersMetricInactive">—</strong>
             <small>sin acceso al panel</small>
           </article>
         </div>
@@ -2326,15 +2378,28 @@
         <p id="usersStatus" class="status-line" role="status" aria-live="polite" hidden></p>
 
         <div class="panel">
-          <div class="panel-head">
+          <div class="panel-head users-panel-head">
             <div>
               <h2>Usuarios del panel</h2>
               <p class="muted">Owner y editores. El acceso se define por rol y 2FA por correo.</p>
             </div>
-          </div>
-          <div class="field-inline" style="padding: 12px 20px; border-bottom: 1px solid var(--border-subtle);">
-            <label class="sr-only" for="usersSearch">Buscar usuario</label>
-            <input id="usersSearch" type="search" placeholder="Buscar por usuario, correo o rol…" />
+            <div class="panel-head-actions users-head-actions">
+              <div class="help-wrap">
+                <button class="help-btn" type="button" data-help="help-users-table"
+                        aria-label="Ayuda sobre la tabla de usuarios" aria-expanded="false"
+                        aria-controls="help-users-table">
+                  <span class="material-symbols-outlined" aria-hidden="true">help</span>
+                </button>
+                <div id="help-users-table" class="help-popover help-popover-floating" hidden>
+                  <strong>Cómo leer la tabla</strong>
+                  <p><b>Usuario</b> es el nombre de acceso; <b>Correo</b>, el contacto para el enlace y el 2FA; <b>Rol</b> define los permisos; <b>Estado</b> indica si puede entrar; <b>2FA</b> muestra el método configurado; <b>Último acceso</b> y <b>Dispositivos</b> ayudan a detectar sesiones abiertas.</p>
+                  <p><b>Acciones</b> permite editar la cuenta, enviar un enlace de acceso o revocar dispositivos y sesiones.</p>
+                </div>
+              </div>
+              <label class="sr-only" for="usersSearch">Buscar usuario</label>
+              <input id="usersSearch" class="users-search" type="search"
+                     placeholder="Buscar por usuario, correo o rol…" />
+            </div>
           </div>
           <p class="table-hint">Desliza horizontalmente para ver todas las columnas y los botones de acción.</p>
           <div class="table-wrap">
