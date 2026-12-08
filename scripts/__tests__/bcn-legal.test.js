@@ -95,6 +95,29 @@ test("el listado de energía es válido y cubre las capas del visor", async () =
   }
 });
 
+test("el listado de riesgos es válido y cubre las capas del visor", async () => {
+  const raw = await readFile(new URL("../../rag/legal/riesgos.json", import.meta.url), "utf8");
+  const data = JSON.parse(raw);
+  const result = validateLegalList(data);
+
+  assert.deepEqual(result.errors, []);
+  assert.equal(result.ok, true);
+  assert.equal(result.stats.total, 10);
+  assert.equal(result.stats.verified, 10);
+  assert.equal(data.cross_refs.length, 7);
+
+  const layers = new Set(data.norms.flatMap((norm) => norm.layers));
+  for (const layer of [
+    "volcanes_activos",
+    "grandes_terremotos",
+    "incendios_forestales",
+    "puntos_criticos_invierno_2024",
+    "remociones_masa",
+  ]) {
+    assert.ok(layers.has(layer), `falta la capa ${layer}`);
+  }
+});
+
 test("normaliza la respuesta JSON de una norma", () => {
   const result = normalizeBcnJson({
     id_norma: 5605,

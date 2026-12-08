@@ -163,6 +163,8 @@ La carga sigue siendo manual y pasa por el manifiesto RAG.
 
 **Energía (2026-12-08):** listado `rag/legal/energia.json` con 19 normas verificadas, alineado a las capas de transmisión, distribución, subestaciones, plantas solares/eólicas/hidro/térmicas, combustibles, terminales marítimos y potenciales. Incluye LGSE (DFL 4/2006), su reglamento (D.S. 327/1997), Ley 20.936, Ley 21.721, Ley 21.804, Ley 21.505, Ley 21.305, Leyes 20.257/20.698, Ley 21.118, D.S. 8/2020, D.S. 160/2009, Ley 18.410, Ley 20.402, D.S. 125/2019, Leyes 21.472/21.833, D.S. 13/2024 y D.S. 594/1999. Se cargaron 20 documentos: 19 normas y el estudio MINENERGÍA 2021 de potenciales. Resultado: 20/20 `ready`, 1.439 chunks. Las transversales se reutilizan desde agua y minería (Ley 21.770).
 
+**Riesgos (2026-12-08):** listado `rag/legal/riesgos.json` con 10 normas verificadas, alineado a `volcanes_activos`, `grandes_terremotos`, `incendios_forestales`, `puntos_criticos_invierno_2024` y `remociones_masa`. Incluye Ley 21.364 (SINAPRED), D.S. 86/2023 (organismos técnicos), D.S. 338/2023 (programa de gestión), D.S. 2.724/2024 (Plan Nacional de Emergencia), Ley 21.744 (SENAF), D.S. 733/1982 (incendios), Ley 16.282 (sismos y catástrofes), Ley 20.304 (embalses y crecidas), D.S. 12/2026 (plan sectorial Agricultura) y D.S. 147/2026 (alertas). Se cargaron las 10 normas: 10/10 `ready`, 384 chunks. Las transversales (Ley 19.300, D.S. 40/2012, Ley 21.455, Código de Aguas, Ley 21.435, D.S. 138/2009 y D.S. 594/1999) se reutilizan y no se duplican.
+
 ## 7. Tests requeridos
 
 - `server/rag/__tests__/extract.test.js`: texto plano, Markdown, HTML, vacío.

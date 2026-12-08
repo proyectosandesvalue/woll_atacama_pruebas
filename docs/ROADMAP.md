@@ -1359,6 +1359,13 @@ y corrigió el `ON CONFLICT` del evento de chat antes del cierre.
 Bitácora cronológica descendente. Se actualiza al cierre de cada sesión.
 
 ### 2026-12-08
+- ✅ **Riesgos al RAG:** listado `rag/legal/riesgos.json` con 10 normas
+  verificadas y 7 transversales reutilizadas. Cubre SINAPRED, organismos
+  técnicos de monitoreo, programa de gestión del riesgo, Plan Nacional de
+  Emergencia, SENAF, incendios forestales, sismos y catástrofes, embalses y
+  crecidas, plan sectorial de Agricultura y alertas. Se cargaron las 10
+  normas: 10/10 `ready`, 384 chunks. Checklist en
+  `rag/legal/descarga-riesgos.md`.
 - ✅ **Energía al RAG:** listado `rag/legal/energia.json` con 19 normas
   verificadas y 8 transversales reutilizadas. Cubre LGSE, reglamento,
   transmisión, sistemas medianos, almacenamiento, eficiencia, ERNC,

@@ -1,0 +1,372 @@
+{
+  "version": 1,
+  "dimension": "riesgos",
+  "updated_at": "2026-12-08",
+  "source": "BCN Ley Chile",
+  "policy": "Solo versión vigente. El ingester reemplaza la entrada del manifiesto cuando cambia el texto; no guarda versiones históricas.",
+  "license": "BCN Ley Chile: contenidos BCN bajo CC BY-NC-ND 4.0; los textos legales están fuera del ámbito de protección del derecho de autor. Atribución: 'Ley Chile – Biblioteca del Congreso Nacional' con fecha de obtención. Uso no comercial.",
+  "notes": [
+    "Listado alineado a las capas de js/config/riesgos.js y al detalle de sus GeoJSON.",
+    "Ley 21.364 es el marco general; D.S. 86/2023 define los organismos técnicos de monitoreo; D.S. 338/2023 reglamenta el programa de gestión del riesgo; D.S. 2724/2024 actualiza el Plan Nacional de Emergencia.",
+    "Incendios forestales: Ley 21.744 crea SENAF y D.S. 733/1982 mantiene el reglamento operativo de prevención y combate.",
+    "Puntos críticos de invierno: aplican Ley 21.364, Plan Nacional de Emergencia, Ley 20.304 y su reglamento D.S. 138/2009, ya cargado en agua.",
+    "Volcanes y remociones: Sernageomin y CSN son organismos técnicos de monitoreo conforme al D.S. 86/2023.",
+    "Ley 16.282 es una norma histórica de catástrofes; se incluye como complemento, no como marco principal.",
+    "Las transversales (Ley 19.300, D.S. 40/2012, Ley 21.455, Código de Aguas, Ley 21.435, D.S. 138/2009 y D.S. 594/1999) ya están cargadas y no se duplican.",
+    "La descarga es manual. Los textos legales están fuera del derecho de autor; la edición/metadatos de BCN están bajo CC BY-NC-ND 4.0. Para el corpus completo o uso comercial, solicitar autorización a la BCN."
+  ],
+  "norms": [
+    {
+      "slug": "ley-21364-sinapred",
+      "title": "Ley 21.364, Sistema Nacional de Prevención y Respuesta ante Desastres",
+      "category": "gestion_riesgo",
+      "tipo": "Ley",
+      "numero": "21364",
+      "year": 2021,
+      "id_norma": 1163423,
+      "bcn_query": "Ley 21364 Ley 21.364, Sistema Nacional de Prevención y Respuesta ante Desastres",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1163423",
+      "published_at": "2021-08-07",
+      "tags": [
+        "riesgos",
+        "sinapred",
+        "senapred",
+        "gestion-del-riesgo",
+        "emergencias"
+      ],
+      "layers": [
+        "volcanes_activos",
+        "grandes_terremotos",
+        "incendios_forestales",
+        "puntos_criticos_invierno_2024",
+        "remociones_masa"
+      ],
+      "relevance": "Marco general de la gestión del riesgo de desastres; crea el SINAPRED y reemplaza la ONEMI por SENAPRED.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ds-86-2023-monitoreo-amenazas",
+      "title": "D.S. N° 86 de 2023, reglamento de organismos técnicos para el monitoreo de amenazas",
+      "category": "gestion_riesgo",
+      "tipo": "Decreto Supremo",
+      "numero": "86",
+      "year": 2023,
+      "id_norma": 1196971,
+      "bcn_query": "Decreto Supremo 86 D.S. N° 86 de 2023, reglamento de organismos técnicos para el monitoreo de amenazas",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1196971",
+      "published_at": "2023-10-17",
+      "tags": [
+        "riesgos",
+        "monitoreo",
+        "amenazas",
+        "organismos-tecnicos",
+        "senapred"
+      ],
+      "layers": [
+        "volcanes_activos",
+        "grandes_terremotos",
+        "remociones_masa"
+      ],
+      "relevance": "Regula los organismos técnicos que monitorean amenazas y los instrumentos de gestión del riesgo.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ds-338-2023-gestion-riesgo",
+      "title": "D.S. N° 338 de 2023, reglamento del Programa para la Gestión del Riesgo de Desastres",
+      "category": "gestion_riesgo",
+      "tipo": "Decreto Supremo",
+      "numero": "338",
+      "year": 2023,
+      "id_norma": 1196044,
+      "bcn_query": "Decreto Supremo 338 D.S. N° 338 de 2023, reglamento del Programa para la Gestión del Riesgo de Desastres",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1196044",
+      "published_at": "2023-09-16",
+      "tags": [
+        "riesgos",
+        "programa",
+        "gestion-del-riesgo",
+        "senapred"
+      ],
+      "layers": [
+        "volcanes_activos",
+        "grandes_terremotos",
+        "incendios_forestales",
+        "puntos_criticos_invierno_2024",
+        "remociones_masa"
+      ],
+      "relevance": "Aprueba el reglamento del Programa para la Gestión del Riesgo de Desastres.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ds-2724-2024-plan-emergencia",
+      "title": "D.S. N° 2.724 de 2024, modifica el Plan Nacional de Emergencia",
+      "category": "gestion_riesgo",
+      "tipo": "Decreto Supremo",
+      "numero": "2724",
+      "year": 2024,
+      "id_norma": 1209123,
+      "bcn_query": "Decreto Supremo 2724 D.S. N° 2.724 de 2024, modifica el Plan Nacional de Emergencia",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1209123",
+      "published_at": "2024-12-07",
+      "tags": [
+        "riesgos",
+        "plan-nacional",
+        "emergencia",
+        "senapred"
+      ],
+      "layers": [
+        "volcanes_activos",
+        "grandes_terremotos",
+        "incendios_forestales",
+        "puntos_criticos_invierno_2024",
+        "remociones_masa"
+      ],
+      "relevance": "Actualiza el Plan Nacional de Emergencia y la coordinación operativa del SINAPRED.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ley-21744-senaf",
+      "title": "Ley 21.744, crea el Servicio Nacional Forestal",
+      "category": "incendios",
+      "tipo": "Ley",
+      "numero": "21744",
+      "year": 2025,
+      "id_norma": 1213574,
+      "bcn_query": "Ley 21744 Ley 21.744, crea el Servicio Nacional Forestal",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1213574",
+      "published_at": "2025-05-23",
+      "tags": [
+        "riesgos",
+        "incendios-forestales",
+        "senaf",
+        "conaf",
+        "forestal"
+      ],
+      "layers": [
+        "incendios_forestales"
+      ],
+      "relevance": "Crea el Servicio Nacional Forestal (SENAF) y actualiza la institucionalidad forestal; reemplaza el rol de CONAF.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ds-733-1982-incendios",
+      "title": "D.S. N° 733 de 1982, reglamento sobre prevención y combate de incendios forestales",
+      "category": "incendios",
+      "tipo": "Decreto Supremo",
+      "numero": "733",
+      "year": 1982,
+      "id_norma": 199611,
+      "bcn_query": "Decreto Supremo 733 D.S. N° 733 de 1982, reglamento sobre prevención y combate de incendios forestales",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=199611",
+      "published_at": "1982-09-22",
+      "tags": [
+        "riesgos",
+        "incendios-forestales",
+        "prevencion",
+        "combate",
+        "conaf",
+        "senaf"
+      ],
+      "layers": [
+        "incendios_forestales"
+      ],
+      "relevance": "Reglamento operativo de prevención y combate de incendios forestales; sigue vigente con el cambio institucional a SENAF.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ley-16282-sismos-catastrofes",
+      "title": "Ley 16.282, disposiciones para casos de sismos o catástrofes",
+      "category": "emergencias",
+      "tipo": "Ley",
+      "numero": "16282",
+      "year": 1965,
+      "id_norma": 214428,
+      "bcn_query": "Ley 16282 Ley 16.282, disposiciones para casos de sismos o catástrofes",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=214428",
+      "published_at": "1965-07-28",
+      "tags": [
+        "riesgos",
+        "sismos",
+        "catastrofes",
+        "emergencia",
+        "reconstruccion"
+      ],
+      "layers": [
+        "grandes_terremotos",
+        "puntos_criticos_invierno_2024"
+      ],
+      "relevance": "Norma histórica de emergencia y reconstrucción; complementa el marco actual de la Ley 21.364.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ley-20304-operacion-embalses",
+      "title": "Ley 20.304, operación de embalses frente a alertas y emergencias de crecidas",
+      "category": "inundaciones",
+      "tipo": "Ley",
+      "numero": "20304",
+      "year": 2008,
+      "id_norma": 283312,
+      "bcn_query": "Ley 20304 Ley 20.304, operación de embalses frente a alertas y emergencias de crecidas",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=283312",
+      "published_at": "2008-12-13",
+      "tags": [
+        "riesgos",
+        "embalses",
+        "crecidas",
+        "inundaciones",
+        "obras-hidraulicas"
+      ],
+      "layers": [
+        "puntos_criticos_invierno_2024"
+      ],
+      "relevance": "Regula la operación de embalses frente a alertas y emergencias de crecidas; su reglamento es el D.S. 138/2009, ya cargado en agua.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ds-12-2026-plan-agricultura",
+      "title": "D.S. N° 12 de 2026, plan sectorial de gestión del riesgo del Ministerio de Agricultura",
+      "category": "sectorial",
+      "tipo": "Decreto Supremo",
+      "numero": "12",
+      "year": 2026,
+      "id_norma": 1222406,
+      "bcn_query": "Decreto Supremo 12 D.S. N° 12 de 2026, plan sectorial de gestión del riesgo del Ministerio de Agricultura",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1222406",
+      "published_at": "2026-03-17",
+      "tags": [
+        "riesgos",
+        "agricultura",
+        "plan-sectorial",
+        "gestion-del-riesgo"
+      ],
+      "layers": [
+        "incendios_forestales",
+        "puntos_criticos_invierno_2024",
+        "remociones_masa"
+      ],
+      "relevance": "Plan sectorial de gestión del riesgo del Ministerio de Agricultura; conecta riesgos con la dimensión agrícola.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "ds-147-2026-alertas",
+      "title": "D.S. N° 147 de 2026, reglamento de interoperación y difusión de mensajería de alerta",
+      "category": "emergencias",
+      "tipo": "Decreto Supremo",
+      "numero": "147",
+      "year": 2026,
+      "id_norma": 1220067,
+      "bcn_query": "Decreto Supremo 147 D.S. N° 147 de 2026, reglamento de interoperación y difusión de mensajería de alerta",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1220067",
+      "published_at": "2026-01-06",
+      "tags": [
+        "riesgos",
+        "alertas",
+        "mensajeria",
+        "telecomunicaciones",
+        "senapred"
+      ],
+      "layers": [
+        "volcanes_activos",
+        "grandes_terremotos",
+        "incendios_forestales",
+        "puntos_criticos_invierno_2024",
+        "remociones_masa"
+      ],
+      "relevance": "Regula la interoperación y difusión de mensajes de alerta y la infraestructura crítica de telecomunicaciones.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    }
+  ],
+  "cross_refs": [
+    {
+      "slug": "ley-19300-bases-medio-ambiente",
+      "title": "Ley 19.300 sobre Bases Generales del Medio Ambiente",
+      "list": "rag/legal/norms.json",
+      "layers": [
+        "remociones_masa",
+        "puntos_criticos_invierno_2024"
+      ],
+      "reason": "Evaluación ambiental y análisis de riesgo; ya incluida en agua."
+    },
+    {
+      "slug": "ds-40-2012-reglamento-seia",
+      "title": "D.S. N° 40 de 2012, Reglamento del SEIA",
+      "list": "rag/legal/norms.json",
+      "layers": [
+        "remociones_masa",
+        "puntos_criticos_invierno_2024"
+      ],
+      "reason": "Procedimiento de evaluación de impacto ambiental; ya incluida en agua."
+    },
+    {
+      "slug": "ley-21455-cambio-climatico",
+      "title": "Ley 21.455, Ley Marco de Cambio Climático",
+      "list": "rag/legal/norms.json",
+      "layers": [
+        "volcanes_activos",
+        "incendios_forestales",
+        "puntos_criticos_invierno_2024",
+        "remociones_masa"
+      ],
+      "reason": "Metas y planificación climática; ya incluida en agua."
+    },
+    {
+      "slug": "codigo-de-aguas",
+      "title": "Código de Aguas (DFL 1.122 de 1981)",
+      "list": "rag/legal/norms.json",
+      "layers": [
+        "puntos_criticos_invierno_2024"
+      ],
+      "reason": "Cauces, quebradas y obras hidráulicas; ya incluido en agua."
+    },
+    {
+      "slug": "reforma-codigo-de-aguas-2022",
+      "title": "Ley 21.435, reforma al Código de Aguas",
+      "list": "rag/legal/norms.json",
+      "layers": [
+        "puntos_criticos_invierno_2024"
+      ],
+      "reason": "Prioridad y condiciones de uso del agua; ya incluida en agua."
+    },
+    {
+      "slug": "ds-138-2009-embalses",
+      "title": "D.S. N° 138 de 2009, operación de embalses ante crecidas",
+      "list": "rag/legal/norms.json",
+      "layers": [
+        "puntos_criticos_invierno_2024"
+      ],
+      "reason": "Reglamento de la Ley 20.304; ya incluido en agua."
+    },
+    {
+      "slug": "ds-594-1999-lugares-trabajo",
+      "title": "D.S. N° 594 de 1999, condiciones sanitarias en lugares de trabajo",
+      "list": "rag/legal/energia.json",
+      "layers": [
+        "volcanes_activos",
+        "grandes_terremotos",
+        "incendios_forestales",
+        "remociones_masa"
+      ],
+      "reason": "Seguridad y condiciones laborales en emergencias; ya incluido en energía."
+    }
+  ]
+}

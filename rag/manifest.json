@@ -1987,5 +1987,203 @@
       "minenergia",
       "estudio"
     ]
+  },
+  {
+    "file": "inbox/legal/riesgos/ley-21364-sinapred.pdf",
+    "slug": "ley-21364-sinapred",
+    "title": "Ley 21.364, Sistema Nacional de Prevención y Respuesta ante Desastres",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1163423",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2021-08-07",
+    "copyright_cleared": true,
+    "tags": [
+      "bcn",
+      "emergencias",
+      "gestion-del-riesgo",
+      "normativa",
+      "riesgos",
+      "senapred",
+      "sinapred"
+    ]
+  },
+  {
+    "file": "inbox/legal/riesgos/ds-86-2023-monitoreo-amenazas.pdf",
+    "slug": "ds-86-2023-monitoreo-amenazas",
+    "title": "D.S. N° 86 de 2023, reglamento de organismos técnicos para el monitoreo de amenazas",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1196971",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2023-10-17",
+    "copyright_cleared": true,
+    "tags": [
+      "amenazas",
+      "bcn",
+      "monitoreo",
+      "normativa",
+      "organismos-tecnicos",
+      "riesgos",
+      "senapred"
+    ]
+  },
+  {
+    "file": "inbox/legal/riesgos/ds-338-2023-gestion-riesgo.pdf",
+    "slug": "ds-338-2023-gestion-riesgo",
+    "title": "D.S. N° 338 de 2023, reglamento del Programa para la Gestión del Riesgo de Desastres",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1196044",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2023-09-16",
+    "copyright_cleared": true,
+    "tags": [
+      "bcn",
+      "gestion-del-riesgo",
+      "normativa",
+      "programa",
+      "riesgos",
+      "senapred"
+    ]
+  },
+  {
+    "file": "inbox/legal/riesgos/ds-2724-2024-plan-emergencia.pdf",
+    "slug": "ds-2724-2024-plan-emergencia",
+    "title": "D.S. N° 2.724 de 2024, modifica el Plan Nacional de Emergencia",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1209123",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2024-12-07",
+    "copyright_cleared": true,
+    "tags": [
+      "bcn",
+      "emergencia",
+      "normativa",
+      "plan-nacional",
+      "riesgos",
+      "senapred"
+    ]
+  },
+  {
+    "file": "inbox/legal/riesgos/ley-21744-senaf.pdf",
+    "slug": "ley-21744-senaf",
+    "title": "Ley 21.744, crea el Servicio Nacional Forestal",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1213574",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2025-05-23",
+    "copyright_cleared": true,
+    "tags": [
+      "bcn",
+      "conaf",
+      "forestal",
+      "incendios-forestales",
+      "normativa",
+      "riesgos",
+      "senaf"
+    ]
+  },
+  {
+    "file": "inbox/legal/riesgos/ds-733-1982-incendios.pdf",
+    "slug": "ds-733-1982-incendios",
+    "title": "D.S. N° 733 de 1982, reglamento sobre prevención y combate de incendios forestales",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=199611",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "1982-09-22",
+    "copyright_cleared": true,
+    "tags": [
+      "bcn",
+      "combate",
+      "conaf",
+      "incendios-forestales",
+      "normativa",
+      "prevencion",
+      "riesgos",
+      "senaf"
+    ]
+  },
+  {
+    "file": "inbox/legal/riesgos/ley-16282-sismos-catastrofes.pdf",
+    "slug": "ley-16282-sismos-catastrofes",
+    "title": "Ley 16.282, disposiciones para casos de sismos o catástrofes",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=214428",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "1965-07-28",
+    "copyright_cleared": true,
+    "tags": [
+      "bcn",
+      "catastrofes",
+      "emergencia",
+      "normativa",
+      "reconstruccion",
+      "riesgos",
+      "sismos"
+    ]
+  },
+  {
+    "file": "inbox/legal/riesgos/ley-20304-operacion-embalses.pdf",
+    "slug": "ley-20304-operacion-embalses",
+    "title": "Ley 20.304, operación de embalses frente a alertas y emergencias de crecidas",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=283312",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2008-12-13",
+    "copyright_cleared": true,
+    "tags": [
+      "bcn",
+      "crecidas",
+      "embalses",
+      "inundaciones",
+      "normativa",
+      "obras-hidraulicas",
+      "riesgos"
+    ]
+  },
+  {
+    "file": "inbox/legal/riesgos/ds-12-2026-plan-agricultura.pdf",
+    "slug": "ds-12-2026-plan-agricultura",
+    "title": "D.S. N° 12 de 2026, plan sectorial de gestión del riesgo del Ministerio de Agricultura",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1222406",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2026-03-17",
+    "copyright_cleared": true,
+    "tags": [
+      "agricultura",
+      "bcn",
+      "gestion-del-riesgo",
+      "normativa",
+      "plan-sectorial",
+      "riesgos"
+    ]
+  },
+  {
+    "file": "inbox/legal/riesgos/ds-147-2026-alertas.pdf",
+    "slug": "ds-147-2026-alertas",
+    "title": "D.S. N° 147 de 2026, reglamento de interoperación y difusión de mensajería de alerta",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1220067",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2026-01-06",
+    "copyright_cleared": true,
+    "tags": [
+      "alertas",
+      "bcn",
+      "mensajeria",
+      "normativa",
+      "riesgos",
+      "senapred",
+      "telecomunicaciones"
+    ]
   }
 ]
