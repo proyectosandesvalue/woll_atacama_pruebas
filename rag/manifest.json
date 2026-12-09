@@ -2701,5 +2701,85 @@
       "terrenos-forestales",
       "texto-original-1974"
     ]
+  },
+  {
+    "slug": "ley-21600-sbap",
+    "file": "inbox/legal/otros/ley-21600-sbap.pdf",
+    "title": "Ley 21.600, crea el SBAP y el Sistema Nacional de Áreas Protegidas",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1195666",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2023-09-06",
+    "copyright_cleared": true,
+    "tags": [
+      "otros",
+      "normativa",
+      "bcn",
+      "biodiversidad",
+      "sbap",
+      "snap",
+      "areas-protegidas"
+    ]
+  },
+  {
+    "slug": "ley-20417-mma",
+    "file": "inbox/legal/otros/ley-20417-mma.pdf",
+    "title": "Ley 20.417, crea el MMA, el SEA y la SMA",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1010459",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2010-01-26",
+    "copyright_cleared": true,
+    "tags": [
+      "otros",
+      "normativa",
+      "bcn",
+      "medio-ambiente",
+      "mma",
+      "sea",
+      "sma",
+      "evaluacion-ambiental"
+    ]
+  },
+  {
+    "slug": "dl-1939-bienes-estado",
+    "file": "inbox/legal/otros/dl-1939-bienes-estado.pdf",
+    "title": "DL 1.939 de 1977, bienes del Estado",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=6778",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "1977-11-10",
+    "copyright_cleared": true,
+    "tags": [
+      "otros",
+      "normativa",
+      "bcn",
+      "bienes-nacionales",
+      "bienes-protegidos",
+      "administracion"
+    ]
+  },
+  {
+    "slug": "ley-19473-caza",
+    "file": "inbox/legal/otros/ley-19473-caza.pdf",
+    "title": "Ley 19.473, caza y protección de la fauna silvestre",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=30840",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "1996-09-27",
+    "copyright_cleared": true,
+    "tags": [
+      "otros",
+      "normativa",
+      "bcn",
+      "fauna-silvestre",
+      "caza",
+      "proteccion-fauna",
+      "biodiversidad"
+    ]
   }
 ]

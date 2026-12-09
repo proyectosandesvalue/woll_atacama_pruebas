@@ -1359,6 +1359,14 @@ y corrigió el `ON CONFLICT` del evento de chat antes del cierre.
 Bitácora cronológica descendente. Se actualiza al cierre de cada sesión.
 
 ### 2026-12-08
+- ✅ **Otros al RAG:** listado `rag/legal/otros.json` con 4 normas
+  verificadas. Cubre biodiversidad y áreas protegidas (Ley 21.600, SBAP y
+  SNAP), institucionalidad ambiental (Ley 20.417), bienes del Estado y
+  Bienes Nacionales Protegidos (DL 1.939) y fauna silvestre (Ley 19.473).
+  Se cargaron 4 documentos: 4/4 `ready`, 339 chunks; corpus total 144
+  documentos y 8.800 chunks. La Ley 18.362 (SNASPE) está derogada y el
+  reglamento del SNAP sigue en consulta. Checklist en
+  `rag/legal/descarga-otros.md`.
 - ✅ **Suelo al RAG:** listado `rag/legal/suelo.json` con 3 normas
   verificadas. Cubre bosque nativo y protección de suelos (Ley 20.283),
   clasificación de suelos agropecuarios y forestales (Decreto 83/2010) y

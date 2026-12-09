@@ -210,6 +210,48 @@ test("el listado de suelo es válido y cubre las capas del visor", async () => {
   assert.equal(dl701.consolidated, false);
 });
 
+test("el listado de otros es válido y cubre las capas del visor", async () => {
+  const raw = await readFile(
+    new URL("../../rag/legal/otros.json", import.meta.url),
+    "utf8"
+  );
+  const data = JSON.parse(raw);
+  const result = validateLegalList(data);
+
+  assert.deepEqual(result.errors, []);
+  assert.equal(result.ok, true);
+  assert.equal(result.stats.total, 4);
+  assert.equal(result.stats.verified, 4);
+  assert.equal(result.stats.unresolved, 0);
+  assert.equal(data.documents.length, 4);
+  assert.equal(data.cross_refs.length, 7);
+
+  const layers = new Set(data.norms.flatMap((norm) => norm.layers));
+  for (const layer of ["bienes_nacionales_protegidos", "sistema_areas_protegidas"]) {
+    assert.ok(layers.has(layer), `falta la capa ${layer}`);
+  }
+
+  const slugs = new Set();
+  for (const document of data.documents) {
+    validateEntry(document);
+    assert.ok(!slugs.has(document.slug), `slug duplicado: ${document.slug}`);
+    slugs.add(document.slug);
+  }
+
+  const snaspe = data.skipped.find((item) => item.slug === "ley-18362-snaspe");
+  assert.ok(snaspe, "debe quedar registrada la derogación del SNASPE");
+  assert.equal(snaspe.action, "derogada");
+
+  for (const slug of [
+    "ley-21600-sbap",
+    "ley-20417-mma",
+    "dl-1939-bienes-estado",
+    "ley-19473-caza",
+  ]) {
+    assert.ok(slugs.has(slug), `falta el documento ${slug}`);
+  }
+});
+
 test("normaliza la respuesta JSON de una norma", () => {
   const result = normalizeBcnJson({
     id_norma: 5605,

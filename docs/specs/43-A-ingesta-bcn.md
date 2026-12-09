@@ -169,6 +169,8 @@ La carga sigue siendo manual y pasa por el manifiesto RAG.
 
 **Suelo (2026-12-08):** listado `rag/legal/suelo.json` con 3 normas verificadas, alineado a la capa `unidades_geomorfologicas`. Incluye Ley 20.283 (bosque nativo y protección de suelos), Decreto 83/2010 (clasificación de suelos agropecuarios y forestales) y DL 701 (fomento forestal, texto original de 1974). Se cargaron 3 documentos: 3/3 `ready`, 85 chunks; corpus total 140 documentos y 8.461 chunks. El núcleo de suelos agropecuarios (Ley 20.412, D.S. 51/2011 y Decreto 82/2010, este último con la modificación de 2025) ya estaba cargado desde agricultura y se referencia sin duplicar. La Ley 20.417 (MMA/SEA/SMA) y la Ley 21.600 (SBAP) se reservan para `otros`. Brecha: BCN solo tiene el texto original del DL 701; sus modificaciones son leyes separadas y no hay texto consolidado único. Checklist en `rag/legal/descarga-suelo.md`.
 
+**Otros — biodiversidad y áreas protegidas (2026-12-08):** listado `rag/legal/otros.json` con 4 normas verificadas, alineado a `bienes_nacionales_protegidos` (6 bienes) y `sistema_areas_protegidas` (4 Parques Nacionales y 1 Reserva Nacional). Incluye Ley 21.600 (SBAP y SNAP, vigente desde el 01-11-2026), Ley 20.417 (MMA/SEA/SMA), DL 1.939 (bienes del Estado y Bienes Nacionales Protegidos) y Ley 19.473 (caza y fauna silvestre). Se cargaron 4 documentos: 4/4 `ready`, 339 chunks; corpus total 144 documentos y 8.800 chunks. La Ley 18.362 (SNASPE) está derogada por la Ley 21.600 y no se carga. El reglamento del SNAP sigue en consulta pública; el D.S. 10/2026 es un reglamento específico de sanciones. Checklist en `rag/legal/descarga-otros.md`.
+
 ## 7. Tests requeridos
 
 - `server/rag/__tests__/extract.test.js`: texto plano, Markdown, HTML, vacío.
