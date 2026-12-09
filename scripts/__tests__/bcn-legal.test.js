@@ -175,6 +175,41 @@ test("el listado de planificación es válido y cubre las capas del visor", asyn
   assert.equal(pending.action, "pendiente_ocr");
 });
 
+test("el listado de suelo es válido y cubre las capas del visor", async () => {
+  const raw = await readFile(
+    new URL("../../rag/legal/suelo.json", import.meta.url),
+    "utf8"
+  );
+  const data = JSON.parse(raw);
+  const result = validateLegalList(data);
+
+  assert.deepEqual(result.errors, []);
+  assert.equal(result.ok, true);
+  assert.equal(result.stats.total, 3);
+  assert.equal(result.stats.verified, 3);
+  assert.equal(result.stats.unresolved, 0);
+  assert.equal(data.documents.length, 3);
+  assert.equal(data.cross_refs.length, 13);
+
+  const layers = new Set(data.norms.flatMap((norm) => norm.layers));
+  assert.ok(layers.has("unidades_geomorfologicas"));
+
+  const slugs = new Set();
+  for (const document of data.documents) {
+    validateEntry(document);
+    assert.ok(!slugs.has(document.slug), `slug duplicado: ${document.slug}`);
+    slugs.add(document.slug);
+  }
+
+  const reserved = data.skipped.filter((item) => item.action === "reservado_otros");
+  assert.deepEqual(
+    reserved.map((item) => item.slug).sort(),
+    ["ley-20417-mma", "ley-21600-sbap"]
+  );
+  const dl701 = data.norms.find((norm) => norm.slug === "dl-701-fomento-forestal");
+  assert.equal(dl701.consolidated, false);
+});
+
 test("normaliza la respuesta JSON de una norma", () => {
   const result = normalizeBcnJson({
     id_norma: 5605,

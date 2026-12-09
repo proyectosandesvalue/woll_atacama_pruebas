@@ -1,0 +1,319 @@
+{
+  "version": 1,
+  "dimension": "suelo",
+  "updated_at": "2026-12-08",
+  "source": "BCN Ley Chile",
+  "policy": "Solo versión vigente. El ingester reemplaza la entrada del manifiesto cuando cambia el texto; no guarda versiones históricas. Las normas ya cargadas en otras dimensiones se referencian y no se duplican.",
+  "license": "BCN Ley Chile: contenidos BCN bajo CC BY-NC-ND 4.0; los textos legales están fuera del ámbito de protección del derecho de autor. Atribución: 'Ley Chile – Biblioteca del Congreso Nacional' con fecha de obtención. Uso no comercial.",
+  "notes": [
+    "La dimensión suelo contiene la capa geomorfológica `unidades_geomorfologicas` (21 registros, 12 unidades); no es una capa normativa, por lo que el listado cubre las normas que afectan suelos, bosque nativo y clasificación de suelos.",
+    "El núcleo de suelos agropecuarios ya está cargado desde agricultura: Ley 20.412, D.S. 51/2011 y Decreto 82/2010. No se duplican.",
+    "La Ley 20.283 se carga en su versión vigente al 29-09-2025.",
+    "El Decreto 83/2010 se carga en su versión vigente al 09-01-2016, que incorpora el Decreto 35/2016.",
+    "El DL 701 se carga como texto original de 1974; BCN no tiene un texto consolidado único y sus modificaciones son leyes separadas. Se usa como base histórica, no como texto refundido.",
+    "La Ley 20.417 (MMA/SEA/SMA) y la Ley 21.600 (SBAP) se reservan para la dimensión otros, que contiene las capas de áreas protegidas y el marco ambiental institucional.",
+    "La Ley 21.202 (humedales), la Ley 21.364 (riesgos), el Código de Aguas, la Ley 21.435, la Ley 19.300, el D.S. 40/2012 y la Ley 21.455 ya están cargados y se referencian como transversales.",
+    "La descarga es manual. Los textos legales están fuera del derecho de autor; la edición/metadatos de BCN están bajo CC BY-NC-ND 4.0. Para el corpus completo o uso comercial, solicitar autorización a la BCN."
+  ],
+  "norms": [
+    {
+      "slug": "ley-20283-bosque-nativo",
+      "title": "Ley 20.283, Recuperación del Bosque Nativo y Fomento Forestal",
+      "category": "bosque_nativo",
+      "tipo": "Ley",
+      "numero": "20283",
+      "year": 2008,
+      "id_norma": 274894,
+      "bcn_query": "Ley 20283 Recuperación del Bosque Nativo y Fomento Forestal",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=274894",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "published_at": "2008-07-30",
+      "tags": [
+        "suelo",
+        "bosque-nativo",
+        "forestal",
+        "formaciones-xerofiticas",
+        "proteccion-suelos",
+        "erosion",
+        "bcn",
+        "normativa"
+      ],
+      "layers": [
+        "unidades_geomorfologicas"
+      ],
+      "relevance": "Protege el bosque nativo, las formaciones xerofíticas y los suelos; regula la corta, el manejo y la conservación de la cobertura vegetal.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "decreto-83-2010-suelos",
+      "title": "Decreto 83 de 2010, declara la clasificación de suelos agropecuarios y forestales de todo el país",
+      "category": "clasificacion_suelos",
+      "tipo": "Decreto Supremo",
+      "numero": "83",
+      "year": 2010,
+      "id_norma": 1019962,
+      "bcn_query": "Decreto 83 2010 clasificación de suelos agropecuarios y forestales",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1019962",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "published_at": "2010-12-01",
+      "tags": [
+        "suelo",
+        "clasificacion-suelos",
+        "capacidad-uso",
+        "forestal",
+        "agropecuario",
+        "bcn",
+        "normativa"
+      ],
+      "layers": [
+        "unidades_geomorfologicas"
+      ],
+      "relevance": "Declara la clasificación de los suelos agropecuarios y forestales del país; base para evaluar capacidad de uso y aptitud forestal.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true
+    },
+    {
+      "slug": "dl-701-fomento-forestal",
+      "title": "DL 701 de 1974, fomento forestal y régimen de los terrenos forestales",
+      "category": "fomento_forestal",
+      "tipo": "Decreto Ley",
+      "numero": "701",
+      "year": 1974,
+      "id_norma": 6294,
+      "bcn_query": "Decreto Ley 701 fomento forestal",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=6294",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "published_at": "1974-10-28",
+      "tags": [
+        "suelo",
+        "forestal",
+        "fomento-forestal",
+        "terrenos-forestales",
+        "forestacion",
+        "reforestacion",
+        "texto-original-1974",
+        "bcn",
+        "normativa"
+      ],
+      "layers": [
+        "unidades_geomorfologicas"
+      ],
+      "relevance": "Define los terrenos forestales o preferentemente aptos para la forestación y el régimen de fomento. BCN solo tiene el texto original de 1974; las modificaciones son leyes separadas, por lo que se carga como base histórica y no como texto consolidado.",
+      "status": "vigente",
+      "verified": true,
+      "license_cleared": true,
+      "consolidated": false
+    }
+  ],
+  "cross_refs": [
+    {
+      "slug": "ley-20412-suelos",
+      "title": "Ley 20.412, incentivos para la sustentabilidad agroambiental de los suelos agropecuarios",
+      "list": "rag/legal/agricultura.json",
+      "layers": [
+        "unidades_geomorfologicas"
+      ],
+      "reason": "Sistema vigente de incentivos y conservación de suelos agropecuarios; ya incluido en agricultura."
+    },
+    {
+      "slug": "ds-51-2011-reglamento-sirsd",
+      "title": "D.S. N° 51 de 2011, reglamento de la Ley 20.412",
+      "list": "rag/legal/agricultura.json",
+      "layers": [
+        "unidades_geomorfologicas"
+      ],
+      "reason": "Reglamento del sistema de incentivos para suelos agropecuarios; ya incluido en agricultura."
+    },
+    {
+      "slug": "decreto-82-2010-suelos-aguas-humedales",
+      "title": "Decreto 82 de 2010, reglamento de suelos, aguas y humedales",
+      "list": "rag/legal/agricultura.json",
+      "layers": [
+        "unidades_geomorfologicas"
+      ],
+      "reason": "Protección de suelos, aguas y humedales de la Ley 20.283; ya incluido en agricultura e incluye la modificación de 2025."
+    },
+    {
+      "slug": "ley-19300-bases-medio-ambiente",
+      "title": "Ley 19.300 sobre Bases Generales del Medio Ambiente",
+      "list": "rag/legal/norms.json",
+      "layers": [
+        "unidades_geomorfologicas"
+      ],
+      "reason": "Marco de evaluación ambiental y protección del suelo; ya incluido en agua."
+    },
+    {
+      "slug": "ds-40-2012-reglamento-seia",
+      "title": "D.S. N° 40 de 2012, Reglamento del SEIA",
+      "list": "rag/legal/norms.json",
+      "layers": [
+        "unidades_geomorfologicas"
+      ],
+      "reason": "Evaluación de impacto ambiental de proyectos que afectan suelos; ya incluido en agua."
+    },
+    {
+      "slug": "ley-21455-cambio-climatico",
+      "title": "Ley 21.455, Ley Marco de Cambio Climático",
+      "list": "rag/legal/norms.json",
+      "layers": [
+        "unidades_geomorfologicas"
+      ],
+      "reason": "Metas y planificación climática con impacto en suelos y desertificación; ya incluida en agua."
+    },
+    {
+      "slug": "codigo-de-aguas",
+      "title": "Código de Aguas (DFL 1.122 de 1981)",
+      "list": "rag/legal/norms.json",
+      "layers": [
+        "unidades_geomorfologicas"
+      ],
+      "reason": "Cauces, riberas y obras hidráulicas relacionadas con erosión y sedimentos; ya incluido en agua."
+    },
+    {
+      "slug": "reforma-codigo-de-aguas-2022",
+      "title": "Ley 21.435, reforma al Código de Aguas",
+      "list": "rag/legal/norms.json",
+      "layers": [
+        "unidades_geomorfologicas"
+      ],
+      "reason": "Prioridad de uso y protección de cauces; ya incluida en agua."
+    },
+    {
+      "slug": "ley-21202-humedales",
+      "title": "Ley 21.202, protección de humedales urbanos",
+      "list": "rag/legal/planificacion.json",
+      "layers": [
+        "unidades_geomorfologicas"
+      ],
+      "reason": "Protección de humedales y suelos asociados; ya incluida en planificación."
+    },
+    {
+      "slug": "ley-21364-sinapred",
+      "title": "Ley 21.364, Sistema Nacional de Prevención y Respuesta ante Desastres",
+      "list": "rag/legal/riesgos.json",
+      "layers": [
+        "unidades_geomorfologicas"
+      ],
+      "reason": "Gestión del riesgo de erosión, remociones y desastres; ya incluida en riesgos."
+    },
+    {
+      "slug": "ds-248-2007-relaves",
+      "title": "D.S. N° 248 de 2007, reglamento de depósitos de relaves",
+      "list": "rag/legal/mineria.json",
+      "layers": [
+        "unidades_geomorfologicas"
+      ],
+      "reason": "Contención y estabilidad de relaves; prevención de contaminación de suelos; ya incluido en minería."
+    },
+    {
+      "slug": "ley-20551-cierre-faenas",
+      "title": "Ley 20.551, cierre de faenas e instalaciones mineras",
+      "list": "rag/legal/mineria.json",
+      "layers": [
+        "unidades_geomorfologicas"
+      ],
+      "reason": "Rehabilitación de suelos en faenas mineras; ya incluida en minería."
+    },
+    {
+      "slug": "ley-21744-senaf",
+      "title": "Ley 21.744, crea el Servicio Nacional Forestal",
+      "list": "rag/legal/riesgos.json",
+      "layers": [
+        "unidades_geomorfologicas"
+      ],
+      "reason": "Institucionalidad forestal actual; ya incluida en riesgos."
+    }
+  ],
+  "documents": [
+    {
+      "slug": "ley-20283-bosque-nativo",
+      "file": "inbox/legal/suelo/ley-20283-bosque-nativo.pdf",
+      "title": "Ley 20.283, Recuperación del Bosque Nativo y Fomento Forestal",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=274894",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+      "language": "es",
+      "published_at": "2008-07-30",
+      "copyright_cleared": true,
+      "tags": [
+        "suelo",
+        "normativa",
+        "bcn",
+        "bosque-nativo",
+        "forestal",
+        "formaciones-xerofiticas",
+        "proteccion-suelos"
+      ]
+    },
+    {
+      "slug": "decreto-83-2010-suelos",
+      "file": "inbox/legal/suelo/decreto-83-2010-suelos.pdf",
+      "title": "Decreto 83 de 2010, clasificación de suelos agropecuarios y forestales",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1019962",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+      "language": "es",
+      "published_at": "2010-12-01",
+      "copyright_cleared": true,
+      "tags": [
+        "suelo",
+        "normativa",
+        "bcn",
+        "clasificacion-suelos",
+        "capacidad-uso",
+        "forestal",
+        "agropecuario"
+      ]
+    },
+    {
+      "slug": "dl-701-fomento-forestal",
+      "file": "inbox/legal/suelo/dl-701-fomento-forestal.pdf",
+      "title": "DL 701 de 1974, fomento forestal y régimen de los terrenos forestales",
+      "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=6294",
+      "publisher": "Biblioteca del Congreso Nacional (BCN)",
+      "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+      "language": "es",
+      "published_at": "1974-10-28",
+      "copyright_cleared": true,
+      "tags": [
+        "suelo",
+        "normativa",
+        "bcn",
+        "forestal",
+        "fomento-forestal",
+        "terrenos-forestales",
+        "texto-original-1974"
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "slug": "ley-20417-mma",
+      "reason": "Ley 20.417 crea el MMA, el SEA y la SMA; es marco ambiental institucional y se reserva para la dimensión otros.",
+      "action": "reservado_otros"
+    },
+    {
+      "slug": "ley-21600-sbap",
+      "reason": "Ley 21.600 crea el SBAP y el Sistema Nacional de Áreas Protegidas; se reserva para la dimensión otros, que contiene las capas de áreas protegidas.",
+      "action": "reservado_otros"
+    },
+    {
+      "slug": "dfl-235-1999-suelos",
+      "reason": "Sistema de incentivos para la recuperación de suelos degradados anterior a la Ley 20.412; se deja como referencia histórica y no se carga para no duplicar el sistema vigente.",
+      "action": "historico"
+    },
+    {
+      "slug": "decreto-1-2025-suelos",
+      "reason": "Modificación del Reglamento de Suelos, Aguas y Humedales; ya está incorporada en el texto vigente del Decreto 82/2010 cargado.",
+      "action": "incluido_en_decreto_82"
+    },
+    {
+      "slug": "decreto-35-2016-suelos",
+      "reason": "Modificación del Decreto 83/2010; ya está incorporada en el texto vigente de BCN.",
+      "action": "incluido_en_decreto_83"
+    }
+  ]
+}

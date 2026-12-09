@@ -1359,6 +1359,14 @@ y corrigió el `ON CONFLICT` del evento de chat antes del cierre.
 Bitácora cronológica descendente. Se actualiza al cierre de cada sesión.
 
 ### 2026-12-08
+- ✅ **Suelo al RAG:** listado `rag/legal/suelo.json` con 3 normas
+  verificadas. Cubre bosque nativo y protección de suelos (Ley 20.283),
+  clasificación de suelos agropecuarios y forestales (Decreto 83/2010) y
+  fomento forestal (DL 701, texto original de 1974). Se cargaron 3
+  documentos: 3/3 `ready`, 85 chunks; corpus total 140 documentos y 8.461
+  chunks. La Ley 20.412, el D.S. 51/2011 y el Decreto 82/2010 ya estaban
+  cargados desde agricultura. La Ley 20.417 y la Ley 21.600 se reservan para
+  `otros`. Checklist en `rag/legal/descarga-suelo.md`.
 - ✅ **Planificación al RAG:** listado `rag/legal/planificacion.json` con 15
   normas nacionales y 9 instrumentos locales. Cubre LGUC, OGUC consolidada
   octubre 2026, Leyes 21.078, 20.791, 21.450, 20.958, 21.202, 21.763, 21.798

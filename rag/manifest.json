@@ -2641,5 +2641,65 @@
       "enmienda",
       "atacama"
     ]
+  },
+  {
+    "slug": "ley-20283-bosque-nativo",
+    "file": "inbox/legal/suelo/ley-20283-bosque-nativo.pdf",
+    "title": "Ley 20.283, Recuperación del Bosque Nativo y Fomento Forestal",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=274894",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2008-07-30",
+    "copyright_cleared": true,
+    "tags": [
+      "suelo",
+      "normativa",
+      "bcn",
+      "bosque-nativo",
+      "forestal",
+      "formaciones-xerofiticas",
+      "proteccion-suelos"
+    ]
+  },
+  {
+    "slug": "decreto-83-2010-suelos",
+    "file": "inbox/legal/suelo/decreto-83-2010-suelos.pdf",
+    "title": "Decreto 83 de 2010, clasificación de suelos agropecuarios y forestales",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1019962",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2010-12-01",
+    "copyright_cleared": true,
+    "tags": [
+      "suelo",
+      "normativa",
+      "bcn",
+      "clasificacion-suelos",
+      "capacidad-uso",
+      "forestal",
+      "agropecuario"
+    ]
+  },
+  {
+    "slug": "dl-701-fomento-forestal",
+    "file": "inbox/legal/suelo/dl-701-fomento-forestal.pdf",
+    "title": "DL 701 de 1974, fomento forestal y régimen de los terrenos forestales",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=6294",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "1974-10-28",
+    "copyright_cleared": true,
+    "tags": [
+      "suelo",
+      "normativa",
+      "bcn",
+      "forestal",
+      "fomento-forestal",
+      "terrenos-forestales",
+      "texto-original-1974"
+    ]
   }
 ]
