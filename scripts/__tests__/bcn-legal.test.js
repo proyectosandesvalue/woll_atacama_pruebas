@@ -252,6 +252,53 @@ test("el listado de otros es válido y cubre las capas del visor", async () => {
   }
 });
 
+test("el listado de clima es válido y cubre las capas del visor", async () => {
+  const raw = await readFile(
+    new URL("../../rag/legal/clima.json", import.meta.url),
+    "utf8"
+  );
+  const data = JSON.parse(raw);
+  const result = validateLegalList(data);
+
+  assert.deepEqual(result.errors, []);
+  assert.equal(result.ok, true);
+  assert.equal(result.stats.total, 7);
+  assert.equal(result.stats.verified, 7);
+  assert.equal(result.stats.unresolved, 0);
+  assert.equal(data.documents.length, 7);
+  assert.equal(data.cross_refs.length, 16);
+  assert.equal(
+    data.norms.filter((norm) => norm.category === "plan_sectorial").length,
+    4
+  );
+
+  const layers = new Set(data.norms.flatMap((norm) => norm.layers));
+  for (const layer of [
+    "zonas_climaticas",
+    "arclim_hot_days",
+    "arclim_spi",
+    "copernicus_moisture_index",
+    "estacion_precip",
+  ]) {
+    assert.ok(layers.has(layer), `falta la capa ${layer}`);
+  }
+
+  const slugs = new Set();
+  for (const document of data.documents) {
+    validateEntry(document);
+    assert.ok(!slugs.has(document.slug), `slug duplicado: ${document.slug}`);
+    slugs.add(document.slug);
+  }
+
+  const policies = data.skipped.filter((item) => item.action === "politica");
+  assert.deepEqual(
+    policies.map((item) => item.slug).sort(),
+    ["eclp", "plan-nacional-adaptacion"]
+  );
+  const regional = data.skipped.find((item) => item.slug === "parcc-atacama");
+  assert.equal(regional.action, "no_en_bcn");
+});
+
 test("normaliza la respuesta JSON de una norma", () => {
   const result = normalizeBcnJson({
     id_norma: 5605,

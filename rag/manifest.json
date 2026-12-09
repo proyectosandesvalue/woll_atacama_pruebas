@@ -2781,5 +2781,153 @@
       "proteccion-fauna",
       "biodiversidad"
     ]
+  },
+  {
+    "slug": "decreto-16-2023-instrumentos",
+    "file": "inbox/legal/clima/decreto-16-2023-instrumentos.pdf",
+    "title": "Decreto 16 de 2023, reglamento de instrumentos de gestión del cambio climático",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1199418",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2023-12-21",
+    "copyright_cleared": true,
+    "tags": [
+      "clima",
+      "normativa",
+      "bcn",
+      "cambio-climatico",
+      "instrumentos-gestion",
+      "mitigacion",
+      "adaptacion"
+    ]
+  },
+  {
+    "slug": "decreto-17-2024-informacion",
+    "file": "inbox/legal/clima/decreto-17-2024-informacion.pdf",
+    "title": "Decreto 17 de 2024, reglamento de los sistemas de información sobre cambio climático",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1208999",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2024-12-03",
+    "copyright_cleared": true,
+    "tags": [
+      "clima",
+      "normativa",
+      "bcn",
+      "cambio-climatico",
+      "informacion-climatica",
+      "datos",
+      "arclim",
+      "estaciones"
+    ]
+  },
+  {
+    "slug": "decreto-28-2025-ndc",
+    "file": "inbox/legal/clima/decreto-28-2025-ndc.pdf",
+    "title": "Decreto 28 de 2025, actualización de la NDC 2025",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1216833",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2025-09-20",
+    "copyright_cleared": true,
+    "tags": [
+      "clima",
+      "normativa",
+      "bcn",
+      "cambio-climatico",
+      "ndc",
+      "contribucion-nacional",
+      "mitigacion",
+      "adaptacion"
+    ]
+  },
+  {
+    "slug": "decreto-24-2025-mineria",
+    "file": "inbox/legal/clima/decreto-24-2025-mineria.pdf",
+    "title": "Decreto 24 de 2025, plan sectorial de minería",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1219649",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2025-12-19",
+    "copyright_cleared": true,
+    "tags": [
+      "clima",
+      "normativa",
+      "bcn",
+      "cambio-climatico",
+      "plan-sectorial",
+      "mineria",
+      "mitigacion",
+      "adaptacion"
+    ]
+  },
+  {
+    "slug": "decreto-91-2025-energia",
+    "file": "inbox/legal/clima/decreto-91-2025-energia.pdf",
+    "title": "Decreto 91 de 2025, plan sectorial de energía",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1219807",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2025-12-26",
+    "copyright_cleared": true,
+    "tags": [
+      "clima",
+      "normativa",
+      "bcn",
+      "cambio-climatico",
+      "plan-sectorial",
+      "energia",
+      "mitigacion",
+      "adaptacion"
+    ]
+  },
+  {
+    "slug": "decreto-16-2025-silvoagro",
+    "file": "inbox/legal/clima/decreto-16-2025-silvoagro.pdf",
+    "title": "Decreto 16 de 2025, plan sectorial silvoagropecuario",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1219395",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2025-12-11",
+    "copyright_cleared": true,
+    "tags": [
+      "clima",
+      "normativa",
+      "bcn",
+      "cambio-climatico",
+      "plan-sectorial",
+      "silvoagropecuario",
+      "agricultura",
+      "forestal",
+      "adaptacion"
+    ]
+  },
+  {
+    "slug": "decreto-183-2026-agua",
+    "file": "inbox/legal/clima/decreto-183-2026-agua.pdf",
+    "title": "Decreto 183 de 2026, plan sectorial de recursos hídricos",
+    "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1228419",
+    "publisher": "Biblioteca del Congreso Nacional (BCN)",
+    "license": "BCN Ley Chile; CC BY-NC-ND 4.0; texto legal fuera de derecho de autor; atribución a Ley Chile – BCN.",
+    "language": "es",
+    "published_at": "2026-09-23",
+    "copyright_cleared": true,
+    "tags": [
+      "clima",
+      "normativa",
+      "bcn",
+      "cambio-climatico",
+      "plan-sectorial",
+      "recursos-hidricos",
+      "agua",
+      "adaptacion",
+      "sequia"
+    ]
   }
 ]

@@ -1358,6 +1358,16 @@ y corrigió el `ON CONFLICT` del evento de chat antes del cierre.
 
 Bitácora cronológica descendente. Se actualiza al cierre de cada sesión.
 
+### 2026-12-09
+- ✅ **Clima al RAG:** listado `rag/legal/clima.json` con 7 normas
+  verificadas. Cubre los reglamentos de instrumentos de gestión y sistemas de
+  información de la Ley 21.455, la NDC 2025 y los planes sectoriales de
+  minería, energía, silvoagropecuario y recursos hídricos. Se cargaron 7
+  documentos: 7/7 `ready`, 853 chunks; corpus total 151 documentos y 9.653
+  chunks. La ECLP y el Plan Nacional de Adaptación son políticas en
+  actualización; el PARCC Atacama no está en BCN. Checklist en
+  `rag/legal/descarga-clima.md`.
+
 ### 2026-12-08
 - ✅ **Otros al RAG:** listado `rag/legal/otros.json` con 4 normas
   verificadas. Cubre biodiversidad y áreas protegidas (Ley 21.600, SBAP y
