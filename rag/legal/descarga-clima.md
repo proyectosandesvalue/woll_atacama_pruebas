@@ -33,7 +33,7 @@
 |---|---|---|
 | Estaciones en vivo | 10 variables: temperatura, humedad, radiación, precipitación, viento, UVB y presión | Decreto 17/2024 |
 | Estaciones históricas | 7 series diarias y mensuales | Decreto 17/2024 |
-| ARClim | 21 indicadores de calor, temperatura, heladas, precipitación, sequía, viento, radiación y humedad | Decreto 17/2024 y NDC 2025 |
+| ARClim | 26 indicadores de calor, temperatura, heladas, precipitación, sequía, viento, radiación y humedad | Decreto 17/2024 y NDC 2025 |
 | Copernicus | Humedad del suelo, MSI y MDMI | Decreto 17/2024 |
 | `zonas_climaticas` | 14 zonas de Köppen-Geiger | Decreto 17/2024 y NDC 2025 |
 

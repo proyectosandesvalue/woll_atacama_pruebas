@@ -6,7 +6,7 @@
   "policy": "Solo versión vigente. El ingester reemplaza la entrada del manifiesto cuando cambia el texto; no guarda versiones históricas. Las normas ya cargadas en otras dimensiones se referencian y no se duplican.",
   "license": "BCN Ley Chile: contenidos BCN bajo CC BY-NC-ND 4.0; los textos legales están fuera del ámbito de protección del derecho de autor. Atribución: 'Ley Chile – Biblioteca del Congreso Nacional' con fecha de obtención. Uso no comercial.",
   "notes": [
-    "La dimensión clima combina 10 capas de estaciones en vivo, 7 capas históricas, 21 indicadores ARClim, 3 capas Copernicus y 14 zonas climáticas de Köppen-Geiger.",
+    "La dimensión clima combina 10 capas de estaciones en vivo, 7 capas históricas, 26 indicadores ARClim, 3 capas Copernicus y 14 zonas climáticas de Köppen-Geiger.",
     "La Ley 21.455 ya está cargada desde agua; el listado nuevo cubre sus reglamentos, la NDC 2025 y los planes sectoriales finales.",
     "Los planes sectoriales cargados son minería, energía, silvoagropecuario y recursos hídricos, los cuatro con impacto directo en Atacama.",
     "La NDC 2025 es el compromiso nacional vigente; la Estrategia Climática de Largo Plazo y el Plan Nacional de Adaptación son políticas en actualización y no se cargan como normas.",
